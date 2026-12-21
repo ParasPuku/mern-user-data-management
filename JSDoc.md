@@ -2,7 +2,7 @@
 
 This document covers commonly asked JavaScript interview questions with concise explanations and code examples.
 
-## How to Use This Document
+## How to Use This Document 
 
 Use this file for:
 
