@@ -187,7 +187,7 @@ BSON is MongoDB's binary format for storing documents. It is similar to JSON but
 ### 5. What is the default size limit of a document in MongoDB?
 The default size limit is 16MB per document.
 
-### 5. Explain ObjectId. How is it generated?
+### 6. Explain ObjectId. How is it generated?
 
 `ObjectId` is the default value for `_id`. ObjectId is a unique identifier automatically generated for each document. 
 
@@ -239,7 +239,7 @@ Key Behavioral Rules -
 - Immutability: Once a document is saved with an ObjectId, its _id value is permanent and cannot be modified or updated.
 - Automatic Indexing: MongoDB automatically builds a unique index on the _id field, making queries targeting a specific ObjectId exceptionally fast.
 
-### 6. What data types does MongoDB support?
+### 7. What data types does MongoDB support?
 
 Common types:
 
@@ -266,7 +266,7 @@ Example:
 }
 ```
 
-### 7. What are embedded documents in mongoDB?
+### 8. What are embedded documents in mongoDB?
 
 Embedded document means one document kept inside another document.
 
@@ -397,7 +397,7 @@ db.orders.find(
 )
 ```
 
-### 8. What are references in MongoDB?
+### 9. What are references in MongoDB?
 
 In MongoDB, references are a way to model relationships between documents by storing the _id of one document inside another — similar to a foreign key in relational databases — instead of embedding the full related data directly.
 
@@ -504,7 +504,7 @@ Interview answer:
 References store ObjectId of another document. They are useful when data is large, shared, or should be managed separately.
 ```
 
-### 15. What are the difference between embedded documents and referenced documents in mongodb with an example and query?
+### 10. What are the difference between embedded documents and referenced documents in mongodb with an example and query?
 The core difference between embedded and referenced documents in MongoDB lies in whether related data is stored inside a single document (denormalized) or separated across multiple collections and linked via IDs (normalized).
 
 1. Embedded Documents Example & Query<br/>
@@ -969,7 +969,7 @@ When to use which?
 - Use db.collection.updateOne() when you only want to tweak a few values or add a new field without breaking anything else.
 - Use db.collection.replaceOne() when you are reshaping the entire data structure or matching a completely new payload from a web form.
 
-### 26. What are update operators like $set, $push, $pull, $inc, $unset?
+### 23. What are update operators like $set, $push, $pull, $inc, $unset?
 
 Common update operators:
 
@@ -1005,7 +1005,7 @@ db.posts.updateOne(
 );
 ```
 
-### 27. What is an upsert?
+### 24. What is an upsert?
 
 Upsert means:
 
@@ -1024,7 +1024,7 @@ db.users.updateOne(
 );
 ```
 
-### 23. Difference between deleteOne() and deleteMany().
+### 25. Difference between deleteOne() and deleteMany().
 
 `deleteOne()` deletes first matching document.
 
@@ -1038,7 +1038,7 @@ db.users.deleteOne({ email: "paras@example.com" });
 db.users.deleteMany({ status: "inactive" });
 ```
 
-### 24. Difference between find() and findOne().
+### 26. Difference between find() and findOne().
 The primary difference between find() and findOne() in MongoDB is that find() returns a cursor pointing to all matching documents, while findOne() directly returns only the first document that matches the query.
 
 The comparison formatted as clear lists for easy scanning.
@@ -1069,7 +1069,7 @@ db.collection.findOne()
 db.users.findOne({ email: "paras@example.com" });
 ```
 
-### 25. How do projections improve performance?
+### 27. How do projections improve performance?
 
 Projection returns only selected fields.
 
@@ -1122,7 +1122,7 @@ Why useful:
 - faster response
 - avoids exposing sensitive fields
 
-### 52. What is Elastic Search? How it works?
+### 28. What is Elastic Search? How it works?
 Elasticsearch is a distributed, fast search and analytics engine built on Apache Lucene. It stores data as JSON documents and lets you search, analyze, and process large amounts of data in real time.
 
 Elasticsearch stores its physical data on the local filesystem of your machine or server in a directory named data.The exact physical location depends entirely on how you installed it. You can easily customize this directory path in your configuration files.
@@ -1242,7 +1242,7 @@ Why Not MongoDB?<br/>
 - Different use cases: MongoDB is a general-purpose document database. Elasticsearch is a specialized search engine built on Apache Lucene.
 - No dependency: Elasticsearch does not need MongoDB to function. However, many developers use them together: they store primary data in MongoDB and sync a copy to Elasticsearch just for high-speed searching.
 
-### 53. What is Aggregation? How it works? Methods of Aggregation? How to implement it?
+### 29. What is Aggregation? How it works? Methods of Aggregation? How to implement it?
 MongoDB aggregation is a way to process multiple documents in a collection, group them together, perform operations on them, and return a single combined or computed result. Think of it as an assembly line where raw data goes in, gets filtered, sorted, and rebuilt at different stations, and a finished report comes out the other side.
 
 MongoDB provides three primary methods to perform - <br/>
@@ -1313,7 +1313,7 @@ The Final Output:
 ]
 ```
 
-### 25. Explain `$match` vs `$project` vs `$group`.
+### 30. Explain `$match` vs `$project` vs `$group`.
 `$match` filters documents (like WHERE), `$project` reshapes/selects fields (like SELECT), `$group` aggregates by a key (like GROUP BY).
 
 Core Differences<br/>
@@ -1374,7 +1374,7 @@ Step-by-Step Data Transformation<br/>
 ]
 ```
 
-### 26. What is `$unwind` used for?
+### 31. What is `$unwind` used for?
 Deconstructs an array field into multiple documents, one per array element.
 
 $unwind is used to deconstruct an array field from an input document to output a separate document for each element in that array. Think of it as flattening or exploding an array so you can work with individual items.
@@ -1431,7 +1431,7 @@ To prevent losing those documents, use the preserveNullAndEmptyArrays option:
 }
 ```
 
-### 27. How do aggregation pipelines handle large datasets that exceed memory limits?
+### 32. How do aggregation pipelines handle large datasets that exceed memory limits?
 MongoDB handles aggregation pipelines that exceed memory limits by enforcing a strict 100 MB RAM limit per stage and providing a mechanism to spill data to temporary disk files. If a stage exceeds this memory threshold without disk fallback enabled, the entire query will fail with an error.
 
 1. The allowDiskUse Option (The Primary Solution)<br/>
@@ -1456,7 +1456,7 @@ Not all aggregation stages are bound by the 100 MB limit. MongoDB categorizes st
 - Streaming Stages ($match, $project): These stages process documents one by one and pass them immediately to the next stage. They do not hold large volumes of data in memory, meaning they almost never hit the 100 MB limit, regardless of dataset size.
 - Blocking/Accumulating Stages ($group, $sort, $bucket): These stages must ingest all incoming documents before they can calculate a final result or reorder the data. These are the stages that trigger memory errors and require allowDiskUse.
 
-### 28. How do you optimize an aggregation pipeline?
+### 33. How do you optimize an aggregation pipeline?
 Optimizing a MongoDB aggregation pipeline relies on two main goals: reducing the number of documents passing through the pipeline as early as possible, and maximizing index usage
 
 1. The "Filter Early" Rule<br/>
@@ -1486,7 +1486,7 @@ Joining collections with $lookup is notoriously expensive. To optimize it:
 - Filter before lookup: Never run a $lookup on an entire collection. Filter your primary collection down to the absolute minimum rows via $match first.
 - Use correlated subqueries: Use the $lookup let and pipeline options to filter out irrelevant data inside the foreign collection during the join, rather than fetching everything and filtering later.
 
-### 54. What is Sharding? How it works? is MongoDb automatically handled Sharding or do we need to configure it?
+### 34. What is Sharding? How it works? is MongoDb automatically handled Sharding or do we need to configure it?
 MongoDB sharding is a method for horizontal scaling that splits large datasets across multiple independent servers or replica sets. It works using a query router (mongos), config servers for metadata, and shards to store data subsets, distributing read and write loads evenly via a chosen shard key.
 
 How Sharding Works<br/>
@@ -1520,7 +1520,7 @@ db.myCollection.createIndex({ "userId": 1 })
 sh.shardCollection("myDatabase.myCollection", { "userId": 1 })
 ```
 
-### 55. In sharding, if one shard is overloaded and the others remain idle. How do you balance this?
+### 35. In sharding, if one shard is overloaded and the others remain idle. How do you balance this?
 Two potential issues could be the inappropriate selection of the shard key and uneven data distribution across shards.
 
 Fix 1: Choose the right shard key
@@ -1544,7 +1544,7 @@ sh.getBalancerState()
 sh.enableBalancing("db_name.collection_name")
 ```
 
-### 55. What is Replication? How it works? is MongoDb automatically handled Replication or do we need to configure it?
+### 36. What is Replication? How it works? is MongoDb automatically handled Replication or do we need to configure it?
 Replication is the process of copying and synching and keeping data on multiple servers. If one server breaks, another server has the exact same data. This stops data loss and keeps your app online.
 
 In MongoDB, replication uses a group of connected servers called a replica set.
@@ -1657,7 +1657,7 @@ The power issue is fixed, and Server A boots back up.
 - Catching Up: Server A checks Server B's log for any orders placed while it was offline and copies them to catch up.
 
 
-### 56. What is Replica Set? How it works? is MongoDb automatically handled Sharding or do we need to configure it?
+### 37. What is Replica Set? How it works? is MongoDb automatically handled Sharding or do we need to configure it?
 In simple terms, a MongoDB Replica Set is a group of connected MongoDB servers (called nodes) that keep identical copies of your data. Its main job is to protect your application from losing data and going offline if a database server crashes.
 
 The Components of a Replica Set<br/>
@@ -1680,10 +1680,10 @@ Why Use a Replica Set?<br/>
 - Data Safety (Redundancy): Your data lives in multiple physical locations, protecting you from hardware failures.
 - Read Scaling: You can configure your app to read heavy reports from the Secondary nodes, freeing up the Primary node to focus strictly on heavy writing.
 
-### 57. What happens during a failover?
+### 38. What happens during a failover?
 Remaining members detect the primary is down, hold an election, promote a new primary; the driver automatically retries and reroutes writes (may cause brief write unavailability).
 
-### 58. What is the oplog and how does replication work?
+### 39. What is the oplog and how does replication work?
 The oplog (operations log) is a special capped collection in MongoDB that records all rolling modifications to your database. It is the core engine that drives replication, which is the process of synchronizing data across multiple servers (a Replica Set) to ensure high availability and fault tolerance.
 
 What is the Oplog?<br/>
@@ -1733,7 +1733,7 @@ If a Secondary node goes offline for a weekend and the Primary experiences a hea
 - It can no longer catch up using replication.
 - It must undergo a Full Initial Sync, which means deleting its entire local database and copying all data from the Primary from scratch—a highly resource-intensive process.
 
-### 57. What is Views in MongoDb? How it works with an exmpale?
+### 40. What is Views in MongoDb? How it works with an exmpale?
 A View is a saved query that works like a virtual table in the database. It does not store physical data. When you call a view, MongoDB runs the underlying aggregation pipeline on a source collection to return live data.
 
 How Views Work?
@@ -1866,7 +1866,7 @@ Step 3: Grant Access<br/>
 - Result: The user can see names and roles but has no way to access the salary data.
 
 
-### 58. What is Projection? How it works with an example?
+### 41. What is Projection? How it works with an example?
 
 Projection in MongoDB means returns only the specific fields you want to see in your query results. It helps you save network bandwidth by not sending extra data you do not need.
 
@@ -1965,7 +1965,7 @@ db.articles.find(
 )
 ```
 
-### 61. What is $lookup? How joining two collections work with an example?
+### 42. What is $lookup? How joining two collections work with an example?
 In MongoDB, $lookup is a tool that joins data from two different collections. It works like an SQL LEFT OUTER JOIN. It looks at a field in your first collection, finds matching documents in a second collection, and adds those matches into your main documents as a new array field.
 
 How $lookup Works<br/>
@@ -2056,7 +2056,7 @@ You can join a collection to itself. This is incredibly useful for hierarchical 
 - Uncorrelated (Basic): Standard localField/foreignField matching. Highly optimized by MongoDB internally.
 - Correlated (Advanced): Using the pipeline syntax. Gives you ultimate flexibility but requires more processing power.
 
-### 60. What is Explain() method? How it works with an example?
+### 43. What is Explain() method? How it works with an example?
 The explain() method in MongoDB is a diagnostic tool that shows how MongoDB executes a query. It tells you what happens behind the scenes when you read, update, or delete data.
 
 What is the Real Use?<br/>
@@ -2097,7 +2097,7 @@ nReturned vs totalDocsExamined:<br/>
 - totalDocsExamined: The number of documents MongoDB had to open and look at.
 - The Goal: You want totalDocsExamined to match nReturned as closely as possible. If totalDocsExamined is 1,000,000 but nReturned is 1, you need to add an index on the name field.
 
-### 62. What is Embedding? How Embedding works with an example?
+### 44. What is Embedding? How Embedding works with an example?
 In MongoDB, embedding simply means storing related data together inside a single document instead of splitting it across separate tables or collections.
 
 In simple terms, embedding in MongoDB means saving related data together inside a single document instead of splitting it into separate tables or collections.
@@ -2202,7 +2202,7 @@ Choose Referencing (Separate Linked Collections) If:
 - High-Frequency Writes: The sub-documents are constantly being added or updated, which would otherwise trigger heavy document resizing in an embedded structure.
 - Data Duplication Concerns: You want to avoid updating identical information in hundreds of different places when a single shared detail changes.
 
-### 64. What is difference between cursor based pagination vs offset based pagination in mongodb?
+### 45. What is difference between cursor based pagination vs offset based pagination in mongodb?
 The primary difference is that offset-based pagination uses numeric skipping to reach a page, while cursor-based pagination uses a pointer to a specific document to fetch the next set of data.
 
 In MongoDB, offset pagination scales poorly because the database must scan through all skipped documents before returning results. Cursor pagination scales linearly because it uses indexed range queries to jump directly to the target document.
@@ -2326,7 +2326,7 @@ Navigation<br/>
 - Offset-Based: Allows jumping directly to any arbitrary page.
 - Cursor-Based: Limited to sequential movement like Next or Previous.
 
-### 64. how cursor based pagination works in mongodb?
+### 46. how cursor based pagination works in mongodb?
 Cursor-based pagination in MongoDB works by using a specific document's unique field value as a pointer (or "bookmark") to fetch the next batch of data. Instead of utilizing skip(), which forces MongoDB to scan and discard all preceding documents, this technique replaces offsets with range-based queries ($gt or $lt). This allows MongoDB to leverage an index to jump directly to the exact starting point of the next page.
 
 Cursor-based pagination in MongoDB (also called "keyset pagination") avoids the performance problems of skip()/limit() by using a value from the last document you saw as a bookmark for the next query, instead of counting through documents.
@@ -2436,7 +2436,7 @@ A few things worth noting:
 - If documents are ever deleted or your sort field isn't strictly unique, always keep _id as a tiebreaker in the sort so the "last doc" is unambiguous, as in the compound example from before.
 
 
-### 63. Difference between $lookup and Embedding?
+### 47. Difference between $lookup and Embedding?
 Embedding decides how your data is stored on the disk beforehand, whereas $lookup is used to combine separate collections on the fly when you run a query.
 
 The Core Breakdown<br/>
@@ -2494,7 +2494,7 @@ Key Differences Checklist
 - Database Size: Embedding can lead to data duplication across documents. $lookup keeps your database normalised and lean by storing data in exactly one place.
 
 
-### 59. What is Populate in mongodb? How it works with an example?
+### 48. What is Populate in mongodb? How it works with an example?
 In MongoDB, Populate is a feature in Mongoose (a popular Node.js tool) that allows you to reference documents in other collections.
 
 MongoDB is a document database. It does not use traditional SQL "joins." Instead, it uses references (like storing an ID). Populate is the tool that automatically replaces those IDs with the actual data from the referenced document.
@@ -2577,7 +2577,7 @@ Mongoose automatically fetches the user data and embeds it directly into your qu
 }
 ```
 
-### 54. How to query a document in MongoDB?
+### 49. How to query a document in MongoDB?
 In MongoDB, you can query documents using the find() method. To query all documents in a collection, use db.collection_name.find(). The find method has two input parameters: query and projection. The query parameter is used to filter documents that match a specific condition. 
 
 Syntax for query parameter:
@@ -2592,7 +2592,7 @@ The second is a projection parameter that indicates the columns to include or ex
 db.collection_name.find({},{column1: 1, column2: 1})
 ```
 
-### 55. what is gridFS in mongodb?
+### 50. what is gridFS in mongodb?
 GridFS is a built-in tool in MongoDB used to store and read large files (like videos, music, and big PDFs) that are too big to fit into a normal database record limit of 16 MB. It cuts large files into small pieces called chunks and saves them as separate parts.
 
 How GridFS Works?<br/>
@@ -2660,7 +2660,7 @@ async function downloadFile() {
 downloadFile();
 ```
 
-### 56. What are capped collections in MongoDB?
+### 51. What are capped collections in MongoDB?
 Capped collections are fixed-size collections in MongoDB that automatically overwrite their oldest documents when they run out of space. They work exactly like a circular queue.
 
 Key Characteristics
@@ -2735,7 +2735,7 @@ cursor.forEach(doc => {
 });
 ```
 
-### 57. What is the role of the ObjectId?
+### 52. What is the role of the ObjectId?
 An ObjectId is a unique ID value. Databases like MongoDB use it as a primary key for records. It helps find, update, or link data items quickly without duplicates.
 
 Key Parts of an ObjectId
@@ -2782,7 +2782,7 @@ let newId = ObjectId()
 print(newId) // Outputs: ObjectId("65c3a2f...")
 ```
 
-### 58. what is index in mongodb? how it works? types of indexes?
+### 53. what is index in mongodb? how it works? types of indexes?
 A separate data structure (B-tree) that speeds up queries by avoiding full collection scans, at the cost of write overhead and storage.
 
 An index in MongoDB is like the alphabetical index at the back of a large book. Instead of reading every single page to find a specific word or topic, you look at the index first to see the exact page number. This helps MongoDB find data very fast.
@@ -2907,7 +2907,7 @@ Quick rules of thumb
 - Every index speeds up reads but slows down writes (insert/update must update the index too) and uses disk/RAM — don't over-index.
 - For compound indexes, order fields by: equality filters first, then sort fields, then range filters (the "ESR rule": Equality, Sort, Range).
 
-### 50. What is database connection pooling in mongodb?
+### 54. What is database connection pooling in mongodb?
 In MongoDB, connection pooling is built directly into the official drivers (Node.js, Python, Java, etc.) — you don't need a separate pooling library like you might with SQL databases. When you create a MongoClient, it automatically manages a pool of open TCP connections to the MongoDB server(s) and reuses them across queries.
 
 How it works in MongoDB specifically
@@ -2985,7 +2985,7 @@ Bottom line
 In MongoDB, pooling is automatic and tied to the MongoClient instance — the golden rule is: instantiate the client once, share it across your whole app, and let the driver handle connection reuse internally.
 
 
-### 50. What is ESR rule in index?
+### 55. What is ESR rule in index?
 The ESR Rule in MongoDB is a design guideline for ordering fields in a compound index to maximize query performance. ESR stands for Equality, Sort, and Range, which dictates the exact sequence of fields inside the index. It helps structuring indexes this way minimizes memory use and speeds up data retrieval.
 
 The ESR Field Order
@@ -3033,7 +3033,7 @@ Why this specific order is fast<br/>
 - Order Date second (S): Within those shipped orders, the index is already physically ordered by date. MongoDB reads them in order without using CPU memory to sort them.
 - Total Price last (R): MongoDB scans down the pre-sorted list and hands you only the items where the price is greater than 100.
 
-### 59. What is a compound index, and when would you use it?
+### 56. What is a compound index, and when would you use it?
 An index on multiple fields; A Compound Index is a single index structure that holds references to multiple fields within a collection's documents. MongoDB allows you to combine up to 32 fields in a single compound index. The order of the fields listed in the index is critical.
 
 When to Use It
@@ -3053,7 +3053,7 @@ db.users.createIndex({ status: 1, age: -1 })
 db.users.find({ status: "active", age: { $gte: 21 } })
 ```
 
-### 60. What is a TTL Index, when would you use it and how?
+### 57. What is a TTL Index, when would you use it and how?
 A TTL(Time to live) Index is a single-field index that MongoDB uses to automatically remove documents from a collection after a certain amount of time or at a specific clock time. It can only be built on fields that store a Date BSON type.
 
 When to Use It<br/>
@@ -3112,7 +3112,7 @@ db.createCollection("sensorReadings", {
 })
 ```
 
-### 61. What is Text Index, when would you use it and how?
+### 58. What is Text Index, when would you use it and how?
 A Text Index tokenizes and stems string content to support full-text search queries inside a collection. It strips out common stop words (like "the", "a", "and") and matches words based on their root forms (e.g., "running" matches "run"). A collection can only have one text index, but that single index can cover multiple fields.
 
 When to Use It<br/>
@@ -3167,7 +3167,7 @@ Why Use Weights?<br/>
 - Matches in Titles Matter More: A document with "database" in the title will rank significantly higher than a document where "database" only appears in the body content.
 - Fine-Tuning Control: It allows you to tweak search results based on user intent without changing your underlying data structure.
 
-### 62. What is Sparse Index, when would you use it and how?
+### 59. What is Sparse Index, when would you use it and how?
 A Sparse Index is an index that only contains entries for documents that actually possess the indexed field. It completely skips documents where the indexed field is missing or contains an explicit null value.
 
 When to Use It<br/>
@@ -3180,7 +3180,7 @@ How to Use It<br/>
 db.users.createIndex({ phoneNumber: 1 }, { unique: true, sparse: true })
 ```
 
-### 62. What is the difference between sparse and partial indexes?
+### 60. What is the difference between sparse and partial indexes?
 A sparse index only includes documents that actually contain the indexed field. A partial index goes further by letting you write a custom rule (like a filter) to decide which documents to include. A sparse index checks only for existence, while a partial index uses any condition you want.
 
 Sparse Indexes
@@ -3193,7 +3193,7 @@ Partial Indexes
 - Custom logic: Can filter by value, ranges, or multiple fields (e.g., only index users where age >= 18 and status == "active").
 - Use case: Best when you only care about speeding up queries for a specific subset of data.
 
-### 64. What is a covered query in mongodb?
+### 61. What is a covered query in mongodb?
 A covered query in MongoDB is a query that can be answered entirely by looking at an index, without reading any actual documents from the disk or memory.
 
 Think of it like using a book's index. If you only need to know what page "Database" is mentioned on, you can read it directly from the index page. You do not need to flip to the actual chapter to find out.
@@ -3238,7 +3238,7 @@ A query will fail to be covered if:
 - You try to query or return a field that is inside an array or a sub-document.
 - Any of the queried fields are equal to null.
 
-### 64. What are the downsides of over-indexing in mongodb?
+### 62. What are the downsides of over-indexing in mongodb?
 Over-indexing in MongoDB slows down write operations, consumes excessive RAM, and inflates disk storage because every insert, update, and delete must modify every relevant index structure. 
 
 Write Performance Degradation<br/>
@@ -3249,7 +3249,7 @@ Memory and Storage Bloat<br/>
 - RAM exhaustion: MongoDB and the WiredTiger storage engine attempt to keep active index pages cached in RAM for speed. Too many indexes crowd out working data.
 - Disk footprint expansion: Indexes take up physical space on disk alongside your main data collections, occasionally growing larger than the data itself if arrays or many fields are indexed.
 
-### 65. How many indexes is too many?
+### 63. How many indexes is too many?
 There is no hard limit, but more than 10 to 15 indexes per collection is generally considered too many for most production applications. MongoDB itself allows a maximum of 64 indexes per collection, but you should hit performance bottlenecks long before reaching that limit.
 
 When to Stop Adding Indexes<br/>
@@ -3257,7 +3257,7 @@ When to Stop Adding Indexes<br/>
 - The 1:1 Write-to-Read Ratio: If your collection handles as many write operations (inserts/updates) as read operations, keep your indexes under 5 to 8.
 - The Collection Purpose: High-volume logging or IoT ingestion collections should rarely have more than 2 or 3 indexes. Read-heavy catalogs can safely tolerate 15 to 20 indexes.
 
-### 63. Explain write concern and read concern in MongoDB?
+### 64. Explain write concern and read concern in MongoDB?
 In MongoDB, write concern controls how securely data is written to the database before the application gets a success acknowledgment, while read concern controls the isolation and freshness level of the data returned by queries. Together, they allow developers to balance application speed against data consistency and durability guarantees.
 
 Write Concern: Securing Data Entry<br/>
@@ -3330,7 +3330,7 @@ const safeData = await db.collection("users").find({ username: "alice" })
 Summary of Implementation Best Practices<br/>
 - For standard apps (Blogs, Social Feeds): Do nothing. MongoDB's automatic defaults (w: "majority", local read) balance safety and speed perfectly.- For critical apps (Finance, Inventory): Explicitly implement readConcern: { level: "majority" } on your queries to prevent dirty reads, and ensure j: true on your write concerns to protect against sudden power loss.
 
-### 56. What is Timestamp? How it works? What are the types of Timestamp?
+### 65. What is Timestamp? How it works? What are the types of Timestamp?
 Timestamping is the process of recording the exact time an event or operation happens. In databases, it helps track when data changes. MongoDB handles time using internal system counters and application-level date types to maintain data order and history.
 
 In MongoDB, createdAt, updatedAt, and expiresAt are BSON Date timestamp fields used to track a document's lifecycle, but they serve completely different operational purposes.
@@ -3381,7 +3381,7 @@ Here is the quick comparison of the three fields:<br/>
 - updatedAt: Tracks the latest modifications. It updates every single time any field changes. It helps with cache busting and synchronization.
 - expiresAt: Triggers automated data destruction. It is set to a future date to tell MongoDB when to delete the document via TTL indexes.
 
-### 58. How have you scaled MongoDB in a high-traffic application?
+### 66. How have you scaled MongoDB in a high-traffic application?
 To scale MongoDB in a high-traffic application, combine proactive query optimization, replica sets for read distribution, and horizontal sharding for massive write throughput. Ensuring that your active data set fits entirely within RAM remains the most critical factor for maintaining low latency under heavy loads.
 
 Performance Optimization and Indexing<br/>
@@ -3399,7 +3399,7 @@ Horizontal Scaling and Architecture<br/>
 - Choose a high-cardinality shard key that aligns tightly with your read and write access patterns to avoid data hotspots.
 - Utilize hashed sharding to distribute uniform write traffic evenly across shards, or range sharding if your application relies heavily on bounded range queries.
 
-### 64. How to find a slow queries in mongodb?
+### 67. How to find a slow queries in mongodb?
 To find slow queries in MongoDB, you can use the Database Profiler, check the MongoDB server logs, or analyze active requests using the $currentOp aggregation stage. By default, MongoDB logs any query that takes longer than 100 milliseconds to execute.
 
 Here is how to use each method to identify slow operations.
@@ -3449,7 +3449,7 @@ When you extract a slow query using the methods above, look for these two red fl
 
 The Fix: In 90% of cases, you can fix a slow query instantly by creating an Index on the fields you are searching by.
 
-### 57. How to optimize MongoDB queries performance?
+### 68. How to optimize MongoDB queries performance?
 To optimize MongoDB queries, you can use the following techniques:
 
 - Indexing: Create indexes on the fields you frequently search for to improve query performance.
@@ -3638,7 +3638,7 @@ By using a caching layer like Redis, you can reduce the number of queries to the
 - Use Proper Data Types: Use the proper data type for each field to reduce the size of data stored and improve query performance.
 - Monitoring and Maintenance: Regularly monitor the performance of your database and take proactive measures to address potential performance issues before they become problems.
 
-### 28. How do you update nested fields?
+### 69. How do you update nested fields?
 
 Use dot notation.
 
@@ -3651,7 +3651,7 @@ db.users.updateOne(
 );
 ```
 
-### 29. How to Handle Backups and Disaster Recovery in MongoDB?
+### 70. How to Handle Backups and Disaster Recovery in MongoDB?
 Handling backups and disaster recovery in MongoDB involves regularly creating backups of your data and having a plan for restoring data in case of failure. Methods include:
 
 - Mongodump/Mongorestore: Use the mongodump and mongorestore utilities to create and restore binary backups.
@@ -3659,7 +3659,7 @@ Handling backups and disaster recovery in MongoDB involves regularly creating ba
 - Cloud Backups: If using MongoDB Atlas, leverage automated backups provided by the service.
 - Replica Sets: Use replica sets to ensure data redundancy and high availability. Regularly test the failover and recovery process.
 
-### 30. What is MongoDB Vector Search and how is it useful in AI applications?
+### 71. What is MongoDB Vector Search and how is it useful in AI applications?
 MongoDB Vector Search is a built-in feature that stores and indexes mathematical representations of unstructured data—called vector embeddings—directly inside your standard JSON/BSON document database. It allows you to search data based on its semantic meaning and context rather than exact keyword matches.
 
 How It Works?<br/>
@@ -3674,7 +3674,7 @@ Use in AI Applications
 - AI Agents & Memory: Powers agentic systems by serving as both the knowledge retrieval engine and the short/long-term conversational memory store.- Recommendation Engines: Delivers personalized content, media, or product recommendations based on behavioral proximity and profile similarity.
 - Combined Filtering: Lets you combine vector similarity scores with strict operational filters (like date ranges, user permissions, or location) in a single query.
 
-### 30. What is MongoDB Atlas Search and how is it different from MongoDB Vector Search?
+### 72. What is MongoDB Atlas Search and how is it different from MongoDB Vector Search?
 MongoDB Atlas Search is a fully managed text-search tool built on Apache Lucene that performs fast keyword, fuzzy, and lexical searches. In contrast, MongoDB Atlas Vector Search evaluates numerical embedding arrays to execute semantic, meaning-based similarity matching for artificial intelligence workloads.
 
 Core Definitions
@@ -3698,7 +3698,7 @@ The key differences in a list format:
 - Atlas Search: $search
 - Atlas Vector Search: $vectorSearch
 
-### 29. How do you update array elements?
+### 73. How do you update array elements?
 
 Use positional operators.
 
@@ -3722,7 +3722,7 @@ db.orders.updateOne(
 );
 ```
 
-### 30. Explain positional operators ($, $[], $[identifier]).
+### 74. Explain positional operators ($, $[], $[identifier]).
 
 `$` updates first matching array element.
 
@@ -3752,10 +3752,10 @@ db.orders.updateOne(
 );
 ```
 
-### 54. How does MongoDB ensure high availability?
+### 75. How does MongoDB ensure high availability?
 MongoDB achieves high availability through replication. Replica sets store different copies of data across nodes so that if one node fails, another can take over.
 
-### 54. What happens if the primary node fails?
+### 76. What happens if the primary node fails?
 
 Replica set elects a new primary.
 
@@ -3763,7 +3763,7 @@ This is called failover.
 
 During election, writes may pause briefly.
 
-### 58. What are transactions?
+### 77. What are transactions?
 
 Transaction means multiple operations succeed together or fail together.
 
@@ -3777,7 +3777,7 @@ Update inventory
 
 If one fails, all should rollback.
 
-### 59. How do transactions work internally?
+### 78. How do transactions work internally?
 
 Basic steps:
 
@@ -3810,7 +3810,7 @@ try {
 }
 ```
 
-### 60. What are ACID properties in MongoDB?
+### 79. What are ACID properties in MongoDB?
 
 ACID means:
 
@@ -3821,7 +3821,7 @@ Isolation   -> transactions do not disturb each other
 Durability  -> committed data is saved
 ```
 
-### 70. How do you optimize slow MongoDB queries?
+### 80. How do you optimize slow MongoDB queries?
 
 Step-by-step:
 
@@ -3835,7 +3835,7 @@ Step-by-step:
 8. Put `$match` early in aggregation.
 9. Limit returned data.
 
-### 71. How do you identify missing indexes?
+### 81. How do you identify missing indexes?
 
 Signs:
 
@@ -3852,7 +3852,7 @@ db.users.find({ email: "paras@example.com" }).explain("executionStats");
 
 If output shows `COLLSCAN`, add index.
 
-### 72. where we should store the images, videos and files in nodejs app?
+### 82. where we should store the images, videos and files in nodejs app?
 In a Node.js application, you should store images, videos, and files in Cloud Object Storage (like Amazon S3 or Google Cloud Storage) and save only the file metadata and URLs in your database. Storing raw files directly inside a database or on your local server's disk causes severe scaling, performance, and security issues.
 
 The three main storage approaches, ranked from best to worst -<br/>
@@ -3900,7 +3900,7 @@ Security & Optimization Checklist<br/>
 - Validate File Types: Never trust the user's file extension. Check the magic numbers/mime-type of the file buffer to ensure a malicious user isn't uploading an executable .exe disguised as a .jpg.
 - Use Presigned URLs for Large Files: For large videos or assets, avoid routing the file through your Node.js server entirely. Generate an AWS S3 "presigned URL" in Node.js, send it to the client, and let the frontend upload directly to S3. This keeps your server memory completely clear.
 
-### 72. How do you perform SQL join equivalent in MongoDB?
+### 83. How do you perform SQL join equivalent in MongoDB?
 MongoDB provides aggregation operators like $lookup to perform SQL equivalent joins.
 
 Syntax:
@@ -3956,7 +3956,7 @@ db.orders.aggregate([
 ])
 ```
 
-### 75. What is Change Stream?
+### 84. What is Change Stream?
 
 Change Stream listens to changes in collection.
 
@@ -3972,7 +3972,7 @@ Example:
 db.orders.watch();
 ```
 
-### 76. What are Change Streams in MongoDB, and How are They Used?
+### 85. What are Change Streams in MongoDB, and How are They Used?
 Change Streams in MongoDB allow applications to listen for real-time changes to data in collections, databases, or entire clusters. They provide a powerful way to implement event-driven architectures by capturing insert, update, replace, and delete operations. To use Change Streams, you typically open a change stream cursor and process the change events as they occur.
 
 Example:
@@ -3986,7 +3986,7 @@ changeStream.on('change', (change) => {
 
 This example listens for changes in the orders collection and logs the change events.
 
-### 77. What is MongoDB Atlas, and How Does it Differ From Self-Hosted MongoDB?
+### 86. What is MongoDB Atlas, and How Does it Differ From Self-Hosted MongoDB?
 MongoDB Atlas is a fully managed cloud database service provided by MongoDB. It offers automated deployment, scaling, and management of MongoDB clusters across various cloud providers (AWS, Azure, Google Cloud). Key differences from self-hosted MongoDB include:
 
 - Managed Service: Atlas handles infrastructure management, backups, monitoring, and upgrades.
@@ -3995,7 +3995,7 @@ MongoDB Atlas is a fully managed cloud database service provided by MongoDB. It 
 - Global Distribution: Deploy clusters across multiple regions for low-latency access and high availability.
 - Integrations: Seamless integration with other cloud services and MongoDB tools.
 
-### 78. How to Handle Transactions in MongoDB?
+### 87. How to Handle Transactions in MongoDB?
 MongoDB supports multi-document ACID transactions by allowing us to perform a series of read and write operations across multiple documents and collections in a transaction. This ensures data consistency and integrity. To use transactions we typically start a session, begin a transaction, perform the operations and then commit or abort the transaction.
 
 Example in JavaScript:
@@ -4016,7 +4016,7 @@ try {
 }
 ```
 
-### 79. Describe the Process of Migrating Data from a Relational Database to MongoDB
+### 88. Describe the Process of Migrating Data from a Relational Database to MongoDB
 Migrating data from a relational database to MongoDB involves several steps:
 
 - Schema Design: Redesign the relational schema to fit MongoDB's document-oriented model. Decide on embedding vs. referencing, and plan for indexes and collections.
@@ -4028,7 +4028,7 @@ Migrating data from a relational database to MongoDB involves several steps:
 - Testing: Thoroughly test the application and the database to ensure everything works as expected.
 - Go Live: Deploy the MongoDB database in production and monitor the transition.
 
-### 78. Explain Time Series Collections.
+### 89. Explain Time Series Collections.
 
 Time Series collections store time-based data.
 
@@ -4045,7 +4045,7 @@ Example:
 temperature readings every minute
 ```
 
-### 79. Explain Wildcard Indexes.
+### 90. Explain Wildcard Indexes.
 
 Wildcard index indexes many fields dynamically.
 
@@ -4059,7 +4059,7 @@ Useful when document fields are flexible.
 
 But do not use everywhere blindly because it can increase index size.
 
-### 80. What are Retryable Writes?
+### 91. What are Retryable Writes?
 
 Retryable writes allow MongoDB driver to retry certain write operations if network error happens.
 
@@ -4071,7 +4071,7 @@ If temporary network issue happens, driver can safely retry the write.
 
 ## Section 7: Scenario-Based Questions
 
-### 81. Your query takes 10 seconds. How do you debug it?
+### 92. Your query takes 10 seconds. How do you debug it?
 
 Step-by-step:
 
@@ -4090,7 +4090,7 @@ Short answer:
 I start with explain(), check index usage, documents examined, execution time, sort stage, and then add or adjust indexes based on query pattern.
 ```
 
-### 82. A collection has 50 million documents. Pagination is slow. How would you improve it?
+### 93. A collection has 50 million documents. Pagination is slow. How would you improve it?
 
 Problem:
 
@@ -4116,7 +4116,7 @@ Add index:
 db.orders.createIndex({ _id: -1 });
 ```
 
-### 83. An index exists but MongoDB is not using it. Why?
+### 94. An index exists but MongoDB is not using it. Why?
 
 Possible reasons:
 
@@ -4134,7 +4134,7 @@ Debug:
 db.users.find({ email: "a@test.com" }).explain("executionStats");
 ```
 
-### 84. A document exceeds the 16 MB limit. What would you do?
+### 95. A document exceeds the 16 MB limit. What would you do?
 
 Fix:
 
@@ -4149,7 +4149,7 @@ Example:
 Do not store all comments inside post if comments can grow forever.
 ```
 
-### 85. Write operations have become slow after adding several indexes. Why?
+### 96. Write operations have become slow after adding several indexes. Why?
 
 Because every write must update all indexes.
 
@@ -4160,7 +4160,7 @@ Fix:
 - check index usage
 - avoid indexing fields with low value
 
-### 86. How would you design a chat application's database?
+### 97. How would you design a chat application's database?
 
 Collections:
 
@@ -4200,7 +4200,7 @@ db.messages.createIndex({ conversationId: 1, createdAt: -1 });
 db.conversations.createIndex({ participantIds: 1, updatedAt: -1 });
 ```
 
-### 87. How would you store product reviews?
+### 98. How would you store product reviews?
 
 If reviews are many, store in separate collection.
 
@@ -4233,7 +4233,7 @@ Index:
 db.reviews.createIndex({ productId: 1, createdAt: -1 });
 ```
 
-### 88. How would you design an inventory management system?
+### 99. How would you design an inventory management system?
 
 Collections:
 
@@ -4266,7 +4266,7 @@ Stock movement:
 }
 ```
 
-### 89. Users frequently search by name and email. What indexes would you create?
+### 100. Users frequently search by name and email. What indexes would you create?
 
 If exact email search:
 
@@ -4292,7 +4292,7 @@ For text search:
 db.users.createIndex({ name: "text", email: "text" });
 ```
 
-### 90. How would you migrate data from SQL to MongoDB?
+### 101. How would you migrate data from SQL to MongoDB?
 
 Step-by-step:
 
@@ -4309,7 +4309,7 @@ Step-by-step:
 
 ## Section 8: Coding Query Questions
 
-### 91. Find duplicate documents by email.
+### 102. Find duplicate documents by email.
 
 ```js
 db.users.aggregate([
@@ -4324,7 +4324,7 @@ db.users.aggregate([
 ]);
 ```
 
-### 92. Remove duplicate documents by email.
+### 103. Remove duplicate documents by email.
 
 Keep first document and delete remaining duplicates.
 
@@ -4344,7 +4344,7 @@ db.users.aggregate([
 });
 ```
 
-### 93. Return the top 5 highest-paid employees.
+### 104. Return the top 5 highest-paid employees.
 
 ```js
 db.employees.find()
@@ -4352,7 +4352,7 @@ db.employees.find()
   .limit(5);
 ```
 
-### 94. Find the second-highest salary.
+### 105. Find the second-highest salary.
 
 ```js
 db.employees.find()
@@ -4372,7 +4372,7 @@ db.employees.aggregate([
 ]);
 ```
 
-### 95. Count users by city.
+### 106. Count users by city.
 
 ```js
 db.users.aggregate([
@@ -4385,7 +4385,7 @@ db.users.aggregate([
 ]);
 ```
 
-### 96. Calculate monthly sales.
+### 107. Calculate monthly sales.
 
 ```js
 db.orders.aggregate([
@@ -4403,7 +4403,7 @@ db.orders.aggregate([
 ]);
 ```
 
-### 97. Join Orders and Users using $lookup.
+### 108. Join Orders and Users using $lookup.
 
 ```js
 db.orders.aggregate([
@@ -4419,7 +4419,7 @@ db.orders.aggregate([
 ]);
 ```
 
-### 98. Flatten nested arrays using $unwind.
+### 109. Flatten nested arrays using $unwind.
 
 ```js
 db.orders.aggregate([
@@ -4434,7 +4434,7 @@ db.orders.aggregate([
 ]);
 ```
 
-### 99. Calculate average ratings.
+### 110. Calculate average ratings.
 
 ```js
 db.reviews.aggregate([
@@ -4448,7 +4448,7 @@ db.reviews.aggregate([
 ]);
 ```
 
-### 100. Find products never ordered.
+### 111. Find products never ordered.
 
 ```js
 db.products.aggregate([
@@ -4464,7 +4464,7 @@ db.products.aggregate([
 ]);
 ```
 
-### 101. Implement pagination with sorting.
+### 112. Implement pagination with sorting.
 
 Basic pagination:
 
@@ -4491,7 +4491,7 @@ Index:
 db.orders.createIndex({ createdAt: -1 });
 ```
 
-### 102. Return latest order per customer.
+### 113. Return latest order per customer.
 
 ```js
 db.orders.aggregate([
@@ -4505,7 +4505,7 @@ db.orders.aggregate([
 ]);
 ```
 
-### 103. Update nested array elements.
+### 114. Update nested array elements.
 
 ```js
 db.orders.updateOne(
@@ -4519,7 +4519,7 @@ db.orders.updateOne(
 );
 ```
 
-### 104. Delete duplicate emails.
+### 115. Delete duplicate emails.
 
 ```js
 db.users.aggregate([
@@ -4537,7 +4537,7 @@ db.users.aggregate([
 });
 ```
 
-### 105. Find users inactive for the last 6 months.
+### 116. Find users inactive for the last 6 months.
 
 ```js
 db.users.find({
@@ -4549,7 +4549,7 @@ db.users.find({
 
 ## Section 9: App-Specific MongoDB Notes
 
-### 106. Explain MongoDB design of this MERN app.
+### 117. Explain MongoDB design of this MERN app.
 
 This app has collections like:
 
@@ -4575,7 +4575,7 @@ Simple design:
 - `teammemberships` connects users and teams.
 - `otptokens` stores temporary OTP data.
 
-### 107. How Account and User are related?
+### 118. How Account and User are related?
 
 Account is for authentication.
 
@@ -4583,7 +4583,7 @@ User is business data managed inside app.
 
 This separation is useful because login identity and managed user records are different concepts.
 
-### 108. How User and Skill are related?
+### 119. How User and Skill are related?
 
 User and Skill are many-to-many.
 
@@ -4597,7 +4597,7 @@ Use join collection:
 userskills
 ```
 
-### 109. Why use indexes in this app?
+### 120. Why use indexes in this app?
 
 Indexes help:
 
@@ -4613,7 +4613,7 @@ Example:
 db.users.createIndex({ ownerAccountId: 1, email: 1 }, { unique: true });
 ```
 
-### 110. Why use TTL index for OTP tokens?
+### 121. Why use TTL index for OTP tokens?
 
 OTP should expire automatically.
 
@@ -4635,49 +4635,49 @@ NEW QUESTIONSSSSSSSSS
 
 ## Most Important Short Answers
 
-### 111. MongoDB in one line
+### 122. MongoDB in one line
 
 ```text
 MongoDB is a NoSQL document database that stores data as BSON documents inside collections.
 ```
 
-### 112. Collection in one line
+### 123. Collection in one line
 
 ```text
 A collection is a group of MongoDB documents, similar to a table in SQL.
 ```
 
-### 113. Document in one line
+### 124. Document in one line
 
 ```text
 A document is one record in MongoDB, stored in BSON format.
 ```
 
-### 114. Index in one line
+### 125. Index in one line
 
 ```text
 An index helps MongoDB find data faster without scanning the whole collection.
 ```
 
-### 115. Aggregation in one line
+### 126. Aggregation in one line
 
 ```text
 Aggregation is a pipeline that processes documents step by step for filtering, grouping, joining, and reporting.
 ```
 
-### 116. Sharding in one line
+### 127. Sharding in one line
 
 ```text
 Sharding splits data across multiple servers for horizontal scaling.
 ```
 
-### 117. Replication in one line
+### 128. Replication in one line
 
 ```text
 Replication keeps copies of data on multiple servers for high availability.
 ```
 
-### 118. Transaction in one line
+### 129. Transaction in one line
 
 ```text
 A transaction makes multiple operations succeed together or fail together.

@@ -420,7 +420,7 @@ Interview answer:
 TypeScript works by statically checking JavaScript code using type annotations and inference. It reports type errors during development or build time, then compiles/transpiles the code to plain JavaScript because browsers and Node.js run JavaScript, not TypeScript types.
 ```
 
-### 5. What are disadvantages of TypeScript?
+### 6. What are disadvantages of TypeScript?
 
 TypeScript is helpful, but it is not free.
 
@@ -446,7 +446,7 @@ Interview answer:
 TypeScript improves safety and maintainability, but it adds learning curve, build step, and type complexity. It is most valuable in medium and large projects.
 ```
 
-### 6. TypeScript vs JavaScript?
+### 7. TypeScript vs JavaScript?
 
 JavaScript is dynamically typed. TypeScript is statically typed.
 
@@ -474,7 +474,7 @@ The runtime language is still JavaScript. TypeScript is the safety layer during 
 
 ## Basic Types
 
-### 7. What are basic TypeScript types?
+### 8. What are basic TypeScript types?
 
 Basic types describe the kind of value a variable can hold.
 
@@ -509,7 +509,7 @@ const emptyValue: null = null;
 
 Think of types like labels on boxes. If a box is labeled `number`, TypeScript stops you from putting a string inside it.
 
-### 8. How to type string, number, boolean?
+### 9. How to type string, number, boolean?
 
 These are the most common primitive types.
 
@@ -533,7 +533,7 @@ If TypeScript can clearly guess the type, you can let it infer.
 If the type is not obvious, write it explicitly.
 ```
 
-### 9. How to type arrays?
+### 10. How to type arrays?
 
 An array type tells TypeScript what kind of items are inside the array.
 
@@ -562,11 +562,11 @@ const users: User[] = [];
 
 This means `users` is an array where every item must match the `User` type.
 
-### 10. do we need typescript in dependencies or devdependencies while deploying in prod?
+### 11. do we need typescript in dependencies or devdependencies while deploying in prod?
 - TypeScript should be saved under devDependencies
 - Because browsers and Node.js cannot execute TypeScript directly, your code must be compiled (transpiled) into plain JavaScript before or during deployment. At production runtime, TypeScript is no longer used.
 
-### 11. Does typescript gets completely ignored while pushing to production?
+### 12. Does typescript gets completely ignored while pushing to production?
 Yes, TypeScript is completely ignored at runtime in production, but it plays a strict "gatekeeper" role right before your code gets pushed.
 
 If you build your project using standard tools like tsc, Webpack, Vite, or Esbuild, TypeScript is completely erased before pushing to production. 
@@ -576,7 +576,7 @@ If you build your project using standard tools like tsc, Webpack, Vite, or Esbui
 
 Note - During CI/CD pipelines, both things happen, but they are split into two completely separate actions. The type checking is ignored by the bundler to speed up build times, while your code is transpiled into JavaScript.
 
-### 10. What is tuple?
+### 13. What is tuple?
 
 A tuple is an array with a fixed number of positions, and each position has a known type.
 
@@ -603,7 +603,7 @@ Use tuples when position has meaning, like coordinates or fixed pairs:
 const point: [number, number] = [10, 20];
 ```
 
-### 11. What are readonly tuples?
+### 14. What are readonly tuples?
 
 A readonly tuple is a tuple that cannot be changed after creation.
 
@@ -636,7 +636,7 @@ Normal tuple = fixed shape.
 Readonly tuple = fixed shape and cannot be changed.
 ```
 
-### 12. What is union type?
+### 15. What is union type?
 
 A union type means a value can be one of several allowed types.
 
@@ -671,7 +671,7 @@ This prevents invalid values:
 const role: AccountRole = 'owner'; // error
 ```
 
-### 13. What is literal type?
+### 16. What is literal type?
 
 A literal type means the value must be exactly one specific value or one of a small set of exact values.
 
@@ -697,7 +697,7 @@ Literal types are useful when your app has known values like:
 - modes
 - API methods
 
-### 14. Difference between union type and literal type?
+### 17. Difference between union type and literal type?
 
 1. Literal Types (The Single Value)
 A literal type represents one specific exact value. It can be a specific string, number, or boolean.
@@ -788,7 +788,7 @@ Use literal types when only exact values are valid.
 Use union types when there is more than one valid option.
 ```
 
-### 15. What is any?
+### 18. What is any?
 
 `any` disable TypeScript checking for that value.
 
@@ -810,7 +810,7 @@ Do not check this. I know what I am doing.
 
 That can be useful during migration, but it removes TypeScript's safety. Prefer specific types or `unknown`.
 
-### 16. What is unknown?
+### 19. What is unknown?
 
 `unknown` means "I do not know the type yet".
 
@@ -847,7 +847,7 @@ Use unknown when data is unpredictable.
 Use type checks before using it.
 ```
 
-### 17. any vs unknown?
+### 20. any vs unknown?
 
 Both can hold any value, but they behave differently.
 
@@ -876,7 +876,7 @@ Interview answer:
 any disables type checking. unknown keeps type safety because you must narrow the value before using it.
 ```
 
-### 18. What is void?
+### 21. What is void?
 
 `void` means a function does not return a useful value.
 
@@ -903,7 +903,7 @@ Common examples:
 - dispatching actions
 - setting state
 
-### 19. What is never?
+### 22. What is never?
 
 `never` means a value should never exist or a function never finishes normally.
 
@@ -946,7 +946,7 @@ function checkRole(role: Role) {
 
 If later you add a new role and forget to handle it, TypeScript can warn you.
 
-### 20. null vs undefined in TypeScript?
+### 23. null vs undefined in TypeScript?
 
 `undefined` usually means a value was not assigned.
 
@@ -977,7 +977,7 @@ This means the property exists, but its value may intentionally be empty.
 
 ## Type Alias and Interface
 
-### 21. What is type alias?
+### 24. What is type alias?
 
 - A type alias gives a name to a type.
 
@@ -1100,7 +1100,7 @@ Beginner idea:
 type alias = nickname for a type
 ```
 
-### 22. What is interface?
+### 25. What is interface?
 
 An interface in TypeScript is a powerful tool used to define the exact structural shape of an object. Unlike type aliases, interfaces are strictly designed to describe objects and classes.
 
@@ -1327,7 +1327,7 @@ Beginner idea:
 interface = object contract/checklist
 ```
 
-### 23. type vs interface?
+### 26. type vs interface?
 
 Both can define object shapes, so beginners often get confused.
 
@@ -1364,7 +1364,7 @@ Interview answer:
 interface is best for object contracts. type is more flexible because it can represent unions, primitives, tuples, intersections, and advanced type operations.
 ```
 
-### 24. Can interface extend another interface?
+### 27. Can interface extend another interface?
 
 Yes. Extending means one interface can reuse another interface.
 
@@ -1387,7 +1387,7 @@ Now `AdminUser` must have:
 
 This is useful when multiple objects share common fields.
 
-### 25. What is intersection type?
+### 28. What is intersection type?
 
 An intersection combines multiple types into one type.
 
@@ -1465,7 +1465,7 @@ npm install --save-dev typescript @types/node @types/react @types/react-dom
   
 ## Object Types
 
-### 26. How to type an object?
+### 29. How to type an object?
 
 To type an object, describe the properties it must have.
 
@@ -1498,7 +1498,7 @@ const user: User = {
 }; // error because email is missing
 ```
 
-### 27. Optional property?
+### 30. Optional property?
 
 An optional property is a property that may or may not exist.
 
@@ -1535,7 +1535,7 @@ Beginner rule:
 property?: type means the property can be missing.
 ```
 
-### 28. Readonly property?
+### 31. Readonly property?
 
 A readonly property cannot be reassigned after it is created.
 
@@ -1558,7 +1558,7 @@ user.id = '2'; // error
 
 This is useful for values like IDs because they should not change after creation.
 
-### 29. What is the difference between readonly and const in TypeScript?
+### 32. What is the difference between readonly and const in TypeScript?
 
 `const` protects the variable binding.
 
@@ -1599,7 +1599,7 @@ const = cannot reassign variable
 readonly = cannot reassign property
 ```
 
-### 30. Index signature?
+### 33. Index signature?
 
 An index signature is used when an object can have dynamic keys.
 
@@ -1628,7 +1628,7 @@ const errors: Errors = {
 
 Use this when you do not know all property names in advance.
 
-### 30. What is declaration merging in TypeScript?
+### 34. What is declaration merging in TypeScript?
 Declaration merging is a unique feature where the TypeScript compiler automatically combines multiple separate declarations with the exact same name into a single definition possessing the features of all. Instead of throwing a "duplicate identifier" error, TypeScript blends the structures together.
 
 This behavior is incredibly helpful when you need to safely patch third-party library types, extend global variables, or split massive types into logical files.
@@ -1691,7 +1691,7 @@ namespace Album {
 
 ## Functions
 
-### 31. How to type function parameters and return?
+### 35. How to type function parameters and return?
 
 Function parameters should have types, and the return value can also have a type.
 
@@ -1721,7 +1721,7 @@ Beginner rule:
 Type inputs first. Then type output if it helps readability.
 ```
 
-### 32. Optional function parameter?
+### 36. Optional function parameter?
 
 An optional parameter may be skipped when calling the function.
 
@@ -1744,7 +1744,7 @@ string | undefined
 
 So you should handle the missing case.
 
-### 33. Default parameter?
+### 37. Default parameter?
 
 A default parameter gives a value when the caller does not pass one.
 
@@ -1765,7 +1765,7 @@ greet(); // Hello Guest
 
 Default parameters are often cleaner than checking `undefined` manually.
 
-### 34. Rest parameter?
+### 38. Rest parameter?
 
 A rest parameter collects many arguments into an array.
 
@@ -1785,7 +1785,7 @@ sum(1, 2, 3); // 6
 Accept any number of number arguments and store them in an array.
 ```
 
-### 35. Function type?
+### 39. Function type?
 
 A function type describes the shape of a function.
 
@@ -1816,7 +1816,7 @@ type ButtonProps = {
 };
 ```
 
-### 36. What is function overload?
+### 40. What is function overload?
 
 Function overload lets one function support multiple call patterns.
 
@@ -1838,7 +1838,7 @@ Use overloads when one function behaves differently depending on input types. Do
 
 ## Type Inference
 
-### 37. What is type inference?
+### 41. What is type inference?
 
 Type inference means TypeScript guesses the type from the value.
 
@@ -1866,7 +1866,7 @@ Beginner rule:
 If the value clearly shows the type, let TypeScript infer it.
 ```
 
-### 38. What is type inference in array?
+### 42. What is type inference in array?
 
 TypeScript can infer the type of array items.
 
@@ -1902,7 +1902,7 @@ const users: User[] = [];
 
 Without the type, TypeScript may not know what items will be added later.
 
-### 39. When should we add explicit types?
+### 43. When should we add explicit types?
 
 Add explicit types when TypeScript cannot safely guess or when the type is important for readers.
 
@@ -1924,7 +1924,7 @@ const [account, setAccount] = useState<Account | null>(null);
 
 Why explicit? Because `null` alone does not tell TypeScript that later the value can become an `Account`.
 
-### 40. What is contextual typing?
+### 44. What is contextual typing?
 
 Contextual typing means TypeScript understands a type from where the code is used.
 
@@ -1944,7 +1944,7 @@ This is common in React. TypeScript uses the JSX context to infer event types.
 
 ## Type Narrowing
 
-### 41. What is type narrowing, and how do type guards work?
+### 45. What is type narrowing, and how do type guards work?
 
 Type narrowing is when TypeScript looks at the code level and figures out the more specific type for a variable.
 
@@ -2000,7 +2000,7 @@ Here are the three most common ways to write a type guard:
 - Using in: Checks if an object contains a specific property.
 
 
-### 42. typeof narrowing?
+### 46. typeof narrowing?
 
 `typeof` checks primitive JavaScript types.
 
@@ -2026,7 +2026,7 @@ Use `typeof` for:
 - `symbol`
 - `bigint`
 
-### 43. instanceof narrowing?
+### 47. instanceof narrowing?
 
 `instanceof` checks whether a value was created from a class or constructor.
 
@@ -2050,7 +2050,7 @@ In this app, this pattern appears in error handling:
 error instanceof Error ? error.message : 'Something went wrong'
 ```
 
-### 44. in operator narrowing?
+### 48. in operator narrowing?
 
 The `in` operator checks whether a property exists in an object.
 
@@ -2071,7 +2071,7 @@ Inside the `if`, TypeScript knows `user` must be `Admin` because only `Admin` ha
 
 Use this when different object types have different properties.
 
-### 45. Discriminated union?
+### 49. Discriminated union?
 
 A discriminated union is a union where every option has a common literal property.
 
@@ -2105,7 +2105,7 @@ When `status` is `'success'`, TypeScript knows `data` exists. When `status` is `
 
 ## Generics
 
-### 46. What are Generics in TypeScript? Give examples in functions, classes, and type aliases.
+### 50. What are Generics in TypeScript? Give examples in functions, classes, and type aliases.
 
 - A generic type in TypeScript is a tool that allows you to create reusable, flexible code components that work across multiple data types instead of a single one, all while fully preserving type safety. Think of generics as passing arguments to your types, exactly like you pass arguments to your JavaScript functions.
 
@@ -2169,7 +2169,7 @@ You use generics whenever you write code that needs to work with multiple data t
 - UI Components: Building reusable elements (like dropdowns, tables, or lists) that render different types of data arrays.
 - Utility Functions: Writing helper methods (like arrays sorters, local storage wrappers, or object cloner utilities).
 
-### 47. Generic constraint?
+### 51. Generic constraint?
 
 A generic constraint limits what type is allowed.
 
@@ -2203,7 +2203,7 @@ Constraints are useful when you want flexibility, but still need certain propert
 
 ## Utility Types
 
-### 48. What are utility types?
+### 52. What are utility types?
 
 Utility types are built-in TypeScript helpers that allows to transform or modify existing types.
 
@@ -2228,7 +2228,7 @@ Beginner idea:
 Utility types are type shortcuts.
 ```
 
-### 49. Partial?
+### 53. Partial?
 
 `Partial<T>` makes every property optional.
 
@@ -2267,7 +2267,7 @@ setFilters(state, action: PayloadAction<Partial<UserFilters>>) {
 
 Only the changed filter fields need to be passed.
 
-### 50. Required?
+### 54. Required?
 
 `Required<T>` makes every optional property required.
 
@@ -2293,7 +2293,7 @@ type CompleteDraftUser = Required<DraftUser>;
 
 Use it when you have a draft shape but later need the complete version.
 
-### 51. Readonly?
+### 55. Readonly?
 
 `Readonly<T>` makes every property readonly.
 
@@ -2321,7 +2321,7 @@ user.name = 'Amit'; // error
 
 Use it when a function should read data but not mutate it.
 
-### 52. Pick?
+### 56. Pick?
 
 `Pick<T, K>` selects only some properties from a type.
 
@@ -2349,7 +2349,7 @@ type UserPreview = Pick<User, 'id' | 'name'>;
 
 Use `Pick` when you only need part of a larger type.
 
-### 53. Omit?
+### 57. Omit?
 
 `Omit<T, K>` removes some properties from a type.
 
@@ -2377,7 +2377,7 @@ type CreateUser = Omit<User, 'id' | 'createdAt'>;
 
 Use `Omit` when creating data where server-generated fields should not be provided by the frontend.
 
-### 54. Record?
+### 58. Record?
 
 `Record<K, T>` creates an object type with known key types and value types.
 
@@ -2406,7 +2406,7 @@ Record<string, UserProfile | null>
 
 That means keys are strings and values are either `UserProfile` or `null`.
 
-### 55. Exclude?
+### 59. Exclude?
 
 `Exclude<T, U>` removes members from a union.
 
@@ -2425,7 +2425,7 @@ type FinishedStatus = Exclude<Status, 'idle' | 'loading'>;
 
 Use it when you already have a union but need a smaller version of it.
 
-### 56. ReturnType?
+### 60. ReturnType?
 
 `ReturnType<T>` gets the return type of a function.
 
@@ -2443,7 +2443,7 @@ TypeScript looks at what `getUser` returns and creates a type from it.
 
 Use this when you do not want to manually duplicate a function's return shape.
 
-### 57. Parameters?
+### 61. Parameters?
 
 `Parameters<T>` gets the parameter types of a function as a tuple.
 
@@ -2463,7 +2463,7 @@ type CreateUserParams = Parameters<typeof createUser>;
 
 This is useful when wrapping or reusing function signatures.
 
-### 58. Awaited?
+### 62. Awaited?
 
 `Awaited<T>` gets the resolved value type of a Promise.
 
@@ -2483,7 +2483,7 @@ This is useful when working with async functions and API calls.
 
 ## Classes and Access Modifiers
 
-### 59. Does TypeScript support classes?
+### 63. Does TypeScript support classes?
 
 Yes. TypeScript supports JavaScript classes and adds type checking.
 
@@ -2503,7 +2503,7 @@ The `public name: string` shortcut creates a property and assigns it from the co
 
 Classes are less common in React components now, but they still appear in services, models, utilities, and backend code.
 
-### 60. public, private, protected?
+### 64. public, private, protected?
 
 These control where class properties can be accessed.
 
@@ -2539,7 +2539,7 @@ private = only this class
 protected = this class and child classes
 ```
 
-### 61. What is the difference between extends and implements in TypeScript?
+### 65. What is the difference between extends and implements in TypeScript?
 
 `extends` is for inheritance.
 
@@ -2589,7 +2589,7 @@ Simple answer:
 extends reuses behavior or fields. implements checks that a class matches a required shape.
 ```
 
-### 62. readonly?
+### 66. readonly?
 
 In a class, `readonly` means a property can be assigned when created, but not changed later.
 
@@ -2621,7 +2621,7 @@ Use it for values that should stay stable, like IDs.
 
 ## Enums and Alternatives
 
-### 63. What is enum?
+### 67. What is enum?
 
 An enum defines named constants.
 
@@ -2642,7 +2642,7 @@ const role = Role.Admin;
 
 Enums are useful, but many React TypeScript projects prefer string union types because they are simpler and produce less JavaScript.
 
-### 64. enum vs union type?
+### 68. enum vs union type?
 
 Union type:
 
@@ -2679,7 +2679,7 @@ For simple fixed string choices, use union types.
 
 ## Type Assertions
 
-### 65. What is type assertion?
+### 69. What is type assertion?
 
 A type assertion in TypeScript allows you to explicitly tell the compiler to treat a value as a specific type, overriding its automatically inferred type. It is used when you have more information about a value's type than TypeScript can determine on its own.
 
@@ -2731,7 +2731,7 @@ const myNumber = unknownData; // The "as number" is gone!
 console.log(typeof myNumber); // Prints "string", NOT "number"
 ```
 
-### 66. as vs angle bracket assertion?
+### 70. as vs angle bracket assertion?
 
 Both can assert types:
 
@@ -2754,7 +2754,7 @@ So in React projects, this is the common style:
 const input = element as HTMLInputElement;
 ```
 
-### 67. What is non-null assertion?
+### 71. What is non-null assertion?
 
 The non-null assertion operator `!` tells TypeScript:
 
@@ -2784,7 +2784,7 @@ Prefer checking or optional chaining. Use ! only when you are truly sure.
 
 ## TypeScript With React
 
-### 68. How to type React component props?
+### 72. How to type React component props?
 
 Create a type for the props object.
 
@@ -2814,7 +2814,7 @@ This is invalid:
 
 Props typing helps prevent wrong component usage.
 
-### 69. How to type children?
+### 73. How to type children?
 
 `children` is the content placed inside a component.
 
@@ -2840,7 +2840,7 @@ const Card = ({ children }: CardProps) => {
 
 `React.ReactNode` allows text, elements, fragments, null, and more.
 
-### 70. How to type useState?
+### 74. How to type useState?
 
 Sometimes TypeScript can infer state:
 
@@ -2864,7 +2864,7 @@ account starts as null, but later can be an Account.
 
 Without the explicit type, TypeScript may think the state can only be `null`.
 
-### 71. How to type event handlers?
+### 75. How to type event handlers?
 
 React events have specific types.
 
@@ -2886,7 +2886,7 @@ const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
 
 Why type events? Because then TypeScript knows what properties exist on `event.target` or `event.currentTarget`.
 
-### 72. How to type useRef?
+### 76. How to type useRef?
 
 `useRef` can store a DOM element or a mutable value.
 
@@ -2912,7 +2912,7 @@ Use optional chaining to avoid crashes:
 inputRef.current?.focus();
 ```
 
-### 73. How to type button props?
+### 77. How to type button props?
 
 If you build a reusable button, you may want it to accept normal button props plus custom props.
 
@@ -2931,7 +2931,7 @@ This means the component supports:
 
 This pattern is useful for components like `LoadingButton`.
 
-### 74. React.FC vs normal function?
+### 78. React.FC vs normal function?
 
 `React.FC` is one way to type components, but many teams prefer normal functions with explicit props.
 
@@ -2953,7 +2953,7 @@ This is simple and clear.
 
 ## TypeScript With Redux Toolkit
 
-### 75. How to type RootState?
+### 79. How to type RootState?
 
 `RootState` is the type of the entire Redux state.
 
@@ -2973,7 +2973,7 @@ Then it creates the `RootState` type automatically.
 
 This is better than manually writing the whole state shape.
 
-### 76. How to type AppDispatch?
+### 80. How to type AppDispatch?
 
 `AppDispatch` is the type of the Redux dispatch function.
 
@@ -2991,7 +2991,7 @@ If you use a typed dispatch, TypeScript understands calls like:
 dispatch(fetchUsers());
 ```
 
-### 77. Why create typed Redux hooks?
+### 81. Why create typed Redux hooks?
 
 Typed hooks let React components use Redux with proper TypeScript support.
 
@@ -3011,7 +3011,7 @@ Benefits:
 
 Instead of using raw `useDispatch` and `useSelector`, components use `useAppDispatch` and `useAppSelector`.
 
-### 78. How to type createAsyncThunk?
+### 82. How to type createAsyncThunk?
 
 `createAsyncThunk` has generic type parameters.
 
@@ -3041,7 +3041,7 @@ The three generic parts mean:
 
 This makes async Redux logic much safer.
 
-### 79. How to type PayloadAction?
+### 83. How to type PayloadAction?
 
 `PayloadAction<T>` tells TypeScript what type `action.payload` has.
 
@@ -3068,7 +3068,7 @@ That prevents reducers from using the wrong payload shape.
 
 ## API Typing
 
-### 80. How to type API response?
+### 84. How to type API response?
 
 API response types describe what the backend sends.
 
@@ -3094,7 +3094,7 @@ response.data // Account
 
 This gives autocomplete and catches wrong property access.
 
-### 81. How to type list API response?
+### 85. How to type list API response?
 
 List APIs usually return an array and sometimes metadata.
 
@@ -3123,7 +3123,7 @@ response.data // User[]
 response.meta.pagination.page // number
 ```
 
-### 82. Why type API responses?
+### 86. Why type API responses?
 
 API responses are one of the most important places to use TypeScript.
 
@@ -3150,7 +3150,7 @@ TypeScript does not validate runtime API data by itself.
 
 For critical data, use runtime validation with tools like Zod.
 
-### 83. How to type fetch wrapper?
+### 87. How to type fetch wrapper?
 
 A fetch wrapper can use generics so every API call can specify its response type.
 
@@ -3173,7 +3173,7 @@ In this project, `frontend/src/services/http.ts` uses this idea. The caller says
 
 ## tsconfig and Compiler
 
-### 84. How would you migrate a JavaScript project to TypeScript?
+### 88. How would you migrate a JavaScript project to TypeScript?
 
 Do it gradually. Do not rewrite everything in one attempt.
 
@@ -3197,7 +3197,7 @@ Start with boundaries: API data, props, forms, and shared functions.
 
 That gives the most value early.
 
-### 85. What is tsconfig.json, and why is it important?
+### 89. What is tsconfig.json, and why is it important?
 
 `tsconfig.json` tells TypeScript how to check and compile the project.
 
@@ -3227,7 +3227,7 @@ Example:
 
 In this app, `frontend/tsconfig.app.json` enables `strict: true`, which helps catch hidden bugs.
 
-### 86. What is strict mode?
+### 90. What is strict mode?
 
 `strict` turns on TypeScript's strongest common safety checks.
 
@@ -3252,7 +3252,7 @@ Interview answer:
 Strict mode makes TypeScript safer by catching more possible bugs during compilation.
 ```
 
-### 87. What is noImplicitAny?
+### 91. What is noImplicitAny?
 
 `noImplicitAny` reports an error when TypeScript would silently use `any`.
 
@@ -3274,7 +3274,7 @@ function add(a: number, b: number) {
 
 This keeps type safety from silently disappearing.
 
-### 88. What is strictNullChecks?
+### 92. What is strictNullChecks?
 
 `strictNullChecks` means `null` and `undefined` are not allowed unless you explicitly include them.
 
@@ -3299,7 +3299,7 @@ account?.name.toUpperCase();
 
 ## Advanced Types
 
-### 89. What is conditional type?
+### 93. What is conditional type?
 
 A conditional type chooses one type or another based on a condition.
 
@@ -3324,7 +3324,7 @@ type B = IsString<number>; // false
 
 Conditional types are advanced. You do not need them every day, but utility types often use them internally.
 
-### 90. What is the infer keyword used for in TypeScript?
+### 94. What is the infer keyword used for in TypeScript?
 
 `infer` is used inside conditional types to extract a type.
 
@@ -3359,7 +3359,7 @@ This is advanced, but the simple idea is:
 infer lets TypeScript capture part of another type.
 ```
 
-### 91. What is mapped type?
+### 95. What is mapped type?
 
 A mapped type creates a new type by looping over keys of another type.
 
@@ -3385,7 +3385,7 @@ If this feels difficult, remember:
 Mapped type = loop over properties at type level
 ```
 
-### 92. What are keyof, typeof, and in in TypeScript?
+### 96. What are keyof, typeof, and in in TypeScript?
 
 `keyof` creates a union of object keys.
 
@@ -3421,7 +3421,7 @@ typeof = type of a value
 in = check property exists
 ```
 
-### 93. What is template literal type?
+### 97. What is template literal type?
 
 A literal type represents one specific exact value. It can be a specific string, number, or boolean.
 
@@ -3444,7 +3444,7 @@ POST /api/auth/login
 
 Use this when strings follow a pattern.
 
-### 94. What is satisfies operator?
+### 98. What is satisfies operator?
 
 `satisfies` checks that a value matches a type without losing the specific inferred type.
 
@@ -3465,7 +3465,7 @@ Make sure routes is a Record<string, string>, but keep the exact keys home and s
 
 It is useful when you want checking without widening too much.
 
-### 95. What is const assertion?
+### 99. What is const assertion?
 
 `as const` tells TypeScript to infer the most specific readonly type.
 
@@ -3501,7 +3501,7 @@ type Role = (typeof roles)[number];
 
 ## Common TypeScript Mistakes
 
-### 96. Overusing any
+### 100. Overusing any
 
 Using `any` too much removes TypeScript's benefit.
 
@@ -3524,7 +3524,7 @@ Now TypeScript knows the response shape.
 
 Use `any` only as a temporary escape hatch.
 
-### 97. Trusting type assertion too much
+### 101. Trusting type assertion too much
 
 Type assertions do not validate runtime data.
 
@@ -3549,7 +3549,7 @@ Better:
 - avoid unnecessary assertions
 - use runtime validation for important external data
 
-### 98. Ignoring null and undefined
+### 102. Ignoring null and undefined
 
 Many runtime crashes happen because a value is `null` or `undefined`.
 
@@ -3577,7 +3577,7 @@ if (account) {
 
 TypeScript helps only if your types honestly include `null` when it is possible.
 
-### 99. Creating too complex types
+### 103. Creating too complex types
 
 Types should make code easier to understand.
 
@@ -3596,7 +3596,7 @@ If a type becomes too complex:
 
 Good TypeScript should help the next developer.
 
-### 100. Confusing optional and nullable
+### 104. Confusing optional and nullable
 
 Optional means the property may be missing.
 
@@ -3625,7 +3625,7 @@ This distinction matters when reading API responses.
 
 ## TypeScript With This App
 
-### 101. How this app types auth status?
+### 105. How this app types auth status?
 
 This app uses literal union types for auth status.
 
@@ -3651,7 +3651,7 @@ Why it helps:
 - reducers cannot set random strings
 - UI conditions become safer
 
-### 102. How this app types roles?
+### 106. How this app types roles?
 
 Roles are typed with string unions.
 
@@ -3670,7 +3670,7 @@ const role: AccountRole = 'owner'; // error
 
 This is useful for role-based UI and access checks.
 
-### 103. How this app types form values?
+### 107. How this app types form values?
 
 Forms use object types to describe the exact fields.
 
@@ -3697,7 +3697,7 @@ values.fullname; // error
 
 TypeScript catches it.
 
-### 104. How this app types paginated users?
+### 108. How this app types paginated users?
 
 Pagination data has its own type.
 
@@ -3730,7 +3730,7 @@ This tells components:
 - `pagination.page` is a number
 - `hasNextPage` is a boolean
 
-### 105. How this app types selectors?
+### 109. How this app types selectors?
 
 Selectors read data from Redux state.
 
@@ -3756,7 +3756,7 @@ This improves autocomplete and prevents wrong state access.
 
 ## Negative Oriented TypeScript Interview Questions
 
-### 106. Can TypeScript prevent all runtime errors?
+### 110. Can TypeScript prevent all runtime errors?
 
 No. TypeScript catches many type mistakes before runtime, but it cannot guarantee runtime data is correct.
 
@@ -3771,7 +3771,7 @@ If the backend returns the wrong shape, TypeScript will not magically know.
 
 TypeScript is compile-time safety. Runtime data still needs runtime validation when it matters.
 
-### 107. Does TypeScript exist at runtime?
+### 111. Does TypeScript exist at runtime?
 
 No. TypeScript types are removed during compilation.
 
@@ -3791,7 +3791,7 @@ if (user instanceof User) {} // not valid for type aliases
 
 Types help before the code runs.
 
-### 108. Is type assertion safe?
+### 112. Is type assertion safe?
 
 Not always.
 
@@ -3812,7 +3812,7 @@ Safer approach:
 - validate critical data
 - avoid assertions when TypeScript can infer correctly
 
-### 109. Why can any be dangerous?
+### 113. Why can any be dangerous?
 
 `any` disables type checking.
 
@@ -3831,7 +3831,7 @@ Do not check this value.
 
 Use `unknown` when data is unpredictable and then narrow it safely.
 
-### 110. Can TypeScript replace backend validation?
+### 114. Can TypeScript replace backend validation?
 
 No.
 
@@ -3847,7 +3847,7 @@ Backend must validate:
 
 TypeScript improves frontend correctness, but backend validation protects the system.
 
-### 111. Can TypeScript make JavaScript faster?
+### 115. Can TypeScript make JavaScript faster?
 
 Not directly.
 
@@ -3855,7 +3855,7 @@ TypeScript compiles to JavaScript. Runtime speed depends on the JavaScript that 
 
 TypeScript can indirectly help performance by making refactors safer and preventing bugs, but it is not a performance optimizer by itself.
 
-### 112. What happens if types are wrong?
+### 116. What happens if types are wrong?
 
 Wrong types give false confidence.
 
@@ -3883,7 +3883,7 @@ Beginner warning:
 Types are only useful if they describe reality.
 ```
 
-### 113. When should we avoid complex generic types?
+### 117. When should we avoid complex generic types?
 
 Avoid complex generics when they make code harder to understand than the problem itself.
 

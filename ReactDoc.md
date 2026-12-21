@@ -111,7 +111,7 @@ For a complete app, we commonly add:
 - API calls: fetch, axios, RTK Query
 - build tool: Vite
 
-### 2. why we use nextjs instead of react?
+### 3. why we use nextjs instead of react?
 We use Next.js instead of plain React because Next.js is a full-stack framework that provides built-in routing, rendering optimizations, and backend capabilities out of the box, whereas React is only a UI library that handles the view layer. 
 
 While plain React applications require you to manually choose, install, and configure external packages for basic necessities like routing and data fetching, Next.js provides a complete, production-ready environment with minimal setup.
@@ -169,7 +169,7 @@ Backend Integration
 - Plain React: Requires a separate backend server.
 - Next.js: Built-in API routes.
 
-### 3. What are React components?
+### 4. What are React components?
 
 Components are reusable UI building blocks.
 
@@ -188,7 +188,7 @@ Components can be:
 
 Modern React mostly uses functional components with hooks.
 
-### 4. Difference between React 18 and React 19 with features?
+### 5. Difference between React 18 and React 19 with features?
 
 React 18 and React 19 are both modern React versions, but their focus is different.
 
@@ -288,7 +288,7 @@ Important note:
 React 19 does not replace React 18 concepts. It builds on React 18. So understanding rendering, batching, transitions, Suspense, and hooks is still important.
 ```
 
-### 5. What is JSX?
+### 6. What is JSX?
 
 JSX[JavaScript XML] is a syntax extension that allow us to write HTML-like code inside JavaScript/TypeScript.
 
@@ -447,7 +447,7 @@ Interview answer:
 React Fragment lets us group multiple elements without adding an extra DOM node. It is useful when a component needs to return sibling elements but we do not want an unnecessary wrapper div. The short syntax is <>...</>, and the long syntax React.Fragment is used when we need to pass a key.
 ```
 
-### 6. Why do we use React?
+### 7. Why do we use React?
 
 Reasons:
 
@@ -468,7 +468,7 @@ Interview answer:
 React helps build reusable, state-driven UI components. We describe what UI should look like for a given state, and React updates the DOM efficiently when state changes.
 ```
 
-### 7. What is declarative UI?
+### 8. What is declarative UI?
 
 Declarative UI means describing what the UI should look like, not manually telling the browser every DOM operation.
 
@@ -480,7 +480,7 @@ return isLoggedIn ? <Dashboard /> : <SignIn />;
 
 React decides how to update the DOM.
 
-### 8. What is imperative UI?
+### 9. What is imperative UI?
 
 Imperative UI means manually controlling each step.
 
@@ -496,7 +496,7 @@ React is declarative.
 
 ## Props and State
 
-### 9. What are props?
+### 10. What are props?
 
 Props are inputs passed from parent component to child component.
 
@@ -512,7 +512,7 @@ const UserCard = ({ name }: { name: string }) => {
 
 Props are read-only.
 
-### 10. What is state?
+### 11. What is state?
 
 State is data managed inside a component.
 
@@ -528,7 +528,7 @@ const Counter = () => {
 };
 ```
 
-### 11. Difference between props and state?
+### 12. Difference between props and state?
 
 Props:
 
@@ -548,7 +548,7 @@ Interview answer:
 Props are external inputs passed to a component, while state is internal data managed by the component.
 ```
 
-### 12. Can props be modified?
+### 13. Can props be modified?
 
 No. Props should not be modified by child components.
 No, props cannot be changed by the component that receives them. props are strictly read-only and immutable. all React components must act like pure functions and must never modify their inputs. While a child component cannot alter its own props, the data can be changed using alternative architectural patterns.
@@ -592,7 +592,7 @@ function Child({ count, onIncrement }) {
 }
 ```
 
-### 13. What happens when state changes?
+### 14. What happens when state changes?
 
 When state changes:
 
@@ -601,7 +601,7 @@ When state changes:
 3. React compares old and new UI.
 4. React updates only changed DOM parts.
 
-### 14. What is the correct execution order of these React lifecycle phases and hooks is:
+### 15. What is the correct execution order of these React lifecycle phases and hooks is:
 ```js
 useEffect
 return
@@ -685,7 +685,7 @@ To remember this easily, group them into three execution buckets:
 - The Pre-Paint Block (Synchronous): useLayoutEffect cleanups and effects.
 - The Post-Paint Block (Asynchronous): useEffect cleanups and effects.
 
-### 15. How to access the previous props value in react?
+### 17. How to access the previous props value in react?
 In React functional components, you can access the previous props value by creating a custom hook using useRef and useEffect. This pattern works because useEffect runs after the component renders, allowing you to return the stored value before updating it with the new one.
 
 1. Create a Custom Hook<br/>
@@ -742,7 +742,7 @@ componentDidUpdate(prevProps, prevState) {
 }
 ```
 
-### 16. How to access the previous state value in react?
+### 18. How to access the previous state value in react?
 In React, the best way to access the previous state depends entirely on whether you want to update state based on its previous value or read the previous value during rendering/effects.
 
 1. Updating State Based on the Previous Value<br/>
@@ -809,7 +809,7 @@ function usePrevious(value) {
 }
 ```
 
-### 14. Is react unidirectional or bidirectional?
+### 19. Is react unidirectional or bidirectional?
 React uses a strict unidirectional (one-way) data flow. This design choice means data moves in a single direction throughout your application, specifically from parent components down to child components.
 
 How Unidirectional Flow Works in React
@@ -831,7 +831,7 @@ The primary benefits of this choice include:
 
 - Performance Control: React can seamlessly minimize unnecessary browser updates by knowing exactly which branch of the tree modified its state.
 
-### 15. how can we change the props value in react?
+### 20. how can we change the props value in react?
 In React, you cannot change props values directly within a child component because props are immutable (read-only). React follows a strict strict unidirectional data flow, meaning data can only flow downward from parent to child.
 
 To change a prop value, you must manage that data as state in the parent component and update it from there.
@@ -931,7 +931,7 @@ function UserCard({ firstName }) {
 }
 ```
 
-### 14. can we render list of item using for loop or forEach or filter?
+### 21. can we render list of item using for loop or forEach or filter?
 
 Yes, you can use a for loop or forEach to render a list of items in React, but you cannot use them inline inside your JSX block.
 
@@ -1011,7 +1011,7 @@ function StandardList() {
 
 Important Rule: Always Use a key PropNo matter which loop you choose, you must always provide a unique key prop to the outermost element in your loop. This helps React identify which items have changed, been added, or been removed, ensuring optimal performance.
 
-### 14. What are the ways to make a responsive application that supports all devices?
+### 22. What are the ways to make a responsive application that supports all devices?
 
 A responsive application adapts properly across mobile, tablet, laptop, desktop, and large screens.
 
@@ -1360,7 +1360,7 @@ I build responsive applications using a mobile-first approach, flexbox/grid layo
 
 ## Rendering
 
-### 15. What is rendering in React?
+### 23. What is rendering in React?
 
 Rendering means React calls the component function to calculate UI and what the UI should look likes.
 
@@ -1376,7 +1376,7 @@ const App = () => {
 
 React runs `App()` to know what UI should be.
 
-### 15. How does React decide which component to re-render?
+### 24. How does React decide which component to re-render?
 React decides to re-render a component based on a single core trigger: a change in state or context. If a component's state changes, or if it consumes a React Context value that changes, React schedules a re-render for that component and all of its child components.
 
 The complete evaluation process follows a strict top-down flow.
@@ -1394,7 +1394,7 @@ Once a re-render is triggered, React executes the component function to generate
 - Same Element Types: If the element type remains the same but attributes or props change, React leaves the underlying DOM node intact. It only updates the specific HTML attributes, CSS styles, or text content that actually changed.
 
 
-### 16. Difference between Render phase and Commit phase in React?
+### 25. Difference between Render phase and Commit phase in React?
 
 React update has two main phases:
 
@@ -1460,7 +1460,7 @@ Interview answer:
 In the render phase, React calls component functions and calculates the next UI tree. This phase should be pure and does not change the real DOM. In the commit phase, React applies the necessary changes to the real DOM, updates refs, and runs layout/effect lifecycles. Render can be paused or discarded in modern React, but commit is applied synchronously.
 ```
 
-### 17. What causes a re-render?
+### 26. What causes a re-render?
 
 Common causes:
 
@@ -1472,7 +1472,7 @@ Common causes:
 
 Note - Yes, by default in React, if a parent component re-renders, the child component will also re-render.
 
-### 18. What is conditional rendering?
+### 27. What is conditional rendering?
 
 Conditional rendering means showing UI based on condition.
 
@@ -1488,7 +1488,7 @@ Another example:
 {error ? <p>{error}</p> : null}
 ```
 
-### 19. What is list rendering?
+### 28. What is list rendering?
 
 Rendering array items using `map`.
 
@@ -1498,7 +1498,7 @@ Example:
 users.map((user) => <UserRow key={user.id} user={user} />);
 ```
 
-### 20. Why is key important in list rendering?
+### 29. Why is key important in list rendering?
 
 `key` helps React identify which list item changed, added, or removed.
 
@@ -1520,7 +1520,7 @@ If we have a unique key for all of the element and it gets deleted then element 
 
 ## Virtual DOM and Reconciliation
 
-### 21. What is Virtual DOM?
+### 30. What is Virtual DOM?
 
 Virtual DOM is a lightweight, and in-memory representation of the real DOM.
 
@@ -1534,7 +1534,7 @@ Note - If you set state to the exact same value it already has, React triggers a
 
 React uses the Object.is() comparison algorithm to determine if the state has actually changed.
 
-### 22. What is reconciliation?
+### 31. What is reconciliation?
 
 Reconciliation is React's process of comparing old and new element trees to decide what needs to update.
 
@@ -1544,7 +1544,7 @@ Interview answer:
 Reconciliation is the process where React compares previous and next UI trees and efficiently updates the real DOM.
 ```
 
-### 22. How re-rendered gets happened when a state gets changes?
+### 32. How re-rendered gets happened when a state gets changes?
 
 ```jsx
 import { useState } from 'react';
@@ -1613,7 +1613,7 @@ Conceptually, only 1 new Virtual DOM tree is created for this entire tree snapsh
 
 - Real DOM Paint: Because React is highly optimised, it skips updating the other elements in the real browser DOM. It updates only the single text node inside the real .address HTML element.
 
-### 23. Difference between Reconciliation and Diffing, and are both the same?
+### 33. Difference between Reconciliation and Diffing, and are both the same?
 No, Reconciliation and Diffing are not the same thing, but they are closely related.
 
 Think of Reconciliation as the entire project and Diffing as the specific step used to complete that project.
@@ -1652,7 +1652,7 @@ When you clicked the address div in your previous example, here is how both conc
 
 - Reconciliation Completes: React took the results of that Diffing step, went to the real browser DOM, and updated just that one text node. The reconciliation process is now complete.
 
-### 23. Does React always update the real DOM on render?
+### 34. Does React always update the real DOM on render?
 
 No.
 
@@ -1660,7 +1660,7 @@ React may re-render components but only update the real DOM if output changes.
 
 ## Hooks
 
-### 24. What are hooks?
+### 35. What are hooks?
 
 Hooks are functions that allows functional components use React features like state, effects, refs, and context.
 
@@ -1679,7 +1679,7 @@ Common hooks:
 - `useContext`
 - `useReducer`
 
-### 25. Rules of hooks?
+### 36. Rules of hooks?
 
 Rules:
 
@@ -1705,7 +1705,7 @@ useEffect(() => {
 }, [isLoggedIn]);
 ```
 
-### 26. What is the `use()` API in React 19?
+### 37. What is the `use()` API in React 19?
 
 The React `use()` API is a React 19 feature that lets a component read a resource directly during render.
 
@@ -1972,7 +1972,7 @@ Summary Checklist
 - Primitives are compared by Value. Same value = No re-run.
 - Objects/Arrays are compared by Reference. New reference = Re-runs every time.
 
-### 27. What is useState?
+### 38. What is useState?
 
 `useState` stores local component state. 
 
@@ -2000,7 +2000,7 @@ setCount((current) => current + 1);
 
 Use functional update when next value depends on previous value.
 
-### 28. Why state updates are asynchronous?
+### 39. Why state updates are asynchronous?
 
 React state updates behave asynchronously because they are batched together for performance optimization. While the state setter function itself executes synchronously under the hood to queue the update, React does not immediately mutate your state variable or trigger a re-render right after the function is called. Instead, it schedules the change to be applied on the next render cycle.
 
@@ -2048,7 +2048,7 @@ useEffect(() => {
 ```
 
 
-### 29. What is the purpose of callback function argument format of setState, and when should it be used?
+### 40. What is the purpose of callback function argument format of setState, and when should it be used?
 
 The callback function argument format means passing a function to the state setter instead of passing a direct value.
 
@@ -2193,7 +2193,7 @@ Interview answer:
 The callback function format of setState is used when the next state depends on the previous state. React may batch state updates, so reading the state variable directly can give the old render value. By passing a function like setCount(prev => prev + 1), React gives us the latest pending state and avoids stale state bugs. Use it for counters, toggles, array/object updates, multiple updates in one handler, and async callbacks.
 ```
 
-### 30. What is batching?
+### 41. What is batching?
 
 Batching means React groups multiple state updates into one render.
 
@@ -2206,7 +2206,7 @@ setRole('Admin');
 
 React can render once instead of twice.
 
-### 31. What is useEffect?
+### 42. What is useEffect?
 
 `useEffect` is a React Hook that allows you to run side effects in function components — things like fetching data, subscribing to something, manually changing the DOM, or setting timers. It runs after React renders the component.
 
@@ -2228,7 +2228,7 @@ useEffect(() => {
 }, []);
 ```
 
-### 32. useEffect dependency array?
+### 43. useEffect dependency array?
 
 No dependency array:
 
@@ -2256,7 +2256,7 @@ useEffect(() => {
 
 Runs when `userId` changes.
 
-### 33. What is cleanup in useEffect?
+### 44. What is cleanup in useEffect?
 
 Cleanup runs before effect re-runs or component unmounts.
 
@@ -2281,7 +2281,7 @@ Use cleanup for:
 - event listeners
 - aborting requests
 
-### 34. What is useLayoutEffect?
+### 45. What is useLayoutEffect?
 
 `useLayoutEffect` is a React hook that runs after React updates the DOM but before the browser paints the screen.
 
@@ -2471,7 +2471,7 @@ Use useEffect for side effects after paint.
 Use useLayoutEffect only when you must read or change layout before paint.
 ```
 
-### 35. What is useImperativeHandle in react?
+### 46. What is useImperativeHandle in react?
 The useImperativeHandle hook is a built-in React function that allows you to customize the object instance and specific methods exposed through a ref from a child component to its parent.
 
 By default, passing a ref down directly gives the parent access to the entire underlying DOM element or component instance. This hook lets you limit, control, or entirely redefine that access.
@@ -2538,7 +2538,7 @@ function ParentComponent() {
 
 ⚠️ Important Note: In the vast majority of cases, React favors a declarative data flow using props and state. You should only reach for useImperativeHandle as a last resort when passing props down does not cleanly solve the problem.
 
-### 36. What is forwardRef?
+### 47. What is forwardRef?
 In React, forwardRef is a utility function that allows a parent component to pass a reference (ref) down through a child component directly to one of its underlying DOM nodes. 
 
 By default, React functional components cannot receive a ref prop because they do not have component instances. Wrapping a child component in forwardRef fixes this limitation.
@@ -2602,7 +2602,7 @@ function MyInput({ label, ref }) {
 ```
 
 
-### 35. How to use the `useId` hook to generate unique IDs?
+### 48. How to use the `useId` hook to generate unique IDs?
 
 `useId` is a React hook used to generate a unique, stable ID for accessibility attributes.
 
@@ -2747,7 +2747,7 @@ Interview answer:
 useId is a React hook that generates a unique and stable ID for a component. It is mainly used for accessibility, such as connecting label with input using htmlFor and id, or connecting input with helper/error text using aria-describedby. We should not use useId for list keys because keys should come from stable data like database IDs. Also, hooks cannot be called inside map callbacks.
 ```
 
-### 36. Difference between Webpack and Babel?
+### 49. Difference between Webpack and Babel?
 
 Webpack and Babel solve different problems in a React app.
 
@@ -2801,7 +2801,7 @@ Babel transpiles modern JavaScript or JSX into browser-compatible JavaScript. We
 
 In this project, we use Vite instead of Webpack. Vite handles development/build tooling, and the React plugin handles React/JSX transformation.
 
-### 37. What is React Fiber?
+### 50. What is React Fiber?
 
 Earlier React used to do all rendering task in one single go. If the task was heavy to filter/Search the record, UI used to get freeze.
 
@@ -2866,7 +2866,7 @@ function ProductList({ products }) {
 }
 ```
 
-### 38. What is React Portal?
+### 51. What is React Portal?
 
 React Portal lets a component render its JSX into a different DOM node outside its normal parent DOM hierarchy.
 
@@ -2932,7 +2932,7 @@ Interview answer:
 React Portal is used to render a component's UI into a different DOM node outside the parent DOM hierarchy. It is commonly used for modals, tooltips, dropdowns, and overlays. The DOM position changes, but the component still remains part of the same React tree, so context and React event bubbling still work.
 ```
 
-### 39. What is React Profiler?
+### 52. What is React Profiler?
 
 React Profiler is a tool used to measure rendering performance in a React application.
 
@@ -3017,7 +3017,7 @@ Interview answer:
 React Profiler is used to measure component rendering performance. It helps identify slow components, unnecessary re-renders, and expensive updates. We can use the React DevTools Profiler or the Profiler component. It does not fix performance by itself, but it helps us decide where optimization is actually needed.
 ```
 
-### 40. What is React Compiler?
+### 53. What is React Compiler?
 
 React Compiler is a build-time optimization tool from the React team.
 
@@ -3114,7 +3114,7 @@ Interview answer:
 React Compiler is a build-time optimization tool that automatically memoizes React code where it is safe. It can reduce the need for manual useMemo, useCallback, and React.memo. It depends on components being pure and following the Rules of React. It improves performance by reducing unnecessary re-renders, but it does not replace good architecture or profiling.
 ```
 
-### 41. How to find out the root cause for API slowness?
+### 54. How to find out the root cause for API slowness?
 
 API slowness can happen because of - 
 - frontend code - Text inputs fire API calls on every single keystroke during a search. Broken scroll listeners trigger continuous, duplicate API requests. 
@@ -3398,7 +3398,7 @@ Final interview answer:
 For API slowness, I debug layer by layer: browser Network tab, frontend duplicate calls, request timing, backend logs, database query time, external services, payload size, and infrastructure metrics. I use request IDs to connect frontend and backend logs. After measuring, I fix the actual bottleneck, such as adding indexes, pagination, caching, debouncing, reducing payload size, or moving slow work to background jobs.
 ```
 
-### 42. What is hydration in React, and what role does hydration play in server-side rendering?
+### 55. What is hydration in React, and what role does hydration play in server-side rendering?
 
 Hydration is the process where React takes static HTML that was already generated on the server and makes it interactive in the browser.
 
@@ -3529,7 +3529,7 @@ Important interview point:
 Hydration does not create HTML from scratch. It reuses server-rendered HTML and attaches React behavior to it.
 ```
 
-### 43. Difference between Server-Side Rendering and Client-Side Rendering?
+### 56. Difference between Server-Side Rendering and Client-Side Rendering?
 
 This is mainly a React/frontend architecture question, not a core JavaScript question.
 
@@ -3630,7 +3630,7 @@ Important interview point:
 SSR does not mean no JavaScript. If the page is interactive, React still needs JavaScript for hydration. CSR means JavaScript creates the UI in the browser from the beginning.
 ```
 
-### 44. How do you decide whether a component should be server-rendered or client-rendered?
+### 57. How do you decide whether a component should be server-rendered or client-rendered?
 
 This is a valid and important interview question, especially for Next.js, SSR, and React Server Components.
 
@@ -3685,7 +3685,7 @@ Important interview point:
 SSR improves the initial HTML and SEO, but the component still needs hydration if it is interactive. Client rendering is better for browser-only and interaction-heavy UI.
 ```
 
-### 45. What is infinite render loop?
+### 58. What is infinite render loop?
 
 An infinite render loop happens when state updates repeatedly during render or effect.
 
@@ -3699,7 +3699,7 @@ useEffect(() => {
 
 This changes `count`, effect runs again, and loop continues.
 
-### 46. What is useRef?
+### 59. What is useRef?
 
 `useRef` stores a mutable value that does not cause re-render.
 
@@ -3720,7 +3720,7 @@ const renderCount = useRef(0);
 renderCount.current += 1;
 ```
 
-### 47. useRef vs useState?
+### 60. useRef vs useState?
 
 `useState`:
 
@@ -3732,7 +3732,7 @@ renderCount.current += 1;
 - does not cause re-render
 - used for mutable values/DOM refs
 
-### 48. What is useMemo?
+### 61. What is useMemo?
 
 `useMemo` memoizes a calculated value.
 
@@ -3747,7 +3747,7 @@ const filteredUsers = useMemo(
 
 Use it when calculation is expensive or reference stability matters.
 
-### 49. What is useCallback?
+### 62. What is useCallback?
 
 `useCallback` memoizes a function reference.
 
@@ -3785,7 +3785,7 @@ useCallback memoizes the function, meaning React returns the same function insta
 - Including the function in dependency arrays of useEffect or other hooks.
 - Avoiding unnecessary re-renders caused by changing function references.
 
-### 50. What is useTransition?
+### 63. What is useTransition?
 
 `useTransition` is a React hook used to mark some state updates as non-urgent, and It helps React prioritize urgent UI updates first.
 
@@ -3869,7 +3869,7 @@ Final interview shortcut:
 useTransition is used when a state update is expensive and can be treated as low priority.
 ```
 
-### 51. What is useDeferredValue and why is React's useDeferredValue hook useful?
+### 64. What is useDeferredValue and why is React's useDeferredValue hook useful?
 
 In simple terms, useDeferredValue is a built-in React hook that tells React to delay updating a heavy part of your UI so your app stays fast and responsive. This allows you prioritize critical user interactions (like typing in an input box) over heavy tasks (like rendering a massive search results list).
 
@@ -4113,7 +4113,7 @@ The primary difference is that -
 
 Both hooks leverage React's concurrent rendering to keep the user interface responsive during heavy computational tasks.
 
-### 52. useMemo vs useCallback?
+### 65. useMemo vs useCallback?
 
 `useMemo` memoizes a value.
 
@@ -4133,7 +4133,7 @@ This is roughly:
 useCallback(fn, deps) === useMemo(() => fn, deps)
 ```
 
-### 53. How useMemo and useCallback works behind the scene?
+### 66. How useMemo and useCallback works behind the scene?
 The reason they look different is because useCallback and useMemo are designed for different purposes, even though they're closely related.
 
 In fact, useCallback is essentially a special case of useMemo.
@@ -4625,7 +4625,7 @@ Easy way to remember
 - useCallback → Memoize a function.
 - PureComponent → Class component equivalent of React.memo with shallow prop and state comparison.
 
-### 54. What is useContext?
+### 67. What is useContext?
 
 `The useContext hook` in React is a built-in function that allows functional components to access and subscribe the data from a context object without manually passing props through intermediate components. 
 
@@ -4649,7 +4649,7 @@ Use Context for app-wide values like:
 
 Avoid putting frequently changing large state in Context if it causes unnecessary renders.
 
-### 55. What is useReducer?
+### 68. What is useReducer?
 
 `useReducer` is a built-in hook in react that allows to manages complex local state using reducer function.
 
@@ -4698,7 +4698,7 @@ When should you use useReducer instead of useState?
 - Dependent state: When the next state depends heavily on the previous state.
 - Complex logic: When different events affect the same piece of state in different ways.
 
-### 56. What is a custom hook?
+### 69. What is a custom hook?
 
 A custom hook is a reusable function that uses React hooks.
 
@@ -4729,7 +4729,7 @@ Custom hook name should start with `use`.
 
 ## Forms
 
-### 57. Controlled vs uncontrolled components?
+### 70. Controlled vs uncontrolled components?
 - Controlled components rely on React state to manage form data
 - Controlled input: 
 
@@ -4752,7 +4752,7 @@ const inputRef = useRef<HTMLInputElement | null>(null);
 
 DOM controls the value.
 
-### 58. Which is better: controlled or uncontrolled?
+### 71. Which is better: controlled or uncontrolled?
 
 Controlled is better when:
 
@@ -4767,7 +4767,7 @@ Uncontrolled is useful when:
 - file inputs
 - integration with non-React libraries
 
-### 59. How to handle form validation?
+### 72. How to handle form validation?
 
 Common approach:
 
@@ -4786,7 +4786,7 @@ For large apps:
 
 ## Component Communication
 
-### 60. How parent passes data to child?
+### 73. How parent passes data to child?
 
 Using props.
 
@@ -4794,7 +4794,7 @@ Using props.
 <UserCard user={user} />
 ```
 
-### 61. How child sends data to parent?
+### 74. How child sends data to parent?
 
 Using callback prop.
 
@@ -4816,7 +4816,7 @@ const Child = ({ onSelect }: { onSelect: (id: string) => void }) => {
 };
 ```
 
-### 62. What is prop drilling?
+### 75. What is prop drilling?
 
 Prop drilling means passing props through many levels just to reach a deeply nested component.
 
@@ -4827,7 +4827,7 @@ Solutions:
 - component composition
 - custom hooks
 
-### 63. What is lifting state up?
+### 76. What is lifting state up?
 
 Moving shared state to the nearest common parent.
 
@@ -4844,7 +4844,7 @@ Pass value/callback to both
 
 ## Routing
 
-### 64. What is React Router?
+### 77. What is React Router?
 
 React Router is a routing library for React apps and the current version of React Router is 7.18.1.
 
@@ -4879,7 +4879,7 @@ The library provides different router types depending on your target deployment:
 - HashRouter: Uses window.location.hash for legacy servers that cannot rewrite paths.
 - MemoryRouter: Keeps history entirely in memory, making it ideal for testing suites.
 
-### 65. What is protected route?
+### 78. What is protected route?
 
 Protected route allows access only when user is authenticated.
 
@@ -4895,7 +4895,7 @@ In this app:
 frontend/src/components/ProtectedRoute.tsx
 ```
 
-### 66. What is public route?
+### 79. What is public route?
 
 Public route is accessible without login.
 
@@ -4907,7 +4907,7 @@ In this app:
 frontend/src/components/PublicRoute.tsx
 ```
 
-### 67. What is Navigate?
+### 80. What is Navigate?
 
 `Navigate` redirects user to another route.
 
@@ -4919,7 +4919,7 @@ Example:
 
 ## State Management
 
-### 68. When to use local state?
+### 81. When to use local state?
 
 Use local state when data belongs to one component.
 
@@ -4930,7 +4930,7 @@ Examples:
 - selected tab
 - local loading state
 
-### 69. When to use global state?
+### 82. When to use global state?
 
 Use global state when many parts of app need same data.
 
@@ -4942,7 +4942,7 @@ Examples:
 - skills
 - notifications/toasts
 
-### 70. What is Redux?
+### 83. What is Redux?
 
 Redux is a predictable state management library.
 
@@ -4956,7 +4956,7 @@ Core ideas:
 - dispatch
 - selectors
 
-### 71. What is Redux Toolkit?
+### 84. What is Redux Toolkit?
 
 Redux Toolkit is the recommended way to write Redux.
 
@@ -4986,7 +4986,7 @@ export const store = configureStore({
 });
 ```
 
-### 72. What is Thunk in Redux?
+### 85. What is Thunk in Redux?
 In Redux Toolkit (RTK), a thunk is a function that contains delayed, asynchronous logic. Because a standard Redux store can only handle synchronous data flow, Redux Toolkit automatically includes the Redux Thunk middleware by default to let you perform side effects like fetching API data.
 
 - How createAsyncThunk Works
@@ -4998,7 +4998,7 @@ When you create an async thunk, you provide an action type prefix and a payload 
 
 - rejected: Dispatched if the Promise fails or rejects.
 
-### 73. Difference between Thunk and Saga in Redux?
+### 86. Difference between Thunk and Saga in Redux?
 
 Thunk and Saga are both Redux middleware used to handle side effects like API calls, async flows, and delayed actions.
 
@@ -5152,7 +5152,7 @@ Final answer:
 For most Redux Toolkit applications, I choose Thunk because it is simple and built in. I choose Saga only when the async flow becomes complex enough that Saga's generator-based control flow provides real value.
 ```
 
-### 74. What is reducer?
+### 87. What is reducer?
 
 Reducer is a pure function that calculates next state from current state and action.
 
@@ -5162,7 +5162,7 @@ Concept:
 nextState = reducer(currentState, action);
 ```
 
-### 75. What is action?
+### 88. What is action?
 
 An action is an object describing what happened.
 
@@ -5175,7 +5175,7 @@ Example:
 }
 ```
 
-### 76. What is dispatch?
+### 89. What is dispatch?
 
 Dispatch sends an action to Redux store.
 
@@ -5185,7 +5185,7 @@ Example:
 dispatch(fetchUsers());
 ```
 
-### 77. What is selector?
+### 90. What is selector?
 
 Selector reads data from Redux state.
 
@@ -5201,7 +5201,7 @@ Usage:
 const users = useAppSelector(selectUsers);
 ```
 
-### 78. What is createAsyncThunk?
+### 91. What is createAsyncThunk?
 
 `createAsyncThunk` handles async Redux logic.
 
@@ -5219,7 +5219,7 @@ It creates:
 - fulfilled action
 - rejected action
 
-### 79. What is Redux middleware?
+### 92. What is Redux middleware?
 
 Middleware runs between dispatching action and reducer.
 
@@ -5236,7 +5236,7 @@ In this app:
 frontend/src/app/toastMiddleware.ts
 ```
 
-### 80. What is Immer?
+### 93. What is Immer?
 
 Immer lets us write mutable-looking reducer code while keeping state immutable internally.
 
@@ -5248,7 +5248,7 @@ state.items.push(user);
 
 Redux Toolkit uses Immer behind the scenes.
 
-### 81. What is selector stability warning?
+### 94. What is selector stability warning?
 
 React Redux warns when a selector returns a new reference for same input.
 
@@ -5271,7 +5271,7 @@ This issue happened in this app in the skills selector and was fixed by using a 
 
 ## Performance Optimization
 
-### 82. How to secure the React APP?
+### 95. How to secure the React APP?
 Securing a React app requires layers of protection at both the client level and the server level. The most critical step is preventing Cross-Site Scripting (XSS) by allowing React to auto-escape data, avoiding dangerouslySetInnerHTML, and sanitizing user inputs. Always treat the frontend as untrusted.
 
 - Use Rate limit
@@ -5284,7 +5284,7 @@ Securing a React app requires layers of protection at both the client level and 
 - Avoid direct DOM Access
 - Secure react server-side rendering
 
-### 83. How to optimize React performance?
+### 96. How to optimize React performance?
 
 Common ways:
 
@@ -5299,7 +5299,7 @@ Common ways:
 - split code with lazy loading
 - avoid unnecessary global state changes
 
-### 86. What causes unnecessary re-render?
+### 97. What causes unnecessary re-render?
 
 Common causes:
 
@@ -5310,7 +5310,7 @@ Common causes:
 - selector returning new array/object every time
 - unstable keys
 
-### 87. Difference between `npm create vite@latest my-react-app -- --template react` and `npx create-react-app my-react-app`?
+### 98. Difference between `npm create vite@latest my-react-app -- --template react` and `npx create-react-app my-react-app`?
 
 Both commands create a new React project, but they use different project setup tools.
 
@@ -5389,7 +5389,7 @@ You can see that from:
 "build": "tsc -b && vite build"
 ```
 
-### 88. What happens behind the scenes when we create a React project using Vite or Create React App?
+### 99. What happens behind the scenes when we create a React project using Vite or Create React App?
 
 When you run a project setup command, it does not magically create React by itself.
 
@@ -5461,7 +5461,7 @@ Mount the React App component inside that element
 
 So the setup command creates the project structure, but React starts running when the browser loads the entry file and React renders `<App />`.
 
-### 89. What is the new root API using `createRoot` in React 18?
+### 100. What is the new root API using `createRoot` in React 18?
 
 React 18 introduced the new root API using `createRoot`.
 
@@ -5605,7 +5605,7 @@ Interview answer:
 createRoot is the React 18 root API used to mount a React application. Instead of calling ReactDOM.render directly, we first create a root object using createRoot(container), then call root.render(<App />). This enables React 18 features like automatic batching and concurrent rendering foundation. For SSR, we should use hydrateRoot instead of createRoot.
 ```
 
-### 90. How can we render multiple separate React roots on a single web page?
+### 101. How can we render multiple separate React roots on a single web page?
 
 We can render multiple separate React roots by calling `createRoot` independently for each target DOM container.
 
@@ -5726,7 +5726,7 @@ Interview answer:
 To render multiple React roots on one page, we call createRoot separately for each DOM container. Each root is isolated, with its own state, context, and lifecycle. This is useful for widgets, micro-frontends, or gradual migration from legacy apps. If roots need to communicate, we use external stores, custom DOM events, URL state, or backend state because React Context does not cross root boundaries.
 ```
 
-### 92. What is Suspense and what is the use of Suspense?
+### 102. What is Suspense and what is the use of Suspense?
 
 `Suspense` is a React component that helps to show fallback UI while part of the UI is not ready yet.
 
@@ -5774,7 +5774,7 @@ Interview answer:
 Suspense is used to show fallback UI while a component or resource is not ready. In normal React apps, it is commonly used with React.lazy for lazy loading components. While the lazy component is loading, Suspense shows a loader, and once the component code is loaded, React renders the actual component.
 ```
 
-### 93. How to avoid new object prop each render?
+### 103. How to avoid new object prop each render?
 
 Bad:
 
@@ -5790,7 +5790,7 @@ const filters = useMemo(() => ({ status: 'active' }), []);
 <Table filters={filters} />;
 ```
 
-### 94. When should we use Lazy Loading in React?
+### 104. When should we use Lazy Loading in React?
 
 Lazy loading means loading a component only when it is needed instead of loading it in the initial JavaScript bundle.
 
@@ -5849,7 +5849,7 @@ Interview answer:
 We should use lazy loading for components or routes that are not required immediately, especially heavy or rarely used parts like admin pages, reports, charts, editors, or modals. It helps reduce the initial bundle size and improves first load performance. In React, lazy loading is usually done with React.lazy and Suspense.
 ```
 
-### 95. Difference between Suspense and Manual Loader?
+### 105. Difference between Suspense and Manual Loader?
 
 Both `Suspense` and manual loaders show loading UI, but they are used for different waiting situations.
 
@@ -5909,7 +5909,7 @@ Interview answer:
 Suspense shows fallback UI while a lazy component or supported async resource is not ready. Manual loader means we create our own loading state, usually for API calls. Suspense is declarative and boundary-based, while manual loaders are state-based and controlled by our component logic.
 ```
 
-### 96. What is code splitting?
+### 106. What is code splitting?
 
 Code splitting breaks app bundle into smaller chunks.
 
@@ -5954,7 +5954,7 @@ Common Strategies for Code Splitting
 - Route-Based Splitting: Splitting code based on the pages/routes of your app. For instance, a user visiting the /login route won't have to download the JavaScript code required for the /admin-dashboard route until they actually navigate there.
 - Component-Based Splitting: Splitting heavy, conditional elements within a page. Excellent candidates include modals, graphs/charts libraries, tabs, or rich text editors that aren’t visible immediately when the page loads.
 
-### 97. What is bundle optimization in React?
+### 107. What is bundle optimization in React?
 Bundle optimization in React is the process of reducing the file size of your production JavaScript bundles to make your application load and run faster. While code splitting breaks your app into smaller pieces, bundle optimization focuses on making those pieces as light and efficient as possible.
 
 Smaller bundles mean less data for users to download, faster browser parsing times, and a significantly better user experience.
@@ -5975,7 +5975,7 @@ Production Optimization Checklist
 - Optimize Images: Large images inside your source folder can bloat assets. Use modern formats like WebP or AVIF and implement lazy-loading for off-screen visuals.
 - Use CDNs for Heavy Assets: Move static assets, fonts, or even large unchanged dependencies out of your local bundle and host them on a Content Delivery Network (CDN).
 
-### 98. What is Tree Shaking in React?
+### 108. What is Tree Shaking in React?
 Tree shaking is a build-time optimization technique that automatically removes unused or "dead" JavaScript code from your final production bundle. In React applications, tree shaking is critical for keeping bundle sizes small, accelerating initial page load times, and ensuring a fast user experience.
 
 Modern bundlers like Vite and Webpack execute tree shaking automatically during a production build, provided your code follows standard conventions.
@@ -5987,7 +5987,7 @@ Tree shaking relies entirely on the static architecture of ES Modules (ESM) usin
 - Dead Code Elimination: Any component, function, or library utility that has no active reference path is completely stripped away from the compiled production asset.
 - The Catch: Tree shaking does not work with CommonJS syntax (require() and module.exports) because those dependencies are determined dynamically at runtime.
 
-### 98. What is the difference between Vite and Webpack?
+### 109. What is the difference between Vite and Webpack?
 The core difference between Vite and Webpack is how they handle your code during development. Webpack bundles your entire application before serving it, whereas Vite serves your source code directly to the browser using modern native browser features, making development speeds nearly instantaneous.
 
 1. Development Speed
@@ -6010,7 +6010,7 @@ The core difference between Vite and Webpack is how they handle your code during
 Vite: Uses an out-of-the-box configuration policy. It natively supports TypeScript, JSX, and CSS modules without manual setup. Its plugin system is built on Rollup's universal API.
 - Webpack: Offers total configuration control. It relies heavily on complex custom webpack.config.js setups, custom loaders (like babel-loader, css-loader), and plugins. It has the largest ecosystem of plugins in existence.
 
-### 97. What is list virtualization? How do you optimize a large list (virtualization)??
+### 110. What is list virtualization? How do you optimize a large list (virtualization)??
 
 To optimize a large list in React, you use list virtualization (also called windowing). Instead of rendering thousands of DOM nodes, virtualization only renders the items currently visible in the viewport plus a small buffer.
 
@@ -6031,7 +6031,7 @@ Libraries:
 
 ## API Calls
 
-### 98. Where should API calls be made?
+### 111. Where should API calls be made?
 
 Common places:
 
@@ -6047,7 +6047,7 @@ In this app:
 API calls are mostly handled through Redux thunks and service files.
 ```
 
-### 99. How to fetch data in useEffect?
+### 112. How to fetch data in useEffect?
 
 ```tsx
 useEffect(() => {
@@ -6069,7 +6069,7 @@ useEffect(() => {
 }, []);
 ```
 
-### 100. Why avoid directly making useEffect callback async?
+### 113. Why avoid directly making useEffect callback async?
 
 Bad:
 
@@ -6093,7 +6093,7 @@ useEffect(() => {
 }, []);
 ```
 
-### 101. How to handle loading and error state?
+### 114. How to handle loading and error state?
 
 Example:
 
@@ -6115,7 +6115,7 @@ In Redux apps, common statuses are:
 'idle' | 'loading' | 'succeeded' | 'failed'
 ```
 
-### 102. How to cancel API request?
+### 115. How to cancel API request?
 
 Use `AbortController`.
 
@@ -6265,7 +6265,7 @@ For fast search, I debounce the input to reduce API calls and handle race condit
 
 ## Authentication in React
 
-### 103. How does React know user is logged in?
+### 116. How does React know user is logged in?
 
 Usually by auth state.
 
@@ -6284,7 +6284,7 @@ dispatch(bootstrapAuth());
 
 Backend checks HTTP-only cookie and returns session/account.
 
-### 104. Can React read HTTP-only cookie?
+### 117. Can React read HTTP-only cookie?
 
 No.
 
@@ -6298,7 +6298,7 @@ Example:
 GET /api/auth/session
 ```
 
-### 105. Why use credentials: include?
+### 118. Why use credentials: include?
 
 In fetch:
 
@@ -6314,7 +6314,7 @@ In this app:
 frontend/src/services/http.ts
 ```
 
-### 106. How protected route works in this app?
+### 119. How protected route works in this app?
 
 Concept:
 
@@ -6328,7 +6328,7 @@ return children;
 
 The route guard uses Redux auth state.
 
-### 107. How role-based UI works?
+### 120. How role-based UI works?
 
 Example:
 
@@ -6344,7 +6344,7 @@ Backend must also enforce authorization.
 
 ## React Patterns
 
-### 113. What is composition?
+### 121. What is composition?
 
 Composition means building components by combining smaller components.
 
@@ -6364,7 +6364,7 @@ Usage:
 </Card>
 ```
 
-### 114. What are Higher-Order Components (HOCs)?
+### 122. What are Higher-Order Components (HOCs)?
 
 A Higher-Order Component, or HOC, is a function that takes a component as input and returns a new enhanced component.
 
@@ -6475,7 +6475,7 @@ Interview answer:
 A Higher-Order Component is a function that takes a component and returns a new component with extra behavior. It is useful for reusing common component logic like authentication, permissions, logging, or loading UI. HOCs follow composition and do not mutate the original component. In modern React, custom hooks are often preferred for sharing stateful logic, but HOCs are still important to understand.
 ```
 
-### 117. What is children prop?
+### 123. What is children prop?
 
 `children` lets component render nested content.
 
@@ -6489,7 +6489,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
 
 ## Error Handling
 
-### 118. What is Error Boundary?
+### 124. What is Error Boundary?
 
 Error Boundary catches rendering errors in child component tree.
 
@@ -6523,7 +6523,7 @@ Error boundaries do not catch:
 - async errors
 - server errors
 
-### 119. How to handle API errors?
+### 125. How to handle API errors?
 
 Common pattern:
 
@@ -6539,7 +6539,7 @@ In this app, toast middleware also shows success/error messages.
 
 ## React Strict Mode
 
-### 120. What is StrictMode?
+### 126. What is StrictMode?
 
 StrictMode helps find problems during development.
 
@@ -6561,13 +6561,13 @@ StrictMode is a development-only tool that helps detect unsafe side effects and 
 
 ## Common Tricky Questions
 
-### 121. Why does useEffect run twice in development?
+### 127. Why does useEffect run twice in development?
 
 Because React StrictMode intentionally mounts/unmounts/remounts components in development to detect unsafe effects.
 
 Production does not behave the same way.
 
-### 122. Why not update state directly?
+### 128. Why not update state directly?
 
 Bad:
 
@@ -6584,11 +6584,11 @@ Good:
 setUser({ ...user, name: 'New Name' });
 ```
 
-### 123. Why state should be immutable?
+### 129. Why state should be immutable?
 
 Immutability helps React detect changes and makes updates predictable.
 
-### 124. Why component names should start with capital letter?
+### 130. Why component names should start with capital letter?
 
 React treats lowercase tags as HTML elements.
 
@@ -6604,13 +6604,13 @@ Bad:
 <userCard />
 ```
 
-### 125. Why hooks cannot be conditional?
+### 131. Why hooks cannot be conditional?
 
 React relies on hook call order.
 
 If hooks are conditional, order can change between renders and React cannot match hook state correctly.
 
-### 126. What is stale closure?
+### 132. What is stale closure?
 
 Stale closure happens when a function captures old state/props.
 
@@ -6634,7 +6634,7 @@ Fix:
 - use functional update
 - use ref for latest value
 
-### 127. Why use functional state update?
+### 133. Why use functional state update?
 
 Use when new state depends on previous state.
 
@@ -6644,7 +6644,7 @@ setCount((current) => current + 1);
 
 This avoids stale state issues.
 
-### 128. Why not use array index as key?
+### 134. Why not use array index as key?
 
 Index key can break UI when list order changes.
 
@@ -6656,7 +6656,7 @@ Problems:
 
 Use stable ID instead.
 
-### 129. What is client-side rendering?
+### 135. What is client-side rendering?
 
 Client-side rendering means browser receives minimal HTML and JavaScript builds the UI in the browser.
 
@@ -6687,7 +6687,7 @@ Do not skip the short answers. In interviews, start with the short answer first,
 
 This section is for deeper interview answers. The goal is not only to define each concept, but to explain how React thinks internally and what mistakes developers usually make.
 
-### 1. Rendering Cycle
+### 136. Rendering Cycle
 
 Interview answer:
 
@@ -6905,7 +6905,7 @@ Common mistake:
 Do not say "React re-renders the whole DOM." React re-renders component functions, then updates only the necessary DOM parts.
 ```
 
-### 2. Component Lifecycle in Functional Components
+### 137. Component Lifecycle in Functional Components
 
 Interview answer:
 
@@ -7005,7 +7005,7 @@ cleanup for userId 1
 run effect for userId 2
 ```
 
-### 3. useEffect Deep Dive
+### 138. useEffect Deep Dive
 
 Interview answer:
 
@@ -7259,7 +7259,7 @@ Common interview mistake:
 Do not use useEffect for every calculation. If a value can be calculated from props or state during render, calculate it during render or use useMemo if it is expensive.
 ```
 
-### 4. useRef
+### 139. useRef
 
 Interview answer:
 
@@ -7498,7 +7498,7 @@ Interview answer:
 In React 19, a callback ref can return a cleanup function. This lets us set up logic when a DOM node is attached and clean it up when that node is removed. It is useful for DOM observers, third-party widgets, and DOM event subscriptions. It keeps ref setup and cleanup together, but normal useRef values do not need cleanup.
 ```
 
-### 5. useMemo
+### 140. useMemo
 
 Interview answer:
 
@@ -7575,7 +7575,7 @@ Important:
 useMemo is a performance optimization, not a guarantee of business logic correctness.
 ```
 
-### 6. useCallback
+### 141. useCallback
 
 Interview answer:
 
@@ -7649,7 +7649,7 @@ Use `useCallback` when:
 
 Do not use it everywhere. If the child is not memoized and the function reference is not used as a dependency, `useCallback` may not help.
 
-### 7. React.memo
+### 142. React.memo
 
 Interview answer:
 
@@ -7752,7 +7752,7 @@ Bad comparison:
 
 If UI displays `user.name` and name changes while id stays same, the component may show stale data.
 
-### 8. Shallow vs Deep Comparison
+### 143. Shallow vs Deep Comparison
 
 Interview answer:
 
@@ -7848,7 +7848,7 @@ oldProps.user.name === newProps.user.name -> true
 
 React usually avoids deep comparison because it can be expensive for large objects.
 
-### 11. State Batching
+### 144. State Batching
 
 Interview answer:
 
@@ -7915,7 +7915,7 @@ Important interview line:
 State behaves like a snapshot. Each render has its own state values.
 ```
 
-### 12. Context API
+### 145. Context API
 
 Interview answer:
 
@@ -8087,7 +8087,7 @@ Good Context use cases:
 
 Avoid using Context as a replacement for all state management. For frequently changing large state, Redux, Zustand, or colocated state may be better.
 
-### 13. Custom Hooks
+### 146. Custom Hooks
 
 Interview answer:
 
@@ -8216,7 +8216,7 @@ function useUser(enabled: boolean) {
 }
 ```
 
-### 14. Reconciliation and Virtual DOM
+### 147. Reconciliation and Virtual DOM
 
 Interview answer:
 
@@ -8315,7 +8315,7 @@ Common mistake:
 Virtual DOM does not mean React avoids the DOM completely. React still updates the real DOM, but it calculates those updates efficiently.
 ```
 
-### 15. key Prop
+### 148. key Prop
 
 Interview answer:
 
@@ -8400,7 +8400,7 @@ Best practice:
 Use a stable unique ID from the data whenever possible.
 ```
 
-### 16. Controlled vs Uncontrolled Components
+### 149. Controlled vs Uncontrolled Components
 
 Interview answer:
 
@@ -8487,7 +8487,7 @@ Common mistake:
 Do not switch an input from uncontrolled to controlled during its lifetime. For example, avoid value={undefined} first and value="Paras" later.
 ```
 
-### 17. What is useReducer?
+### 150. What is useReducer?
 
 Interview answer:
 
@@ -8541,7 +8541,7 @@ function Counter() {
 }
 ```
 
-### 18. When to use useReducer instead of useState?
+### 151. When to use useReducer instead of useState?
 
 Use `useState` when state is simple:
 
@@ -8589,7 +8589,7 @@ Good:
 return { count: state.count + 1 };
 ```
 
-### 18. State vs Props
+### 152. State vs Props
 
 Interview answer:
 
@@ -8703,7 +8703,7 @@ Key interview summary:
 State is owned and changed by a component. Props are received from a parent and should not be mutated. Data flows down through props, and events flow up through callbacks.
 ```
 
-### 19. Handling Double Click on Payment Button
+### 153. Handling Double Click on Payment Button
 
 Interview question:
 
@@ -8883,7 +8883,7 @@ Strong final interview answer:
 I will disable the payment button after the first click to prevent accidental double submission in the UI. But I will not rely only on frontend logic. On the backend, I will use an idempotency key, check order/payment status, add database constraints, and use payment gateway idempotency or webhooks. This ensures that even if two API requests are sent, only one payment is actually processed.
 ```
 
-### 20. Route Change or Component Unmount During API Call
+### 154. Route Change or Component Unmount During API Call
 
 Interview questions:
 
@@ -9101,7 +9101,7 @@ If the user changes route during an API call, the component may unmount before t
 
 These questions are more common in Next.js, SSR, and React Server Components interviews. They are useful after you understand normal React rendering, hydration, and client-side rendering.
 
-### 21. What is hydration mismatch?
+### 155. What is hydration mismatch?
 
 Hydration mismatch happens when the HTML generated on the server is different from what React renders on the client during hydration.
 
@@ -9156,7 +9156,7 @@ Important point:
 If a value can be different between server and browser, avoid rendering it directly during SSR. Render it after mount using useEffect or make the component client-only.
 ```
 
-### 22. Why can window, document, or localStorage cause issues in SSR?
+### 156. Why can window, document, or localStorage cause issues in SSR?
 
 `window`, `document`, and `localStorage` exist only in the browser.
 
@@ -9216,7 +9216,7 @@ Interview answer:
 Browser APIs like window, document, and localStorage are not available during server rendering. I avoid using them during render. If I need them, I access them inside useEffect or guard them with typeof window !== 'undefined'.
 ```
 
-### 23. What is the difference between Server Component and Client Component?
+### 157. What is the difference between Server Component and Client Component?
 
 Server Components render on the server.
 
@@ -9315,7 +9315,7 @@ Interview answer:
 Server Components are used for server-side data fetching and rendering UI without shipping extra JavaScript to the browser. Client Components are used when the UI needs interactivity, hooks, browser APIs, or event handlers.
 ```
 
-### 24. When should we use SSR vs CSR?
+### 158. When should we use SSR vs CSR?
 
 Use SSR when the page should be visible quickly, SEO-friendly, and available in the initial HTML.
 
@@ -9370,7 +9370,7 @@ I use SSR for public, SEO-heavy, content-first pages. I use CSR for private, int
 
 These topics are useful for mid-level React interviews and real-world frontend discussions.
 
-### 25. What is React Suspense?
+### 159. What is React Suspense?
 
 React Suspense lets a component wait for something before rendering and show a fallback UI during that waiting time.
 
@@ -9425,7 +9425,7 @@ When to use:
 Use Suspense when part of the UI can wait and you want to show a fallback while that part loads.
 ```
 
-### 26. What is React Portal?
+### 160. What is React Portal?
 
 React Portal lets us render a component outside its normal parent DOM hierarchy.
 
@@ -9480,7 +9480,7 @@ When to use:
 Use Portal when the UI should visually escape its parent container, such as modals, tooltips, dropdowns, and toast overlays.
 ```
 
-### 27. What is React Performance Profiling?
+### 161. What is React Performance Profiling?
 
 React performance profiling means measuring component render behavior to find slow renders or unnecessary re-renders.
 
@@ -9540,7 +9540,7 @@ Final answer:
 I use React DevTools Profiler to find slow or unnecessary renders. Then I optimize only the measured problem using memoization, state placement, list virtualization, or component splitting.
 ```
 
-### 28. What are React Query and RTK Query?
+### 162. What are React Query and RTK Query?
 
 React Query and RTK Query are libraries for managing server state.
 
@@ -9638,7 +9638,7 @@ Final interview answer:
 For simple or medium apps, React Query is great for API caching without Redux. If the project already uses Redux Toolkit, RTK Query is often a natural choice because API calls, caching, and generated hooks fit into the Redux architecture.
 ```
 
-### 29. What is Accessibility in React?
+### 163. What is Accessibility in React?
 
 Accessibility means building UI that can be used by everyone, including users who use keyboard navigation, screen readers, or assistive technologies.
 
@@ -9720,7 +9720,7 @@ In React, I make components accessible by using semantic HTML, proper form label
 
 This section covers important React 19 features with legacy comparison, new syntax, examples, and interview-ready explanations.
 
-### 1. What are Actions for async form/state updates in React 19?
+### 164. What are Actions for async form/state updates in React 19?
 
 Actions are functions that handle async updates, usually from forms or transitions.
 
@@ -9815,7 +9815,7 @@ Interview answer:
 Actions in React 19 let us pass async functions to forms or transitions. They simplify async form/state updates by letting React coordinate submission, pending states, errors, and UI updates. Instead of manually handling onSubmit, preventDefault, FormData, and loading state, we can use form action functions with hooks like useActionState and useFormStatus.
 ```
 
-### 2. What is `useOptimistic` in React 19?
+### 165. What is `useOptimistic` in React 19?
 
 useOptimistic is a built-in React Hook introduced in React 19 that allows you to optimistically update the UI while an asynchronous operation (like a network request) is still processing. Instead of leaving users staring at a loading spinner, it temporarily renders the expected successful outcome immediately. 
 
@@ -9954,7 +9954,7 @@ Interview answer:
 useOptimistic lets us show an optimistic UI update before the server confirms the result. It improves perceived performance. For example, a comment can appear immediately with a sending state while the API request is still pending.
 ```
 
-### 3. What is `useActionState` in React 19?
+### 166. What is `useActionState` in React 19?
 
 `useActionState` helps manage state returned from an Action.
 
@@ -10031,7 +10031,7 @@ Interview answer:
 useActionState is used with React 19 Actions to manage the result of an async form action. It returns the latest action state, a form action function, and pending status. It is useful for validation messages, success messages, and form submission state.
 ```
 
-### 4. What is `useFormStatus` in React 19?
+### 167. What is `useFormStatus` in React 19?
 
 `useFormStatus` reads the status of the nearest parent form submission.
 
@@ -10089,7 +10089,7 @@ Interview answer:
 useFormStatus gives information about the nearest parent form submission, such as pending status. It is useful for reusable submit buttons because the button can disable itself or show loading text without receiving pending as a prop.
 ```
 
-### 5. What is the `use()` API for reading Promises and Context?
+### 168. What is the `use()` API for reading Promises and Context?
 
 The React 19 `use()` API lets us read a resource during render.
 
@@ -10172,7 +10172,7 @@ Interview answer:
 The React 19 use() API lets components read Promises or Context during render. When reading a Promise, React suspends the component until the Promise resolves, so we use Suspense for fallback UI. Unlike normal hooks, use() can be called conditionally or inside loops.
 ```
 
-### 6. How can `ref` be passed as a normal prop in React 19?
+### 169. How can `ref` be passed as a normal prop in React 19?
 
 In React 19, `ref` can be passed as a normal prop to function components.
 
@@ -10227,7 +10227,7 @@ Interview answer:
 React 19 allows ref to be passed as a normal prop to function components, reducing the need for forwardRef in many cases. The component can receive ref in its props and pass it to a DOM element.
 ```
 
-### 7. What are cleanup functions for refs in React 19?
+### 170. What are cleanup functions for refs in React 19?
 
 In React 19, callback refs can return a cleanup function.
 
@@ -10291,7 +10291,7 @@ Interview answer:
 React 19 allows callback refs to return cleanup functions. This is useful when attaching observers, third-party widgets, or DOM event listeners to a DOM node. When the ref is detached, React runs the cleanup function.
 ```
 
-### 8. What does `<Context>` can be used directly as a provider mean?
+### 171. What does `<Context>` can be used directly as a provider mean?
 
 In React 19, a Context object itself can be rendered directly as a provider.
 
@@ -10338,7 +10338,7 @@ Interview answer:
 React 19 lets us use the Context object directly as a provider. Instead of writing <ThemeContext.Provider value={theme}>, we can write <ThemeContext value={theme}>. It is a cleaner syntax improvement, and useContext still reads the value.
 ```
 
-### 9. What is document metadata support in React 19?
+### 172. What is document metadata support in React 19?
 
 React 19 supports rendering document metadata tags directly from components.
 
@@ -10390,7 +10390,7 @@ Interview answer:
 React 19 supports document metadata tags like title, meta, and link directly inside components. This makes page-specific metadata easier without always needing an external library. React handles placing the metadata correctly in the document.
 ```
 
-### 10. What are stylesheet and async script handling improvements in React 19?
+### 173. What are stylesheet and async script handling improvements in React 19?
 
 React 19 improves how stylesheets and async scripts are handled during rendering.
 
@@ -10459,7 +10459,7 @@ Interview answer:
 React 19 improves support for stylesheets and async scripts. Stylesheets can declare precedence so React can manage ordering, and async scripts can be rendered from components without manually appending script tags in useEffect. This is especially useful for streaming, Suspense, and component-based resource loading.
 ```
 
-### 11. What are resource preloading APIs in React 19?
+### 174. What are resource preloading APIs in React 19?
 
 React 19 provides resource loading APIs to help tell the browser about important resources early.
 
@@ -10529,7 +10529,7 @@ Interview answer:
 React 19 resource preloading APIs let components hint important resources to the browser early. APIs like preload, preinit, preconnect, and prefetchDNS help improve loading performance by preparing fonts, styles, scripts, modules, or network connections before they are needed.
 ```
 
-### 120. What is Progressive Web App(PWA)?
+### 175. What is Progressive Web App(PWA)?
 PWA stands for Progressive Web App. In simple terms, a PWA is a website that looks, feels, and acts exactly like a native mobile or desktop application. It bridges the gap between regular web pages and traditional apps installed from an app store. 
 
 A PWA solves the loading limitation by adding a Service Worker and a Manifest file to your React app.
@@ -10558,7 +10558,7 @@ Why Companies Build PWAs (Key Benefits)
 - Lightweight: PWAs typically take up less than 1MB of device storage, compared to native apps that can easily require 50MB to 200MB.
 - Hardware Access: Modern PWAs can access device features like the camera, GPS, microphone, Bluetooth, and biometric login (FaceID/TouchID).
 
-### 121. What is the difference between Axios and Fetch?
+### 176. What is the difference between Axios and Fetch?
 The fundamental difference is that Fetch is a built-in browser API, while Axios is a third-party JavaScript library that needs to be installed.
 
 Neither is globally "better." Fetch is ideal for small, modern applications where keeping the bundle size small is critical. Axios is better for large, enterprise-scale projects that require automated features like request interception, unified error handling, and cross-browser backward compatibility.
@@ -10600,7 +10600,7 @@ Choose Axios if:<br/>
 - You are tracking download/upload progress: Apps featuring user file uploads require Axios to track progress percentages natively via onUploadProgress.
 - You need older browser compatibility: If your application must support legacy environments, Axios handles cross-browser inconsistencies under the hood.
 
-### 122. How to implement SEO in React app?
+### 177. How to implement SEO in React app?
 Noteeeee - To implement SEO in React successfully, you must solve the "Client-Side Rendering (CSR)" problem—by default, React serves a blank HTML file and relies on browser JavaScript to generate content, which makes it incredibly difficult for search engine crawlers to read your site.
 
 The most complete way to solve this is to handle rendering strategies, managing dynamic metadata, and utilizing semantic HTML.

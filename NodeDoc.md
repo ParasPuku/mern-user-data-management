@@ -288,7 +288,7 @@ The request was fine, but the server broke down or crashed while trying to handl
 - 503 Service Unavailable: The server is overloaded or down for maintenance.
 - 504 Gateway Timeout: The server took too long to reply to a downstream proxy.
 
-### 8. What is blocking I/O?
+### 10. What is blocking I/O?
 
 Blocking I/O stops execution until operation finishes.
 
@@ -301,7 +301,7 @@ console.log(data);
 
 This blocks the main thread.
 
-### 9. When should we avoid Node.js?
+### 11. When should we avoid Node.js?
 
 Node.js is not ideal for CPU-heavy work on the main thread.
 
@@ -325,7 +325,7 @@ Solutions:
 
 ## Event Loop
 
-### 10. What is event loop in Node.js?
+### 12. What is event loop in Node.js?
 
 The event loop allows Node.js to handle asynchronous operations without blocking the main thread.
 
@@ -603,7 +603,7 @@ Quick difference:
 | Event loop | Mechanism that picks callbacks from queues |
 | Event-driven architecture | System design where components communicate through events |
 
-### 11. The 6 Phases of the Event Loop
+### 13. The 6 Phases of the Event Loop
 Earlier, we looked at the Event Loop as a single queue. In reality, the Libuv Event Loop executes callbacks by cycling through 6 distinct phases in a strict loop. Each phase has its own dedicated FIFO (First In, First Out) queue of callbacks.
 
 ```js
@@ -670,7 +670,7 @@ The Output:
 - 2. Immediate (Phase 5 Macrotask)// Loop continues through phases to Phase 5 (Check)
 
 
-### 12. What is setImmediate()?
+### 14. What is setImmediate()?
 setImmediate() is a built-in timer function used to schedule a callback function to execute asynchronously in the "Check" phase of the Node.js Event Loop. It is specifically designed to run code immediately after the current I/O polling operations finish, helping break up long-running tasks without blocking incoming requests.
 
 ```js
@@ -789,7 +789,7 @@ When to Use setImmediate()
 - Chunking CPU-heavy jobs: Use it to yield control back to the event loop so network requests or file reads can be handled between your CPU execution blocks.
 - Queueing after I/O: Use it when you want to guarantee your function executes right after the current I/O polling ends.
 
-### 12. Why setImmediate runs immediately even before the setTimeout in i/o operation in nodejs?
+### 15. Why setImmediate runs immediately even before the setTimeout in i/o operation in nodejs?
 ```js
 const fs = require('fs');
 
@@ -825,7 +825,7 @@ This happens because entering the event loop takes a few fractions of a millisec
 
 Inside an I/O loop, however, the point of origin is locked to the Poll phase, making setImmediate 100% predictable.
 
-### 12. How process.nextTick() or Microtasks (Promises) change this priority queue even further, or see a practical example of when to favor setImmediate?
+### 16. How process.nextTick() or Microtasks (Promises) change this priority queue even further, or see a practical example of when to favor setImmediate?
 
 The Complete Hierarchy: <br/>
 Microtasks vs. Macrotasks - To understand process.nextTick() and Promises, we have to look at the two overarching types of queues in Node.js:
@@ -916,7 +916,7 @@ emitter.on('start', () => {
 
 Warning: Running a recursive loop with process.nextTick() will block the event loop completely and cause an out-of-memory error because it prevents the event loop from ever moving to the next phase.
 
-### 12. Create a simple route to fetch the users who are greater than the 18 years from the db and apply middleware to check the user is logged in or not and also apply another check is, users should be from the US region.
+### 17. Create a simple route to fetch the users who are greater than the 18 years from the db and apply middleware to check the user is logged in or not and also apply another check is, users should be from the US region.
 
 Here is a complete, runnable example using Node.js and Express. It uses two middleware functions to secure the route and filter the users by age before sending the response.
 
@@ -973,7 +973,7 @@ app.get('/api/users', checkLogin, checkUSRegion, (req, res) => {
 app.listen(3000, () => console.log('Server running on port 3000'));
 ```
 
-### 12. What is process.nextTick()?
+### 18. What is process.nextTick()?
 In Node.js, process.nextTick() is a built-in method used to schedule a callback function to execute immediately after the current operation finishes, but before the Node.js Event Loop moves on to any other phase or handles any I/O or timers.
 
 It bypasses the main phases of the event loop by adding callbacks to a specialized microtask queue known as the nextTick queue.
@@ -1109,7 +1109,7 @@ setImmediate
 setTimeout
 ```
 
-### 12. setInterval vs setTimeout vs setImmediate?
+### 19. setInterval vs setTimeout vs setImmediate?
 
 `setInterval` - Executes a function repeatedly, waiting for the specified millisecond duration between each execution cycle.
 
@@ -1173,7 +1173,7 @@ setTimeout(() => {}, 0): Must register a formal 0ms clock countdown inside the t
 
 `setImmediate:` It completely bypasses the system clock timer module. It says: "As soon as the current file finishes executing its immediate code (and handles any network/file I/O operations), run this block next."
 
-### 13. process.nextTick vs Promise.then?
+### 20. process.nextTick vs Promise.then?
 
 Both are microtask-like mechanisms in Node.js.
 
@@ -1228,7 +1228,7 @@ Why setTimeout ran first in your codeWhen you run a file normally, the main file
 - Once the main script finishes, the Event Loop starts up and starts turning the wheel from the very beginning—which is the Timers Phase.
 - Because setTimeout is at the beginning of the wheel, its callback gets fired first, and setImmediate must wait until the wheel spins down to the Check Phase.
 
-### 14. Why can process.nextTick be dangerous?
+### 21. Why can process.nextTick be dangerous?
 
 "process.nextTick() is a specialized Node.js function that lets you schedule a callback to run immediately after the current block of code finishes, jumping ahead of all other asynchronous timers and event loop queues."
 
@@ -1278,7 +1278,7 @@ B. The Macrotask Queue (The Standard Lane)
 Also known simply as the Task Queue. These are standard background tasks.
 Sources: setTimeout, setInterval, setImmediate (Node.js), requestAnimationFrame, and I/O events (clicks, network responses).
 
-### 15. What is libuv?
+### 22. What is libuv?
 
 "Libuv is the underlying C library that provides Node.js with its Event Loop and Thread Pool, allowing a single-threaded language like JavaScript to handle thousands of heavy network and file tasks concurrently without blocking."
 
@@ -1295,7 +1295,7 @@ It provides:
 
 ## Modules
 
-### 16. What are modules in Node.js?
+### 23. What are modules in Node.js?
 
 Modules allow code to be split into reusable files.
 
@@ -1572,7 +1572,7 @@ Interview answer:
 The os module exposes CPU count, memory, platform, and hostname. It is commonly used with the cluster module to scale across all available cores.
 ```
 
-### 10. net module used for?
+### 24. net module used for?
 
 The `net` module creates TCP servers and clients — lower level than HTTP.
 
@@ -1601,7 +1601,7 @@ Interview answer:
 net handles raw TCP connections. HTTP builds on top of TCP. Use net when you need custom socket-level communication, not for standard REST APIs.
 ```
 
-### 17. CommonJS vs ES Modules?
+### 25. CommonJS vs ES Modules?
 
 CommonJS:
 
@@ -1623,7 +1623,7 @@ This app uses ES Modules:
 "type": "module"
 ```
 
-### 18. What is package.json?
+### 26. What is package.json?
 
 `package.json` stores project metadata, scripts, dependencies, and configuration.
 
@@ -1639,7 +1639,7 @@ Example from this backend:
 }
 ```
 
-### 19. What is npm?
+### 27. What is npm?
 
 npm is the Node package manager.
 
@@ -1650,7 +1650,7 @@ It is used to:
 - manage dependencies
 - publish packages
 
-### 20. dependencies vs devDependencies?
+### 28. dependencies vs devDependencies?
 
 `dependencies` are needed in production.
 
@@ -1995,7 +1995,7 @@ Interview answer:
 ```text
 Avoid custom globals because they hide dependencies, cause collisions, make testing harder, and create unexpected shared state. Prefer modules, dependency injection, or a config file that you import explicitly.
 ```
-### 12. What happend if one callback functions run for 10sec?
+### 29. What happend if one callback functions run for 10sec?
 If a callback function runs for 10 seconds on a single-threaded main thread, it will block the entire execution loop, cause UI freezing, and trigger timeout errors in systems with strict watchdog limits.
 
 Main Effects of a Blocking Callback
@@ -2007,7 +2007,7 @@ How to Fix It
 - Offload Work: Move heavy 10-second tasks to background threads, worker threads, or use asynchronous tasks/promises.
 - Break Up Tasks: Slice the work into small chunks under 16ms so the main thread stays free between slices.
 
-### 12. Why nodejs is single threaded and how does it handles thousand of request?
+### 30. Why nodejs is single threaded and how does it handles thousand of request?
 Node.js uses a single thread for its Event Loop to avoid the high memory and CPU cost of creating a new thread for every user. Managing thousands of threads causes heavy context-switching overhead and complex thread-synchronization bugs.
 
 By staying single-threaded, Node.js remains lightweight, fast, and highly efficient for data-intensive applications.
@@ -2018,7 +2018,7 @@ How It Handles Thousands of Requests
 - The Event Loop: Instead of waiting for the database to respond, the single thread immediately moves on to accept the next incoming request.
 - Callback Execution: When the database task finishes, it triggers a callback. The Event Loop picks up this callback and sends the response back to the user.
 
-### 13. What are three entirely different layers of technology (Hardware, Operating System, and the Node.js runtime) but are often discussed all at once.
+### 31. What are three entirely different layers of technology (Hardware, Operating System, and the Node.js runtime) but are often discussed all at once.
 Layer 1: The Hardware (Physical Infrastructure)<br/>
 Think of this as the physical office building where work gets done.
 - Server: The entire physical computer (or a virtual machine in the cloud). It is the whole building.
@@ -2035,7 +2035,7 @@ This is what you do when your single desk (one core) gets completely overwhelmed
 - Cluster Module: This clones the entire setup. It hires multiple identical managers, each sitting at their own separate desk (CPU core). They do not talk to each other. They just share the incoming traffic load. If one manager crashes, the others keep working. This is for scaling web traffic.
 - Worker Threads: This keeps you at one desk, but lets the manager hire a temporary helper right next to them to do a massive math calculation. The helper shares memory with the manager. This is for scaling heavy computation (like video processing or AI math) inside a single application.
 
-### 14. Some important questions -
+### 32. Some important questions -
 
 1. The Core Interview Question: "Is Node.js Single-Threaded?"
 - The Trap: Saying "Yes" without qualifying it.
@@ -2099,7 +2099,7 @@ Drop these exact phrases during your interview to stand out:
 - "Shared-nothing architecture": Use this when describing the Cluster Module. Because processes don't share memory, they can't corrupt each other's data.
 - "CPU-bound vs. I/O-bound": Node.js is naturally king at I/O-bound tasks (network requests, database queries) because of Libuv. It historically struggled with CPU-bound tasks (heavy math) until Worker Threads were introduced.
 
-### 12. How a web request flows through a Node.js application architecture utilizing a load balancer and a multi-core master/worker process setup (Node.js Cluster module)?
+### 33. How a web request flows through a Node.js application architecture utilizing a load balancer and a multi-core master/worker process setup (Node.js Cluster module)?
 
 ➡️ Architecture Flow Diagram
 ```js
@@ -2146,7 +2146,7 @@ Drop these exact phrases during your interview to stand out:
 - What happens: If you have 4 CPU cores, you will ideally spin up 4 Worker Processes.
 - Action: A worker process accepts the request passed down from the master/OS. It executes your actual Node.js code, queries the database, processes data, and sends the final HTTP response directly back to the client via the open connection.
 
-### 12. Node.js application architecture flow, incorporating every single layer from the network level down to the CPU execution core.
+### 34. Node.js application architecture flow, incorporating every single layer from the network level down to the CPU execution core.
 
 ```js
 🗺️ System Architecture Diagram
@@ -2205,7 +2205,7 @@ Yes. The Master Process is just a specific role given to the very first Node Pro
 2. Is worker process the same as a child process?<br/>
 Yes. A Worker Process is simply a Child Process created by the master. It is an exact clone of your application running in its own separate memory space on another CPU core to handle incoming traffic.Summary Cheat SheetMaster Process = The original, parent Node Process (The Manager).Worker Process = A spawned Child Process (The Worker).
 
-### 12. what is process.exit() in node js?
+### 35. what is process.exit() in node js?
 In Node.js, process.exit(0) is a built-in method that immediately terminates the running process and signals to the operating system that the script executed successfully without any errors.
 
 Breakdown of the Code
@@ -2218,7 +2218,7 @@ Key Behaviors
 - Aborts Pending Tasks: It forces the process to stop even if there are asynchronous operations (like active database queries or timeouts) still waiting to finish.
 - Default Value: If you call process.exit() without passing a number, it will automatically default to 0.
 
-### 12. What is Node Process in Node js?
+### 36. What is Node Process in Node js?
 A Node process is simply the running instance of your Node.js application — created when you run node app.js.
 
 "A Node process is an instance of the Node.js runtime executing your JavaScript code. When you run node app.js, the OS starts one process that runs your entire application — it has its own memory, its own single-threaded event loop (for JS execution), and a process ID (process.pid). All your code, variables, and the event loop live inside this one process, unless you explicitly create more (like with cluster or child_process)."
@@ -2231,7 +2231,7 @@ Key points to mention if they probe further:
 
 That last point is usually what leads into the master/worker discussion, since that's the mechanism Node uses to scale across cores.
 
-### 12. Are master process and node process same?
+### 37. Are master process and node process same?
 No, they're related but not the same thing — the distinction matters mainly when you use Node's cluster module.
 
 Single Node process (default) <br/>
@@ -2280,7 +2280,7 @@ Bottom line<br/>
 
 Newer Node versions also alias cluster.isMaster as cluster.isPrimary (and cluster.worker stays the same) to move away from master/slave terminology, but the concept is identical.
 
-### 12. What is node.js process or process manager?
+### 38. What is node.js process or process manager?
 A Node.js process is an active runtime instance of your application executing inside your computer’s operating system (OS).
 
 When you type node app.js in your terminal, the OS allocates a dedicated chunk of memory and system resources to run that specific file. That running container is the process.
@@ -2339,7 +2339,7 @@ console.log(process.memoryUsage());
 process.exit(0); 
 ```
 
-### 12. What is Child Process in nodejs?
+### 39. What is Child Process in nodejs?
 In simple terms, a child process in Node.js is like hiring an assistant to do a job for you so you can keep working without interruption.
 
 A child process in Node.js is a separate, independent program helper started by your main Node.js application to handle heavy tasks without slowing down your website or server.
@@ -2434,7 +2434,7 @@ Notice how the waiter wipes down tables before the chef finishes cooking. The co
 - *(3 second pause while cooking)*
 - 🛎️ Waiter: The chef sent over: Delicious Cheeseburger 🍔. Serving it now!
 
-### 12. Why use a child process if we already have the main Node.js process?
+### 40. Why use a child process if we already have the main Node.js process?
 
 We need child processes because the main Node.js process can only do one thing at a time.
 
@@ -2453,7 +2453,7 @@ Core Differences
 - Memory Allocation: The main process holds your primary application data. The child process gets its own separate, isolated memory space.
 - Operating System View: The main process is the master program started by you. The child process is a sub-program started and managed by the master.
 
-### 12. What is Worker Thread?
+### 41. What is Worker Thread?
 In simple terms, a Worker Thread in Node.js is like a helper clone that you can spin up to do heavy math or data processing in the background, so your main app doesn't freeze.
 
 A Worker Thread is a way to run heavy JavaScript code in the background inside the exact same Node.js process.
@@ -2561,7 +2561,7 @@ console.log("⚡ Main: I am completely free to handle other user clicks right no
 ✅ Main: The worker finished! Answer is: 499999999500000000
 ```
 
-### 12. Child process vs worker thread?
+### 42. Child process vs worker thread?
 The primary difference is that Child Processes run in completely separate operating system processes with isolated memory, while Worker Threads run inside the same process and share memory.
 
 Is Child processes spin up entirely new instances of the Node.js runtime environment?<br/>
@@ -2594,7 +2594,7 @@ Worker threads (worker_threads module) allow you to run CPU-intensive tasks on b
 - Communication: Direct or message-based. Communication is much faster because data can be shared directly via shared memory.
 - Best Used For: Heavy CPU-intensive mathematical or data calculations inside Node.js (like image processing, cryptography, or parsing massive JSON objects) without blocking the main event loop.
 
-### 12. is child process derived from worker process or master process?
+### 43. is child process derived from worker process or master process?
 
 "A worker process is a specialized type of child process — one created by the cluster module specifically to run application code and share server load across CPU cores. All worker processes are child processes, but not all child processes are workers — you could also spawn child processes to run shell commands, other scripts, or non-Node programs entirely."
 
@@ -2636,7 +2636,7 @@ Process Hierarchy<br/>
 - Child/Worker Process: Spawned directly by the master; it runs independently or handles incoming tasks. Workers do not typically spawn subsequent managing master processes.
 
 
-### 12. Does worker process run on different OS and takes separate memory?
+### 44. Does worker process run on different OS and takes separate memory?
 Yes. Each worker is a genuine, independent operating system process — not a thread, not a simulation. If you check your Task Manager (Windows) or ps aux (Linux/Mac) while running a clustered app, you'll literally see multiple separate node entries, each with its own PID (process ID).
 
 (If by "different OS" you meant "different operating system" — no, that's not it. All workers run on the same OS, on the same machine, at the same time. They're just separate processes on that one OS.)
@@ -2671,7 +2671,7 @@ process.on('message', (msg) => {
 
 "Each worker process is a fully independent OS process with its own memory space and its own V8 instance — nothing is shared by default. Since they can't access each other's memory directly, they communicate through IPC (message passing) rather than shared variables. This is different from Node's worker_threads module, where threads can share memory using SharedArrayBuffer."
 
-### 13. is worker thread derived from worker process or master process?
+### 45. is worker thread derived from worker process or master process?
 A worker thread is derived from whichever process initializes it. In most application architectures, it is typically derived from a worker process, though it can legally be spawned by a master process.
 
 How It Works in Practice<br/>
@@ -2684,7 +2684,7 @@ Key Distinction <br/>
 - A Worker Process creates a brand new, isolated environment (new PID, new memory).
 - A Worker Thread is created inside an existing process. It does not create a new process; it simply spins up a new thread of execution that shares the memory of the process that created it.
 
-### 12. Differrnce between Process Manager, Worker Processes, Child Process, Child Workers. Please explain this in simple terms and with diagram where these comes in the pictures from client side to server side.
+### 46. Differrnce between Process Manager, Worker Processes, Child Process, Child Workers. Please explain this in simple terms and with diagram where these comes in the pictures from client side to server side.
 
 - A Process Manager is the main control program on a server. It creates and watches Worker Processes. 
 - A Worker Process handles client requests. 
@@ -2739,7 +2739,7 @@ The Parts in Detail <br/>
 - Does one specific job, like sending an email or saving a big file.
 - Closes when its job is done.
 
-### 12. What is cluster module in nodejs?
+### 47. What is cluster module in nodejs?
 
 The Cluster module is a built-in Node.js feature that allows you to run multiple instances of your application simultaneously to utilize all available CPU cores.
 
@@ -2774,7 +2774,7 @@ Key Benefits
 - Zero Downtime: If one worker process crashes due to a bug, the master process can instantly spawn a new one without taking your website offline.
 - Increased Throughput: It allows a single server to handle significantly more concurrent requests.
 
-### 12. cluster forking means creating the working process in nodejs?
+### 48. cluster forking means creating the working process in nodejs?
 Yes, cluster forking means creating new worker processes in Node.js. The built-in Node.js Cluster Documentation uses cluster.fork() to spawn copies of your application so it can run across multiple CPU cores.
 
 How Cluster Forking Works<br/>
@@ -2783,7 +2783,7 @@ How Cluster Forking Works<br/>
 - Shared Ports: All worker processes share the same server port. The operating system or primary process splits incoming traffic among them.
 - Automatic Restart: If a worker process crashes or stops, the primary process can catch the exit event and fork a new worker to replace it.
 
-### 12. Complete Request Lifecycle (Client → Response)
+### 49. Complete Request Lifecycle (Client → Response)
 Scenario: Node app using cluster module, running on one machine
 
 1. Client sends a request<br/>
@@ -2869,7 +2869,7 @@ Separately: worker_threads (a totally different mechanism)
 
 "The client's request hits the master process first, since it owns the listening socket. The master then distributes the connection to one of its worker processes — each a separate OS process with isolated memory — which executes the actual application logic and sends the response directly back to the client. child_process and worker_threads are optional tools a worker can use internally for spawning external processes or offloading CPU-heavy work, respectively."
 
-### 12. How cluster module allow to run multiple instances of node app simulteniouly to utilize all the cpu cores?
+### 50. How cluster module allow to run multiple instances of node app simulteniouly to utilize all the cpu cores?
 The cluster module allows multiple instances to run simultaneously by leveraging a low-level operating system capability called process forking.
 
 Because a single Node.js process runs on a single thread and can only use one CPU core at a time, the cluster module bypasses this limitation by duplicating the application into multiple independent operating system processes.
@@ -2937,7 +2937,7 @@ if (cluster.isPrimary) {
 }
 ```
 
-### 12. 📍 Where the Cluster Module Stands in node.js?
+### 51. 📍 Where the Cluster Module Stands in node.js?
 📍 Where the Cluster Module Stands
 
 The cluster module operates entirely inside the Server Instance box. It spans across both the Master and Worker layers because it defines them:
@@ -3033,7 +3033,7 @@ If you run this script on a 4-core machine, this is exactly what you will see in
 - No Port Conflicts: Notice that all 4 workers run .listen(3000). Normally, this would crash your app with an EADDRINUSE error. The cluster module interceptor safely manages this so the primary process owns the port and feeds traffic to the workers.
 - Testing Parallelism: If you open your browser and navigate to http://localhost:3000, then hit refresh rapidly, you will see the PID number change in the text response as the primary process rounds-robin requests across different workers.
 
-### 12. When do we use cluster module in nodejs?
+### 52. When do we use cluster module in nodejs?
 We use the Cluster module in Node.js when an application needs to scale horizontally across multiple CPU cores on a single machine.
 
 Key Scenarios for Using the Cluster Module
@@ -3046,7 +3046,7 @@ When NOT to Use It
 - Cloud-Native Containers: Do not use it if you deploy via Docker, Kubernetes, or AWS ECS, as these platforms handle scaling and load balancing externally.
 - Stateful Applications: Avoid it if your app stores sessions or data in local server memory. Workers do not share memory, so you must use an external database like Redis.
 
-### 12. Without cluster what other way we can horizonatally scale an node app application?
+### 53. Without cluster what other way we can horizonatally scale an node app application?
 To horizontally scale a Node.js application without using the native cluster module, you must look outside a single operating system instance and distribute the workload across multiple individual processes, containers, or servers.
 
 1. Process Managers (PM2)<br/>
@@ -3073,7 +3073,7 @@ Instead of scaling the entire monolithic codebase, break your application down i
 - Decompose your application into distinct, specialized services (e.g., Auth service, Payment service, Notification service).
 - Deploy and scale only the specific microservices facing heavy traffic demands.
 
-### 12. What is PM2 and how do we manage clusters automatically using a tool like PM2?
+### 54. What is PM2 and how do we manage clusters automatically using a tool like PM2?
 PM2 is a production-grade, open-source Process Manager for Node.js applications. It keeps your application alive forever, reloads it with zero downtime, balances network traffic across CPU cores, and simplifies logging and monitoring.
 
 PM2 (Process Manager 2) is a production-grade, open-source daemon process manager specifically designed for Node.js applications. It runs quietly in the background to ensure your application stays online 24/7, automatically restarting it if it crashes or if the server reboots.
@@ -3087,7 +3087,7 @@ PM2 shares the network ports between all workers and uses a round-robin algorith
 - Auto-Restart: If a worker process crashes due to an unhandled error or a memory leak, PM2 instantly kills it and spawns a new one.
 - Hot Reloading: When you update your code, PM2 reloads workers one by one (pm2 reload). Users experience zero downtime because some workers stay online while others restart.
 
-### 14. What is load balancing and how it works with an example?
+### 55. What is load balancing and how it works with an example?
 Load balancing is the process of distributing incoming network traffic evenly across a group of backend servers.
 
 Think of a load balancer as a traffic cop standing in front of your infrastructure. Instead of allowing millions of users to hit a single server and crash it, the load balancer intercepts every request and routes it to the least busy server in your fleet.
@@ -3390,7 +3390,7 @@ Why We Need Rate Limits</br/>
 - Fair Use: Keeps one user from hogging all the system speed so everyone else gets a fair turn.
 - Save Money: Cuts down on cloud computing and server infrastructure bills caused by runaway traffic.
 
-### 149. What is circuit breaking and why circuit breaking needed? how it works and how to implement it?
+### 56. What is circuit breaking and why circuit breaking needed? how it works and how to implement it?
 
 A circuit breaker stops calling a failing downstream service after too many failures, giving it time to recover.
 
@@ -3499,7 +3499,7 @@ Key Benefits<br/>
 - Aids Recovery: Relieves traffic load on an unhealthy downstream system so it can heal faster.
 - Enables Graceful Degradation: Allows you to supply fallback data or safe default responses when a dependency trips.
 
-### 35. What is api gateway? How api gateway works? Why is an API Gateway Needed?
+### 57. What is api gateway? How api gateway works? Why is an API Gateway Needed?
 An API Gateway is a centralized server that acts as the single entry point for all client requests into a backend system. It sits directly between the clients (such as mobile apps or web browsers) and a collection of internal backend services or microservices.
 
 Instead of clients talking to dozens of separate services individually, they make a single call to the API Gateway, which handles the rest.
@@ -3791,7 +3791,7 @@ If you do not want to maintain custom middleware logic from scratch, consider us
 - Express Gateway: An open-source, fully configuration-driven API gateway framework built right on top of Express.
 - Fast-Gateway: A minimalist, high-speed routing option specifically optimized for extreme performance requirements.
 
-### 37. What is Reverse Proxy?<br/>
+### 58. What is Reverse Proxy?<br/>
 Reverse Proxy<br/>
 A reverse proxy is a server that sits between web clients (like browsers) and backend web servers. It intercepts incoming user requests, sends them to the correct internal server, and returns the server's response to the user. Clients never see the real backend servers.
 
@@ -3819,7 +3819,7 @@ F: One or more origin servers
 
 
 
-### 37. How API Gateway understands a common request and routes it to a specific microservice?
+### 59. How API Gateway understands a common request and routes it to a specific microservice?
 An API Gateway understands a common request and routes it to a specific microservice by acting as a reverse proxy. It intercepts the incoming traffic, reads the HTTP metadata (the path, method, or headers), and matches it against a pre-defined routing table.
 
 The core misconception
@@ -4013,7 +4013,7 @@ Every API Gateway does reverse proxying (that's how it physically moves the requ
 
 In terms of what you saw in the code examples: the createProxyMiddleware in the Express example is literally using a reverse-proxying library (http-proxy-middleware) under the hood — that's the proxy layer doing the actual TCP-level forwarding and rewriting. The routes array wrapped around it is the "gateway" layer, i.e., the routing/decision logic about which backend and what transformation to apply.
 
-### 12. Can nodejs use multiple CPU cores?
+### 60. Can nodejs use multiple CPU cores?
 Yes, Node.js can use multiple CPU cores, even though its main event loop runs on a single thread. It achieves this by using built-in modules or internal architecture to spread tasks across your processor's cores.
 
 How Node.js Uses Multiple Cores
@@ -4022,7 +4022,7 @@ How Node.js Uses Multiple Cores
 - Worker Threads: The worker_threads module lets you execute heavy JavaScript CPU calculations (like data processing or image manipulation) on separate threads inside parallel CPU cores.
 - Process Managers (PM2): Tools like PM2 automate the setup of the Cluster module in production, instantly scaling your single application to use every available core on the server machine.
 
-### 134. What is libuv thread pool? How does the libuv Thread Pool work, and how do you tune its size?
+### 61. What is libuv thread pool? How does the libuv Thread Pool work, and how do you tune its size?
 
 Simple definition:
 
@@ -4072,7 +4072,7 @@ Interview answer:
 The thread pool offloads blocking libuv tasks from the main thread. Default size is 4. Increase UV_THREADPOOL_SIZE when many concurrent file or crypto operations queue up, but profile first because too many threads can hurt performance.
 ```
 
-### 135. What is zero downtime in nodejs deployment?
+### 62. What is zero downtime in nodejs deployment?
 
 If one worker process crashes due to a bug, the master process can instantly spawn a new one without taking your website offline.
 
@@ -4200,7 +4200,7 @@ Best Practices for Zero-Downtime Deployments
 - Automate deployments with CI/CD pipelines
 
 
-### 12. What is heap snapshot and startup snapshot?
+### 63. What is heap snapshot and startup snapshot?
 Heap Snapshot<br/>
 A Heap Snapshot is a diagnostic tool that captures a complete picture of your application's memory usage at a specific moment in time. It records every JavaScript object, closure, and DOM node currently allocated in the V8 engine's heap memory.
 
@@ -4215,7 +4215,7 @@ A Startup Snapshot is a performance optimization tool that serializes the state 
 - How it helps: It cuts down boot times from seconds to milliseconds by executing initialization code once during a build step rather than at runtime.
 - How to use it: You can use the built-in v8.startupSnapshot API and build your application using the --snapshot-blob flag in the Node.js CLI.
 
-### 12. What is streams?
+### 64. What is streams?
 A Stream is a built-in Node.js feature designed to handle reading or writing data chunk-by-chunk, rather than loading an entire file or dataset into memory all at once.
 
 If you try to read a 4GB file using standard methods like fs.readFile(), Node.js will attempt to load all 4GB into RAM simultaneously, causing a crash (JavaScript heap out of memory). Streams solve this by processing the file in small, manageable pieces (usually 64KB chunks).
@@ -4262,7 +4262,7 @@ http.createServer((req, res) => {
 }).listen(3000);
 ```
 
-### 141. Difference between Readable, Writable, Duplex, and Transform streams?
+### 65. Difference between Readable, Writable, Duplex, and Transform streams?
 
 Simple definition:
 
@@ -4317,7 +4317,7 @@ Interview answer:
 Readable produces data, Writable consumes it, Duplex does both independently like a socket, and Transform is a Duplex that modifies data in the middle, like compression or encryption.
 ```
 
-### 143. What is the relationship between Buffer and ArrayBuffer in V8?
+### 66. What is the relationship between Buffer and ArrayBuffer in V8?
 
 Simple definition:
 
@@ -4351,20 +4351,20 @@ Interview answer:
 Buffer is Node's high-level binary API built on top of ArrayBuffer. A Buffer shares the same underlying memory as TypedArray views, which is why Buffer methods are fast for network and file I/O.
 ```
 
-### 12. How to scale node.js application?
+### 67. How to scale node.js application?
 - Horizontal scaling
 - Use cluster mode
 - Use load balancer
 - Use Worker thread
 - Use PM2
 
-### 11. How to debug nodejs app in production issue?
+### 68. How to debug nodejs app in production issue?
 
-### 12. When do we use worker threads in nodejs?
+### 69. When do we use worker threads in nodejs?
 
 ## Core Architecture and Event Loop (Advanced)
 
-### 131. Explain the phases of the Event Loop in detail
+### 70. Explain the phases of the Event Loop in detail
 
 Simple definition:
 
@@ -4411,7 +4411,7 @@ Interview answer:
 The event loop processes work in phases. Timers run delayed callbacks, poll handles I/O, check runs setImmediate, and close handles cleanup. Microtasks run between phases, with process.nextTick having the highest priority.
 ```
 
-### 132. How do process.nextTick(), queueMicrotask(), and setImmediate() differ?
+### 71. How do process.nextTick(), queueMicrotask(), and setImmediate() differ?
 
 Simple definition:
 
@@ -4462,7 +4462,7 @@ Interview answer:
 nextTick runs first and can starve the loop if overused. queueMicrotask and Promises are microtasks with normal priority. setImmediate runs later in the check phase, after I/O polling.
 ```
 
-### 203. What is OpenTelemetry in Node.js?
+### 72. What is OpenTelemetry in Node.js?
 
 OpenTelemetry (OTel) is a standard for traces, metrics, and logs across services.
 
@@ -4478,7 +4478,7 @@ Interview answer:
 OpenTelemetry adds distributed tracing and metrics to Node.js apps. It helps find bottlenecks in production that logs alone cannot explain.
 ```
 
-### 201. Why is structured logging important in Node.js?
+### 73. Why is structured logging important in Node.js?
 
 Plain `console.log` is fine for development, but production needs searchable, parseable logs.
 
@@ -4515,7 +4515,7 @@ Interview answer:
 Production logs should be structured JSON with timestamps, request IDs, and context fields. Use pino or winston instead of unstructured console.log so log aggregators can search and alert on them.
 ```
 
-### 132. What are the potential pitfalls of using closures?
+### 74. What are the potential pitfalls of using closures?
 Potential pitfalls of using closures in JavaScript include:
 
 - Memory Leaks: Closures can unintentionally keep outer function scopes alive, causing memory leaks.
@@ -4523,7 +4523,7 @@ Potential pitfalls of using closures in JavaScript include:
 - Performance Issues: Overuse can impact performance due to increased memory usage.
 - Debugging Complexity: Understanding and debugging code with closures can be challenging due to the complexity of the scope chain.
 
-### 12. What if cpu usage becomes 100 percent how to fix this?
+### 75. What if cpu usage becomes 100 percent how to fix this?
 When CPU usage hits 100%, the Node.js single thread is completely starved. The event loop cannot process incoming requests, the application stops responding, and health checks will begin to fail.
 
 Step 1: Diagnose the Cause (Find the Culprit)
@@ -4596,7 +4596,7 @@ const fs = require('fs');
 fs.createReadStream('huge-file.log').pipe(res); 
 ```
 
-### 12. CPU profiling?
+### 76. CPU profiling?
 CPU Profiling is the process of measuring how much CPU time your code functions consume while executing. It helps you pinpoint exactly which lines of code, loops, or third-party libraries are causing your Node.js application to slow down or hit 100% CPU usage.
 
 Method 1: The Built-In Node.js Profiler (Quickest)
@@ -4618,7 +4618,7 @@ node --prof app.js
 node --prof-process isolate-0xXXXXXXXXXXXX-v8.log > processed_profile.txt
 ```
 
-### 133. How does Node.js handle asynchronous I/O at the OS level via libuv?
+### 77. How does Node.js handle asynchronous I/O at the OS level via libuv?
 
 Simple definition:
 
@@ -4658,7 +4658,7 @@ Interview answer:
 libuv bridges JavaScript and the OS. Network sockets use non-blocking OS APIs. Some blocking operations like file reads use libuv's thread pool so the main JavaScript thread stays free.
 ```
 
-### 135. What are the performance implications of synchronous code in a callback?
+### 78. What are the performance implications of synchronous code in a callback?
 
 Simple definition:
 
@@ -4698,7 +4698,7 @@ Interview answer:
 Callbacks run on the main thread. Heavy sync work inside them blocks the event loop just like sync code at the top level. Offload CPU work to worker threads, queues, or separate services.
 ```
 
-### 136. Explain the V8 garbage collection mechanism and its main phases
+### 79. Explain the V8 garbage collection mechanism and its main phases
 
 Simple definition:
 
@@ -4740,7 +4740,7 @@ Interview answer:
 V8 divides heap into young and old generations. Most objects are collected quickly in the young generation. Long-lived objects are promoted and collected less often with mark-sweep-compact. Frequent GC pauses usually mean too many long-lived objects or memory leaks.
 ```
 
-### 137. How do you identify and debug a memory leak in production Node.js?
+### 80. How do you identify and debug a memory leak in production Node.js?
 
 Simple definition:
 
@@ -4799,7 +4799,7 @@ Interview answer:
 Monitor heapUsed over time, capture heap snapshots, compare retained objects, and fix roots like global caches, listeners, and timers. Use bounded caches, remove listeners, and restart workers gracefully in production as a safety net.
 ```
 
-### 138. What is the impact of hidden classes and inline caches in V8 optimization?
+### 81. What is the impact of hidden classes and inline caches in V8 optimization?
 
 Simple definition:
 
@@ -4837,7 +4837,7 @@ Interview answer:
 V8 optimizes objects that keep the same property structure. Initialize properties in a consistent order and avoid adding or deleting properties on hot-path objects to keep inline caches fast.
 ```
 
-### 139. Explain execution differences between CommonJS (CJS) and ECMAScript Modules (ESM)
+### 82. Explain execution differences between CommonJS (CJS) and ECMAScript Modules (ESM)
 
 Simple definition:
 
@@ -4895,7 +4895,7 @@ Interview answer:
 CJS uses require/module.exports and loads synchronously. ESM uses import/export, supports top-level await, and enables better static analysis. Node supports both, but mixing them needs careful setup.
 ```
 
-### 140. How does Node.js handle backpressure in streams?
+### 83. How does Node.js handle backpressure in streams?
 
 Simple definition:
 
@@ -4943,7 +4943,7 @@ Streams use backpressure to prevent unbounded buffering. writable.write() return
 
 ## Advanced Streams and Buffers
 
-### 142. How do you implement a custom Transform stream for data masking?
+### 84. How do you implement a custom Transform stream for data masking?
 
 Simple definition:
 
@@ -4992,7 +4992,7 @@ Interview answer:
 Implement a Transform stream with a transform() function that modifies each chunk and calls callback() when done. Use it in a pipe chain to process large files line-by-line without loading everything into memory.
 ```
 
-### 144. Buffer.alloc() vs Buffer.allocUnsafe() — memory allocation strategy
+### 85. Buffer.alloc() vs Buffer.allocUnsafe() — memory allocation strategy
 
 Simple definition:
 
@@ -5026,7 +5026,7 @@ Interview answer:
 Use alloc for security-sensitive buffers because allocUnsafe may leak old memory contents. Use allocUnsafe for high-performance I/O when you immediately overwrite the buffer.
 ```
 
-### 145. How do you stream large multi-gigabyte files without crashing the V8 heap?
+### 86. How do you stream large multi-gigabyte files without crashing the V8 heap?
 
 Simple definition:
 
@@ -5077,7 +5077,7 @@ Use createReadStream/createWriteStream and pipe data chunk-by-chunk. Avoid readF
 
 ## Concurrency, Scaling and Performance
 
-### 146. How does the Cluster module work for multi-core scaling?
+### 87. How does the Cluster module work for multi-core scaling?
 
 Simple definition:
 
@@ -5119,7 +5119,7 @@ Interview answer:
 Cluster uses multiple Node processes to use all CPU cores. Each worker has its own memory and event loop. The primary process manages worker lifecycle and restarts crashed workers.
 ```
 
-### 147. Cluster module vs Worker Threads — when to use each?
+### 88. Cluster module vs Worker Threads — when to use each?
 
 Simple definition:
 
@@ -5164,7 +5164,7 @@ Interview answer:
 Use Cluster to scale I/O-bound HTTP services across cores. Use Worker Threads for CPU-bound work inside one app. Cluster gives process isolation; Worker Threads give lower overhead for sharing data.
 ```
 
-### 148. State management strategies when scaling Node.js horizontally
+### 89. State management strategies when scaling Node.js horizontally
 
 Simple definition:
 
@@ -5201,7 +5201,7 @@ Interview answer:
 Design services to be stateless. Put sessions, cache, locks, and pub/sub in Redis or a database. Avoid assuming data in one process memory is visible to other instances.
 ```
 
-### 150. How do you profile CPU performance in Node.js?
+### 90. How do you profile CPU performance in Node.js?
 
 Simple definition:
 
@@ -5244,7 +5244,7 @@ Interview answer:
 Start with clinic.js or Chrome DevTools CPU profiler to find hot functions. Use --prof for low-level analysis. Fix event loop blockers, reduce sync work, and optimize database and JSON parsing in hot paths.
 ```
 
-### 151. Bottlenecks of using PM2 in Docker/Kubernetes
+### 91. Bottlenecks of using PM2 in Docker/Kubernetes
 
 Simple definition:
 
@@ -5279,7 +5279,7 @@ Interview answer:
 In Kubernetes, prefer one Node process per container and let K8s handle restarts and scaling. PM2 adds complexity, can interfere with graceful shutdown, and duplicates what the orchestrator already does.
 ```
 
-### 152. How do you prevent EventEmitter memory leaks from dangling listeners?
+### 92. How do you prevent EventEmitter memory leaks from dangling listeners?
 
 Simple definition:
 
@@ -5327,7 +5327,7 @@ Interview answer:
 Always remove listeners you no longer need, prefer once() for one-time handlers, and clean up on shutdown. Watch MaxListenersExceededWarning in logs as a leak signal.
 ```
 
-### 153. Architectural design of a highly available WebSocket server
+### 93. Architectural design of a highly available WebSocket server
 
 Simple definition:
 
@@ -5389,7 +5389,7 @@ Interview answer:
 Scale WebSocket servers horizontally with a load balancer, use Redis pub/sub to broadcast across nodes, store room membership centrally, and implement heartbeats and graceful shutdown for zero-downtime deploys.
 ```
 
-### 154. How does Keep-Alive optimization impact HTTP throughput?
+### 94. How does Keep-Alive optimization impact HTTP throughput?
 
 Simple definition:
 
@@ -5442,7 +5442,7 @@ Interview answer:
 Keep-Alive reuses TCP connections and greatly improves throughput for high-volume HTTP clients. Configure agent maxSockets and server timeouts to balance performance with resource usage.
 ```
 
-### 155. Execute heavy computational tasks without blocking the event loop
+### 95. Execute heavy computational tasks without blocking the event loop
 
 Simple definition:
 
@@ -5480,7 +5480,7 @@ Never run heavy CPU work in request handlers. Use worker threads for isolated ta
 
 ## Database, Caching and Integration
 
-### 156. Database connection pooling and preventing starvation
+### 96. Database connection pooling and preventing starvation
 
 Simple definition:
 
@@ -5523,7 +5523,7 @@ Interview answer:
 Configure pool size based on traffic and DB limits, enforce query timeouts, avoid long transactions, and limit concurrency for heavy operations so connections are not monopolized.
 ```
 
-### 157. Mongoose middleware execution order (pre/post hooks)
+### 97. Mongoose middleware execution order (pre/post hooks)
 
 Simple definition:
 
@@ -5570,7 +5570,7 @@ Interview answer:
 Mongoose runs validate hooks before save hooks. Pre hooks mutate or prepare data; post hooks run side effects like logging. Always attach hooks to the correct operation name for your query method.
 ```
 
-### 158. Implement a reliable distributed lock with Node.js and Redis
+### 98. Implement a reliable distributed lock with Node.js and Redis
 
 Simple definition:
 
@@ -5627,7 +5627,7 @@ Interview answer:
 Use Redis SET key value NX EX ttl to acquire a lock with expiry, store a unique token, and release with a Lua script that deletes only if the token matches. This prevents two instances from doing the same critical work.
 ```
 
-### 159. Mitigation strategies for Cache Stampede in Node.js
+### 99. Mitigation strategies for Cache Stampede in Node.js
 
 Simple definition:
 
@@ -5680,7 +5680,7 @@ Interview answer:
 Prevent thundering herd with per-key locks, staggered TTLs, and stale-while-revalidate. Only one worker should rebuild expensive cache entries while others wait or serve slightly stale data.
 ```
 
-### 160. Event-driven architecture with Kafka or RabbitMQ in Node.js
+### 100. Event-driven architecture with Kafka or RabbitMQ in Node.js
 
 Simple definition:
 
@@ -5736,7 +5736,7 @@ Interview answer:
 Publish domain events to Kafka or RabbitMQ so services stay decoupled. Consumers process events asynchronously, retry on failure, and scale independently from the API layer.
 ```
 
-### 161. Distributed transactions across microservices in Node.js
+### 101. Distributed transactions across microservices in Node.js
 
 Simple definition:
 
@@ -5793,7 +5793,7 @@ Interview answer:
 Avoid cross-service 2PC in Node microservices. Use sagas with compensating steps and the outbox pattern to reliably publish events after local DB commits.
 ```
 
-### 162. Optimize slow database queries from the Node.js application layer
+### 102. Optimize slow database queries from the Node.js application layer
 
 Simple definition:
 
@@ -5837,7 +5837,7 @@ Profile queries with explain(), add proper indexes, limit fields returned, pagin
 
 ## Security and Error Handling (Advanced)
 
-### 163. Operational errors vs programmer errors in Node.js
+### 103. Operational errors vs programmer errors in Node.js
 
 Simple definition:
 
@@ -5881,7 +5881,7 @@ Interview answer:
 Operational errors are part of normal operation and should be handled gracefully. Programmer errors indicate bugs and should be fixed in code, not silently swallowed in production.
 ```
 
-### 164. Why is process.on('uncaughtException') dangerous for normal flow control?
+### 104. Why is process.on('uncaughtException') dangerous for normal flow control?
 
 Simple definition:
 
@@ -5923,7 +5923,7 @@ Interview answer:
 uncaughtException is a last-resort safety net, not normal error handling. Log the error, stop accepting new work, clean up, and restart. Fix the underlying bug instead of continuing in a broken state.
 ```
 
-### 165. Securely manage and rotate secrets in production Node.js
+### 105. Securely manage and rotate secrets in production Node.js
 
 Simple definition:
 
@@ -5975,7 +5975,7 @@ Interview answer:
 Store secrets in environment variables backed by a secret manager, inject at runtime, rotate with overlap periods, and never log or commit secrets to source control.
 ```
 
-### 166. Protect a Node.js API against Prototype Pollution
+### 106. Protect a Node.js API against Prototype Pollution
 
 Simple definition:
 
@@ -6032,7 +6032,7 @@ Interview answer:
 Prevent prototype pollution by validating input keys, avoiding unsafe recursive merge, using Object.keys instead of for...in on untrusted data, and keeping dependencies updated.
 ```
 
-### 167. Defend against ReDoS (Regular Expression Denial of Service)
+### 107. Defend against ReDoS (Regular Expression Denial of Service)
 
 Simple definition:
 
@@ -6073,7 +6073,7 @@ Interview answer:
 Avoid complex nested quantifiers, cap input length, use validator libraries instead of custom regex for emails/URLs, and never execute user-provided regex patterns on the main thread.
 ```
 
-### 168. Configure secure CSP and CORS in Express/Fastify
+### 108. Configure secure CSP and CORS in Express/Fastify
 
 Simple definition:
 
@@ -6144,7 +6144,7 @@ Interview answer:
 Use CORS to allow only trusted frontend origins. Use Helmet CSP to restrict script/style/load sources. Tighten both in production instead of allowing all origins or inline scripts.
 ```
 
-### 169. Security risks of eval() and the vm module
+### 109. Security risks of eval() and the vm module
 
 Simple definition:
 
@@ -6183,7 +6183,7 @@ Interview answer:
 eval and vm are not safe for untrusted input. They can lead to remote code execution. Avoid dynamic code execution; if needed, use specialized parsers or isolated worker environments with no access to process or filesystem.
 ```
 
-### 170. Robust rate limiting across multiple Node.js instances
+### 110. Robust rate limiting across multiple Node.js instances
 
 Simple definition:
 
@@ -6305,7 +6305,7 @@ Middleware is a function that runs between request and response. For example, re
 ******************DEEP UNDERSTANDING OG NODEJS************************
 **********************************************************************
 
-### 0. Why nodejs? compare to other server side technologies?
+### 111. Why nodejs? compare to other server side technologies?
 Node.js stands out because it allows developers to build high-performance backend systems using JavaScript, eliminating the need to learn different languages for the frontend and backend. 
 
 Unlike traditional server-side technologies that spawn a new thread for every incoming connection, Node.js uses a single-threaded, event-driven architecture that handles thousands of concurrent requests with minimal memory overhead.
@@ -6325,7 +6325,7 @@ If you are preparing for a specific technical discussion, let me know:
 - What specific stack you are comparing Node.js against (e.g., Python/Django, Go, Java Spring)?
 - What type of project architecture you are building (e.g., microservices, a monolith)?
 
-### 1. What is i/o task in nodejs, and why it matters?
+### 112. What is i/o task in nodejs, and why it matters?
 I/O stands for Input/Output, and it refers to any time your code talks to the outside world. It is not just about reading and writing files; it includes any operation where data enters or leaves your computer's memory.
 
 Understanding I/O is the single most important concept in Node.js because Node.js was specifically designed to handle I/O tasks differently than traditional programming languages.
@@ -6364,7 +6364,7 @@ Because Node.js only has one waiter, you must never give the waiter a task that 
 
 In short, Node.js is famous because it excels at handling thousands of simultaneous I/O tasks (like database queries and web requests) on a single thread without slowing down.
 
-### 3. The difference between a blocking (sync) file read and a non-blocking (async) file read in Node.js?
+### 113. The difference between a blocking (sync) file read and a non-blocking (async) file read in Node.js?
 This demonstrates exactly how the "Smart Waiter" behavior works using the built-in File System (fs) module in Node.js.
 
 1. The Bad Way: Blocking (Synchronous) I/O
@@ -6412,7 +6412,7 @@ Summary Checklist
 - fs.readFileSync = Blocking. Blocks the thread. Avoid using this in production servers.
 - fs.readFile (with callback or promises) = Non-blocking. Hands off the task, frees the thread. This is how Node.js achieves high performance.
 
-### 4. Why callback considered as non blocking, how it has been implemented that it will not execute in main thread instead it will go to callback queues?
+### 114. Why callback considered as non blocking, how it has been implemented that it will not execute in main thread instead it will go to callback queues?
 To understand exactly why callbacks do not block the main thread, we need to lift the hood of Node.js.
 A callback function itself is just a regular piece of JavaScript code. What makes it non-blocking is not the function itself, but who manages the execution of that function.
 
@@ -6453,7 +6453,7 @@ To answer your specific questions directly:
 - Why are callbacks considered non-blocking? Because the function initiating the task returns immediately, allowing the main thread to continue. The callback is simply a placeholder for work to be done later.
 - How is it implemented so it doesn't run on the main thread initially? Node.js offloads the actual heavy lifting (the waiting part) to Libuv's C++ worker threads. Your JavaScript main thread is completely oblivious to the heavy work until the final callback is sitting in the queue ready to be processed.
 
-### 5. What are CPU cores and how do they works?
+### 115. What are CPU cores and how do they works?
 What is a CPU Core in Simple Terms?
 - Think of your CPU (Central Processing Unit) as the main brain of your computer.
 - A CPU Core is like an individual worker inside that brain.
@@ -6486,7 +6486,7 @@ Summary Checklist
 - Node.js C++ Internal Tasks: Can use multiple cores automatically behind the scenes.
 - Maximizing Power: Developers use Clusters or Worker Threads to manually force Node.js to use all available CPU cores.
 
-### 5. Is node app will get multiple copies and shared to other cpu core with the help of cluster module?
+### 116. Is node app will get multiple copies and shared to other cpu core with the help of cluster module?
 Yes, that is exactly correct.
 
 By default, Node.js runs on a single CPU core, leaving your other CPU cores completely untouched. The cluster module solves this by launching a "Master" process that creates multiple identical copies (called Worker processes) of your application, automatically spreading them across the rest of your computer's CPU cores.
@@ -6503,7 +6503,7 @@ By default, Node.js runs on a single CPU core, leaving your other CPU cores comp
 - Every worker process has its own memory space, its own event loop, and its own V8 engine instance.
 - Because they are completely isolated, if one copy crashes due to a code error, the other copies keep running without any downtime. The Master process can simply spin up a fresh copy immediately
 
-### 6. How cluster use CPU core for maximising power?
+### 117. How cluster use CPU core for maximising power?
 The cluster module maximizes power by running multiple independent copies (processes) of your Node.js application simultaneously, with each copy automatically assigned to its own CPU core.
 
 If you have a server with 4 CPU cores, the cluster module launches 4 identical instances of your web server. Instead of 1 core doing all the work while 3 sit idle, all 4 cores handle incoming traffic together.
@@ -6569,7 +6569,7 @@ pm2 start app.js -i max
 
 The -i max flag tells PM2 to automatically look at your machine's CPU cores, duplicate your application to match that number, and manage the clustering and load-balancing for you instantly.
 
-### 7. How Worker thread use CPU core for maximising power? 
+### 118. How Worker thread use CPU core for maximising power?
 While the Cluster module maximizes power by duplicating your entire application across multiple cores, Worker Threads maximize power by letting a single application split up heavy, complex math problems and run them on different cores at the same time.
 
 Think of a Cluster as opening multiple identical branches of a restaurant, while a Worker Thread is like adding more chefs inside the same kitchen.
@@ -6631,7 +6631,7 @@ When to use which?
 - Use Cluster if you are building a standard web app or REST API. You want to duplicate the app so that if 1,000 users visit, the network traffic is evenly distributed across all your CPU cores.
 - Use Worker Threads if your web app has a specific feature that requires massive computing power—like resizing user profile pictures, generating PDFs, data analytics, or heavy encryption.
 
-### 9. Difference between Cluster and Worker Thread?
+### 119. Difference between Cluster and Worker Thread?
 
 Cluster - In simple terms, a Node.js cluster is a way to make your application run faster and handle more traffic by duplicating itself across all available cores of your computer's CPU.
 
@@ -6653,7 +6653,7 @@ Worker Threads Module (Single Process)
 - Network Port: Not Shared. They cannot share a port. Only the main thread handles networking.
 - Best Used For: CPU Bound Tasks (Image processing, video encoding, AI/Math).
 
-### 10. Streams and Buffers (Handling Massive Data)
+### 120. Streams and Buffers (Handling Massive Data)
 What is a Buffer?
 A Buffer is a temporary holding chunk of physical memory (RAM) that Node.js allocates outside the V8 JavaScript engine. It holds raw binary data (0s and 1s). Think of a Buffer as a small bucket that collects water from a faucet before you pour it into a glass.
 
@@ -6680,7 +6680,7 @@ writableStream.on('finish', () => {
 });
 ```
 
-### 12. Event-Driven Architecture in Practice (Streams + EventEmitters)
+### 121. Event-Driven Architecture in Practice (Streams + EventEmitters)
 Now we can connect everything together. Your first question was about Event-Driven Architecture (EDA). Node's core modules are fundamentally built by combining Streams and EventEmitters.
 
 Every Stream in Node.js inherits from the EventEmitter class. This means Streams do not just move data—they broadcast events as the data flows through them.
@@ -6721,7 +6721,7 @@ Now that you have a deep conceptual foundation of Node.js internals, we can move
 - Designing a custom module that extends EventEmitter to handle custom application business logic.
 - Visualizing a complex code execution scenario to see how async/await interacts with the microtask queue.
 
-### 13. Deep diving into how to spot and fix a memory leak in Node.js.
+### 122. Deep diving into how to spot and fix a memory leak in Node.js.
 A memory leak occurs when your code creates data in the computer's memory (RAM) but accidentally keeps a reference to it long after it is no longer needed. Because Node.js thinks you might still use it, the Garbage Collector is not allowed to clean it up.
 
 Over time, your RAM usage climbs higher and higher until your server runs out of memory and crashes.
@@ -6840,7 +6840,7 @@ Database Replication & Sharding
 - Replicas: Your monolith can be configured to send write queries to a primary database and read queries to multiple replica databases to boost performance.
 - Sharding: If your data grows too large, you can split your database into shards (horizontal partitions). The monolith code simply uses a routing layer or library (like Hibernate Shards or custom middleware) to determine which shard to query based on a shard key.
 
-### 14. What is difference between monolithic and microservices architecture?
+### 123. What is difference between monolithic and microservices architecture?
 A monolithic architecture builds an application as a single, unified unit with one combined codebase, 
 
 A microservices architecture breaks the application into a collection of small, independent services that communicate via APIs.
@@ -7090,7 +7090,7 @@ If you are trying to estimate costs or look at cloud provider tiers right now, t
 - Which cloud provider or hosting platform are you looking at (e.g., AWS, DigitalOcean, Heroku)?
 - What are the specifications (RAM/vCPUs) of the server size you want to use?
 
-### 15. Would you like to know how a process manages background tasks (like file system operations) using its internal worker thread pool?
+### 124. Would you like to know how a process manages background tasks (like file system operations) using its internal worker thread pool?
 To understand how a single Node.js process handles background tasks without blocking your main code, we have to look inside the Node.js runtime architecture.
 
 While JavaScript itself runs on a single main thread, the Node.js process relies on a C++ library under the hood called libuv. This library manages a hidden pool of background threads known as the Worker Thread Pool (or Libuv Thread Pool).
@@ -7166,7 +7166,7 @@ const fs = require('node:fs');
 // Now your process can handle 8 file operations truly simultaneously 
 ```
 
-### 16. The difference between this internal Libuv Thread Pool and Node's Worker Threads module (worker_threads) used for heavy data processing?
+### 125. The difference between this internal Libuv Thread Pool and Node's Worker Threads module (worker_threads) used for heavy data processing?
 The primary difference comes down to who controls them and what code they execute.
 
 The Libuv Thread Pool is an automatic system tool used by Node.js itself to handle background system operations (like file reads). The Worker Threads Module (worker_threads) is a user-controlled coding feature that allows you to write custom, heavy JavaScript logic that runs on background threads without freezing your user interface.
@@ -7242,7 +7242,7 @@ parentPort.postMessage(count);
 **************** REAL TIME SCENARIO ****************** 
 ======================================================
 
-### 14. What we can do when CPU usage reaches 100%?
+### 126. What we can do when CPU usage reaches 100%?
 When your Node.js application hits 100% CPU usage, it means your single-threaded event loop is completely overwhelmed. It cannot accept new connections, and incoming HTTP requests will start timing out, causing your application to appear "frozen" to users.
 
 Phase 1: Immediate Triage (Stop the Bleeding)
@@ -7546,7 +7546,7 @@ Move these sections wherever they fit best in the document. They cover gaps iden
 
 ## Async JavaScript in Node.js
 
-### 171. What is a callback in Node.js?
+### 127. What is a callback in Node.js?
 
 A callback is a function passed as an argument to another function and executed later, usually after an async operation completes.
 
@@ -7570,7 +7570,7 @@ Interview answer:
 A callback is a function invoked after async work finishes. Node.js APIs historically used callbacks heavily. Callbacks are still useful, but most new code prefers Promises or async/await for readability.
 ```
 
-### 172. What is the error-first callback pattern?
+### 128. What is the error-first callback pattern?
 
 Node.js convention: the first argument of a callback is always an error (or `null` if no error).
 
@@ -7592,7 +7592,7 @@ Interview answer:
 Error-first callbacks pass (err, result). Always check err first before using result. This pattern keeps async error handling consistent across Node.js core APIs.
 ```
 
-### 173. What is callback hell?
+### 129. What is callback hell?
 
 Callback hell (pyramid of doom) happens when nested callbacks make code hard to read and maintain.
 
@@ -7626,7 +7626,7 @@ Interview answer:
 Callback hell is deeply nested async code. Fix it with Promises, async/await, or modular functions. In our MERN app, controllers use async/await with asyncHandler instead of nested callbacks.
 ```
 
-### 174. What is a Promise?
+### 130. What is a Promise?
 
 A Promise represents a value that will be available in the future — either resolved (success) or rejected (error).
 
@@ -7655,7 +7655,7 @@ Interview answer:
 A Promise wraps async work and exposes then/catch/finally. It avoids callback nesting and makes error handling cleaner than manual callback chains.
 ```
 
-### 175. What is async/await?
+### 131. What is async/await?
 
 `async/await` is syntactic sugar over Promises. An `async` function always returns a Promise. `await` pauses inside that function until a Promise settles.
 
@@ -7695,7 +7695,7 @@ Interview answer:
 async/await makes async code look synchronous and is easier to debug. Always handle errors with try/catch or a wrapper like asyncHandler that passes failures to next().
 ```
 
-### 176. Promise.all vs Promise.race vs Promise.allSettled vs Promise.any?
+### 132. Promise.all vs Promise.race vs Promise.allSettled vs Promise.any?
 
 | Method | Resolves when | Rejects when | Use case |
 |---|---|---|---|
@@ -7743,7 +7743,7 @@ Interview answer:
 Use Promise.all when every result is required. Use Promise.race for timeouts or first-wins logic. Use Promise.allSettled when you want every outcome even if some fail. Use Promise.any when you want the first successful result.
 ```
 
-### 177. Sequential vs parallel async execution?
+### 133. Sequential vs parallel async execution?
 
 Sequential — one after another (slower, but order matters):
 
@@ -7772,7 +7772,7 @@ Interview answer:
 Do not await inside a loop unless order is required. For independent work, use Promise.all. Sequential awaits in a loop can multiply latency unnecessarily.
 ```
 
-### 178. How do you handle errors in async/await code?
+### 134. How do you handle errors in async/await code?
 
 Three common patterns:
 
@@ -7817,7 +7817,7 @@ Never leave async route handlers without error handling. Either use try/catch wi
 
 ## Graceful Shutdown and Process Signals
 
-### 179. What is graceful shutdown in Node.js?
+### 135. What is graceful shutdown in Node.js?
 
 Graceful shutdown means stopping the server safely: stop accepting new requests, finish in-flight work, close connections, then exit.
 
@@ -7856,7 +7856,7 @@ Interview answer:
 Graceful shutdown listens for SIGTERM/SIGINT, stops the HTTP server with server.close(), closes DB/cache connections, then exits. This avoids cutting active requests during rolling deploys.
 ```
 
-### 180. What is the difference between SIGTERM and SIGINT?
+### 136. What is the difference between SIGTERM and SIGINT?
 
 | Signal | Typical source | Meaning |
 |---|---|---|
@@ -7871,7 +7871,7 @@ Interview answer:
 SIGTERM is the standard production stop signal from orchestrators. SIGINT is usually manual local development. Handle both with the same graceful shutdown logic.
 ```
 
-### 181. uncaughtException vs unhandledRejection — what is the difference?
+### 137. uncaughtException vs unhandledRejection — what is the difference?
 
 | | `uncaughtException` | `unhandledRejection` |
 |---|---|---|
@@ -7913,7 +7913,7 @@ Interview answer:
 uncaughtException means a sync error was not caught — the process may be in a bad state. unhandledRejection means a Promise failed without a handler. Do not use either for normal business flow. Log both and shut down gracefully in production, then let the process manager restart a clean instance.
 ```
 
-### 182. Why should you add a shutdown timeout?
+### 138. Why should you add a shutdown timeout?
 
 If in-flight requests never finish, `server.close()` can hang forever.
 
@@ -7949,7 +7949,7 @@ Always add a forced exit timeout during graceful shutdown. If connections hang, 
 
 ## Debugging Node.js in Production
 
-### 183. How do you debug a Node.js app in production?
+### 139. How do you debug a Node.js app in production?
 
 Production debugging should be **non-invasive first**, then deeper only when needed.
 
@@ -7984,7 +7984,7 @@ Interview answer:
 Start with logs and metrics, reproduce in staging, then use --inspect, CPU profiling, or heap snapshots on a single instance. Never enable heavy debug tooling on every production node at once.
 ```
 
-### 184. What is the difference between --inspect and console.log debugging?
+### 140. What is the difference between --inspect and console.log debugging?
 
 | | `console.log` | `node --inspect` |
 |---|---|---|
@@ -7998,7 +7998,7 @@ Interview answer:
 Use structured logging in production. Use --inspect in staging or on one canary instance when you need breakpoints, async stack traces, or heap analysis.
 ```
 
-### 185. How do you debug memory leaks in production safely?
+### 141. How do you debug memory leaks in production safely?
 
 1. Monitor `heapUsed` over time — steady climb after traffic drops = leak
 2. Take heap snapshots at different times
@@ -8025,7 +8025,7 @@ Watch heapUsed trends, take and compare heap snapshots, and look for growing glo
 
 ## Node.js vs Browser JavaScript
 
-### 186. What is the difference between Node.js and browser JavaScript?
+### 142. What is the difference between Node.js and browser JavaScript?
 
 Both use JavaScript and the V8 engine, but the runtime environment differs.
 
@@ -8061,7 +8061,7 @@ Interview answer:
 JavaScript is the language. The browser and Node.js are different runtimes with different APIs. Node.js adds server-side modules like fs and process; the browser adds DOM APIs. Same language, different capabilities.
 ```
 
-### 187. Can you use the same JavaScript code in Node.js and the browser?
+### 143. Can you use the same JavaScript code in Node.js and the browser?
 
 Sometimes, but not always.
 
@@ -8086,7 +8086,7 @@ Pure logic can be shared. Environment-specific APIs cannot. Many teams extract s
 
 ## Testing in Node.js
 
-### 188. Why test Node.js backend code?
+### 144. Why test Node.js backend code?
 
 Testing catches regressions before production, documents expected behavior, and makes refactoring safer.
 
@@ -8104,7 +8104,7 @@ Interview answer:
 Backend tests protect API contracts and auth rules. Focus on routes, middleware, services, and error paths — not just happy paths.
 ```
 
-### 189. What testing tools are commonly used with Node.js?
+### 145. What testing tools are commonly used with Node.js?
 
 | Tool | Purpose |
 |---|---|
@@ -8144,7 +8144,7 @@ Interview answer:
 Use node:test or Jest for unit tests, Supertest for HTTP endpoints, and an in-memory or test database for integration tests. Mock external services like Redis or email in unit tests.
 ```
 
-### 190. How do you test async code in Node.js?
+### 146. How do you test async code in Node.js?
 
 Async tests must `await` results or return a Promise.
 
@@ -8172,7 +8172,7 @@ Interview answer:
 Use async test functions and await the code under test. For failures, use assert.rejects or expect(...).rejects. Always test both success and error paths for async handlers.
 ```
 
-### 191. What should you mock in Node.js API tests?
+### 147. What should you mock in Node.js API tests?
 
 Mock external dependencies, not your own business logic.
 
@@ -8199,7 +8199,7 @@ Mock slow or external systems like Redis, email, and payment gateways. Keep the 
 
 ## Additional Built-in Modules
 
-### 194. What is util.promisify used for?
+### 148. What is util.promisify used for?
 
 `util.promisify` converts callback-style functions into Promise-based functions.
 
@@ -8222,7 +8222,7 @@ Interview answer:
 promisify wraps error-first callback APIs into Promises. Prefer native Promise APIs like fs/promises when available.
 ```
 
-### 195. What is the https module used for?
+### 149. What is the https module used for?
 
 The `https` module creates an HTTPS server with TLS/SSL encryption.
 
@@ -8257,7 +8257,7 @@ https creates encrypted HTTP servers. In production, TLS is often handled by a l
 
 ## Node.js Versions and Tooling
 
-### 199. What is Node.js LTS vs Current?
+### 150. What is Node.js LTS vs Current?
 
 | Release type | Support | Best for |
 |---|---|---|
@@ -8278,7 +8278,7 @@ Interview answer:
 Always use LTS in production for stability and long support. Current releases get new features faster but have shorter support windows.
 ```
 
-### 200. What is nvm and why use it?
+### 151. What is nvm and why use it?
 
 nvm (Node Version Manager) lets you install and switch between multiple Node.js versions per project.
 
@@ -8306,7 +8306,7 @@ nvm pins Node versions per project. Add .nvmrc with the version number so the wh
 
 ## Logging and Observability
 
-### 202. What is a request correlation ID?
+### 152. What is a request correlation ID?
 
 A correlation ID (request ID) tracks one request across services and log lines.
 
@@ -8331,7 +8331,7 @@ Attach a unique request ID to every incoming request and include it in all log l
 
 ## GraphQL, Serverless, and Alternative Runtimes
 
-### 204. How is GraphQL used in Node.js?
+### 153. How is GraphQL used in Node.js?
 
 GraphQL is a query language for APIs. Instead of fixed REST endpoints, clients request exactly the fields they need.
 
@@ -8367,7 +8367,7 @@ Interview answer:
 GraphQL lets clients specify the exact data shape they need. It reduces over-fetching but adds complexity around caching, auth, and N+1 query problems. REST is simpler for most CRUD APIs like our MERN app.
 ```
 
-### 205. What is a cold start in serverless Node.js?
+### 154. What is a cold start in serverless Node.js?
 
 A cold start happens when a serverless function (AWS Lambda, Cloudflare Workers) has no warm instance ready and must boot Node.js from scratch.
 
@@ -8390,7 +8390,7 @@ Interview answer:
 Cold starts add latency when a serverless function boots fresh. Reduce bundle size, reuse connections wisely, and use provisioned concurrency for latency-sensitive routes.
 ```
 
-### 206. Node.js vs Bun vs Deno — quick comparison?
+### 155. Node.js vs Bun vs Deno — quick comparison?
 
 | | Node.js | Bun | Deno |
 |---|---|---|---|
@@ -8409,7 +8409,7 @@ Node.js remains the default for production MERN backends because of ecosystem ma
 
 ## TypeScript with Node.js
 
-### 207. How do you use TypeScript with Node.js?
+### 156. How do you use TypeScript with Node.js?
 
 TypeScript adds static types to JavaScript. Node.js runs JavaScript, so TypeScript must be compiled or transpiled.
 
@@ -8443,7 +8443,7 @@ TypeScript catches type errors before runtime. Compile to JavaScript for product
 
 ## AbortController and Request Cancellation
 
-### 208. What is AbortController in Node.js?
+### 157. What is AbortController in Node.js?
 
 `AbortController` cancels async operations like `fetch`, streams, or long-running tasks.
 
@@ -8483,7 +8483,7 @@ AbortController provides a standard way to cancel async work. Pass signal to fet
 
 ## npm Workspaces and Monorepos
 
-### 209. What are npm workspaces?
+### 158. What are npm workspaces?
 
 npm workspaces manage multiple packages in one repository (monorepo).
 
@@ -8517,7 +8517,7 @@ npm workspaces let you manage frontend, backend, and shared packages in one repo
 
 ## 12-Factor App Principles for Node.js
 
-### 210. What is the 12-factor app methodology?
+### 159. What is the 12-factor app methodology?
 
 12-factor app is a set of best practices for building production-ready, cloud-native applications.
 
@@ -8557,7 +8557,7 @@ Interview answer:
 
 ## Node.js REPL
 
-### 211. What is the Node.js REPL?
+### 160. What is the Node.js REPL?
 
 REPL stands for Read-Eval-Print-Loop — an interactive shell for running JavaScript line by line.
 

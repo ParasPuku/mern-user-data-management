@@ -36,7 +36,7 @@ Interview answer:
 JavaScript is a single-threaded, dynamically typed, high-level language mainly used to build interactive web applications. It runs in browsers and also on servers through Node.js.
 ```
 
-## 2. Difference betwenn JavaScript Engine and Chrome V8 engine?
+### 2. Difference betwenn JavaScript Engine and Chrome V8 engine?
 The General Concept: JavaScript Engine
 - A JavaScript engine is a general category of software. Its only job is to read JavaScript code (which humans understand) and translate it into machine code (which computer processors understand).Every modern web browser needs a JavaScript engine to work, but they do not all use the same one.
 
@@ -54,12 +54,12 @@ Core Architecture Components
 - TurboFan (Optimizing Compiler): Analyzes runtime data from Ignition. It recompiles frequently used "hot" code into highly optimized machine code.
 - Deoptimization: If the structure of the data changes unexpectedly, TurboFan discards the optimized code and hands execution back to Ignition.
 
-### 2. Is compile time the same as runtime?
+### 3. Is compile time the same as runtime?
 Compile-time and Runtime are the two programming terms used in the software development. 
 
 Compile-time is the time at which the source code is converted into an executable code while the run time is the time at which the executable code is started running.
 
-### 2. Is JavaScript compiled or interpreted?
+### 4. Is JavaScript compiled or interpreted?
 
 JavaScript is often called interpreted, but modern JavaScript engines use Just-In-Time compilation.
 
@@ -75,7 +75,7 @@ Interview answer:
 JavaScript is traditionally interpreted, but modern engines like V8 use JIT compilation to optimize and execute code faster.
 ```
 
-### 3. Is JavaScript single-threaded?
+### 5. Is JavaScript single-threaded?
 
 Yes, JavaScript execution is single-threaded.
 
@@ -93,7 +93,7 @@ Interview answer:
 JavaScript is single-threaded, but it handles asynchronous operations using the event loop and external APIs provided by the browser or Node.js.
 ```
 
-### 4. What are JavaScript data types?
+### 6. What are JavaScript data types?
 
 Primitive types:
 
@@ -130,7 +130,7 @@ typeof null; // 'object'
 
 This is a historical JavaScript bug.
 
-### 5. Difference between primitive and reference values?
+### 7. Difference between primitive and reference values?
 
 Primitive values are copied by value.
 
@@ -165,7 +165,7 @@ Primitive values are copied directly, while objects and arrays are copied by ref
 
 ## var, let, const
 
-### 6. Difference between var, let, and const?
+### 8. Difference between var, let, and const?
 
 `var`:
 
@@ -220,7 +220,7 @@ console.log(c); // ReferenceError
 ```
 
 
-### 7. Do let and const get hoisted during compilation time?
+### 9. Do let and const get hoisted during compilation time?
 
 Yes, let and const are hoisted during the compile phase, but unlike var, they are not initialized with undefined.
 
@@ -273,7 +273,7 @@ Hoisted - Yes
 Initialized during Hoisting - No
 Accessing becomes declaration - Throws ReferenceError
 
-### 8. What things allocate memory in JavaScript? How does JavaScript allocate memory? What data types and structures occupy memory in JavaScript?
+### 10. What things allocate memory in JavaScript? How does JavaScript allocate memory? What data types and structures occupy memory in JavaScript?
 In JavaScript, memory allocation happens automatically whenever you declare variables, initialize values, define functions, or mutate data structures. The JavaScript engine handles this behind the scenes so you do not have to allocate memory manually.
 
 The primary actions and declarations that trigger JavaScript to create and allocate memory include:
@@ -305,7 +305,7 @@ Interacting with the browser environment also instantiates memory allocations:
 - Event Listeners: Attaching an event listener (e.g., addEventListener) allocates memory to keep track of the callback function.
 - Timers: Initializing setTimeout or setInterval keeps references in memory until they trigger or are cleared.
 
-### 8. Can const object be changed?
+### 11. Can const object be changed?
 
 Yes. `const` prevents reassignment, not mutation.
 
@@ -324,7 +324,7 @@ But this is not allowed:
 user = { name: 'Rahul' }; // TypeError
 ```
 
-### 9. Difference between Object.freeze() and Object.seal() method
+### 12. Difference between Object.freeze() and Object.seal() method
 
 `Object.freeze()` prevents adding, deleting, or changing properties.
 
@@ -351,7 +351,7 @@ Interview answer:
 freeze makes an object non-extensible and makes existing properties read-only. seal makes an object non-extensible and prevents deleting properties, but writable existing properties can still be updated.
 ```
 
-### 10. Feature-wise difference between ES5, ES6, ES7, and ES8?
+### 13. Feature-wise difference between ES5, ES6, ES7, and ES8?
 
 JavaScript versions are based on ECMAScript standards.
 
@@ -564,7 +564,7 @@ Interview answer:
 ES5 added strict mode, JSON support, array methods like map/filter/reduce, and object utilities. ES6 was the biggest modern JavaScript update with let/const, arrow functions, template literals, classes, modules, promises, destructuring, spread/rest, Map and Set. ES7 added includes and the exponentiation operator. ES8 added async/await, Object.values, Object.entries, and string padding methods.
 ```
 
-### 11. What is hoisting?
+### 14. What is hoisting?
 
 Hoisting is the process of moving the variable declarations to the top of their scope during compilation.
 
@@ -593,7 +593,7 @@ function sayHello() {
 }
 ```
 
-### 12. What is Temporal Dead Zone(TDZ)?
+### 15. What is Temporal Dead Zone(TDZ)?
 A temporal dead zone (TDZ) is the area of a block where a variable is inaccessible until the moment the computer completely initializes it with a value.
 
 The Temporal Dead Zone (TDZ) in JavaScript is the specific period from the start of a block scope until the moment a variable is declared and initialized. If you attempt to access, read, or write to a variable while it is trapped within this zone, JavaScript will immediately throw a ReferenceError.
@@ -654,7 +654,7 @@ The TDZ was introduced in ECMAScript 6 (ES6) as a safety mechanism to build more
 
 ## Equality and Type Conversion
 
-### 13. Difference between == and ===?
+### 16. Difference between == and ===?
 
 `==` compares after type conversion.
 
@@ -707,7 +707,7 @@ Boolean vs. Anything: The boolean is always converted to a number (true becomes 
 Object vs. Primitive (String/Number): The object is converted to a primitive value first (usually via .toString() or .valueOf()).
 - [5] == 5 → The array [5] becomes the string '5', which then becomes the number 5. Result: 5 == 5 (true).
 
-### 14. What is type coercion?
+### 17. What is type coercion?
 
 Type coercion means JavaScript automatically converts one data type to another.
 
@@ -719,7 +719,7 @@ console.log('5' - 2); // 3
 console.log(true + 1); // 2
 ```
 
-### 15. What are truthy and falsy values?
+### 18. What are truthy and falsy values?
 
 Falsy values:
 
@@ -744,7 +744,7 @@ if ('hello') {
 }
 ```
 
-### 16. Difference between null and undefined?
+### 19. Difference between null and undefined?
 
 `undefined` means variable is declared but not assigned.
 
@@ -760,7 +760,7 @@ console.log(a); // undefined
 console.log(b); // null
 ```
 
-### 17. What is NaN?
+### 20. What is NaN?
 
 `NaN` means Not-a-Number.
 
@@ -777,7 +777,7 @@ console.log(NaN === NaN); // false
 console.log(Number.isNaN(NaN)); // true
 ```
 
-### 18. Why everything in javascript is an Object?
+### 21. Why everything in javascript is an Object?
 The phase "everything in JavaScript is an object" is technically a myth, though it correctly describes how JavaScript behaves on the surface. In reality, JavaScript is divided into two distinct categories: primitives and objects.
 
 The reason this misconception persists is due to two fundamental architectural designs in JavaScript: Prototypal Inheritance and a mechanism known as Autoboxing (Object Wrapping).
@@ -817,7 +817,7 @@ Object.prototype.__proto__ === null;             // true (The end of the line)
 Summary: What is Not an Object?<br/>
 To understand JavaScript fully, you must know what is explicitly excluded from the object family. JavaScript contains 7 primitive data types that are not objects and do not have prototypes:
 
-### 17. What are first class citizens or first class functions in javascript?
+### 22. What are first class citizens or first class functions in javascript?
 In JavaScript, functions are first-class citizens (also known as First-class Functions). This means that functions are treated like any other value—such as strings, numbers, or objects—allowing them to be manipulated and passed around freely throughout your code.
 
 Core Capabilities of First-Class Functions<br/>
@@ -872,7 +872,7 @@ This flexibility forms the baseline architectural pattern for modern JavaScript 
 
 ## Scope and Closures
 
-### 18. What is scope?
+### 23. What is scope?
 
 Scope defines where variables are accessible.
 
@@ -990,7 +990,7 @@ for (let j = 0; j < 3; j++) {
 console.log(j); // ❌ Throws ReferenceError: j is not defined (Safely contained!)
 ```
 
-### 19. What is Execution Context?
+### 24. What is Execution Context?
 An execution context is the abstract environment where code is evaluated and executed in JavaScript. It acts as a container holding all the necessary information for the code to run—including local variables, function arguments, the this keyword, and a reference to outer scopes.
 
 The Two Phases<br/>
@@ -1046,7 +1046,7 @@ Every frame sitting in the stack holds three critical pieces of information need
 - Scope Chain: The references to variables outside the function (its parent environments).
 - this Keyword: The reference to the current object context.
 
-### 19. What is call stack?
+### 25. What is call stack?
 The JavaScript Call Stack is a mechanism used by the JavaScript engine to keep track of function execution in a script. It acts like a digital "to-do list" that records which function is currently running and which functions are called from within that function.
 
 Key Characteristics
@@ -1100,7 +1100,7 @@ Here is the step-by-step execution of the code example, broken down into chronol
 - Step 7: The printSquare function resumes, executes console.log(16), and finishes. The engine pops printSquare off the stack.
 - Step 8: The script reaches the end of the file, the Global Context is popped off, and the stack becomes entirely empty.
 
-### 19. What is a Stack Overflow?
+### 26. What is a Stack Overflow?
 Because the call stack has a limited size (usually between 10,000 to 15,000 frames depending on the browser), it can run out of memory.
 
 A Stack Overflow occurs when a function calls itself recursively without a terminating base case (infinite recursion). The stack continuously grows until it exceeds its limit and crashes the script with a Maximum call stack size exceeded error.
@@ -1115,7 +1115,7 @@ recurse();
 
 If you are debugging complex code, you can open your browser's DevTools, look at the Sources or Debugger tab, and find the Call Stack window to inspect the exact path your application took to reach a breakpoint.
 
-### 19. What is Event Loop?
+### 27. What is Event Loop?
 The Event Loop is the core mechanism that allows JavaScript to perform non-blocking, asynchronous operations despite being a single-threaded language. It acts like an invisible coordinator, continuously monitoring your code's execution state and deciding exactly when to run pending asynchronous tasks.
 
 The Core Architecture
@@ -1196,7 +1196,7 @@ Why did this happen?
 - The Promise callback goes to the Microtask Queue.
 - When the Call Stack clears, the Event Loop prioritizes the Microtask Queue over the Callback Queue, running the Promise log before the Timeout log.
 
-### 19. Difference between call stack and event loop?
+### 28. Difference between call stack and event loop?
 The call stack and event loop are core parts of JavaScript's runtime model: 
 - The Call Stack executes synchronous code using a Last-In, First-Out structure. 
 - While the Event Loop monitors the stack and queues to handle asynchronous tasks.
@@ -1211,7 +1211,7 @@ Event Loop
 - Job: If the stack is clear, it takes waiting callback functions from the task or microtask queues and pushes them onto the call stack.
 - Purpose: Makes asynchronous operations (like timers or data fetches) work without freezing your app.
 
-### 19. Why do Microtasks(Promises) have higher priority than Macrotasks(setTimeout and setInterval)?
+### 29. Why do Microtasks(Promises) have higher priority than Macrotasks(setTimeout and setInterval)?
 Microtasks have higher priority than macrotasks to ensure the application state remains consistent and updated immediately before the browser renders the next frame. By clearing the microtask queue first, JavaScript guarantees that asynchronous state changes (like Promise resolutions) are completely processed without giving the user interface a chance to render half-baked or outdated data.
 
 🔄 The Event Loop Execution Order<br/>
@@ -1242,7 +1242,7 @@ The JavaScript Event Loop follows a strict order of operations during each cycle
 - Microtasks: High risk, because infinite microtask loops will completely freeze the browser UI.
 - Macrotasks: Low risk, because they naturally yield control back to the event loop after each task.
 
-### 19. Difference between Microtask vs Macrotask[Callback Queue] in js?
+### 30. Difference between Microtask vs Macrotask[Callback Queue] in js?
 In JavaScript, the core difference is that microtasks have a higher execution priority than macrotasks within the Event Loop. After the main synchronous script runs, the JavaScript engine will completely empty the entire Microtask Queue before moving on to execute a single task from the Macrotask Queue.
 
 Microtask Queue
@@ -1264,7 +1264,7 @@ Key Execution Differences
 - Only one macrotask runs per Event Loop cycle.
 - The engine checks for new microtasks again after that single macrotask finishes.
 
-### 19. What is queueMictrotask in js?
+### 31. What is queueMictrotask in js?
 The queueMicrotask() method is a built-in JavaScript function that schedules a callback function to run asynchronously in the microtask queue. Microtasks execute immediately after the current synchronous code finishes executing, but before the browser updates the UI rendering or processes any macrotasks (like setTimeout or click events).
 
 The JavaScript Event Loop Priority<br/>
@@ -1334,7 +1334,7 @@ function getData(url) {
 ⚠️ Critical Warning: Infinite Loops<br/>
 The JavaScript engine will not move on to rendering or macrotasks until the microtask queue is completely empty. If a microtask recursively schedules another microtask using queueMicrotask(), it will create an infinite loop that freezes the browser or runtime.
 
-### 19. How call stack work when async await is used in js?
+### 32. How call stack work when async await is used in js?
 When an async function encounters an await keyword, the function's execution frame is popped entirely off the JavaScript call stack. This behavior prevents the engine from blocking the main thread while waiting for an asynchronous operation to finish. Instead of waiting, the JavaScript engine yields control back to the event loop, allows the caller function to continue running, and resumes the paused function later.
 
 Here is a step-by-step breakdown of how the call stack, memory heap, and queues interact during this process.
@@ -1399,7 +1399,7 @@ What happens to the Call Stack during this script?
 
 
 
-### 20. What is closure?
+### 33. What is closure?
 
 A closure is a special funciton, so when a inner function remembers variables from its outer scope even after the outer function has finished executing.
 
@@ -1428,7 +1428,7 @@ Interview answer:
 A closure is a function bundled with its lexical environment. It allows an inner function to access variables from an outer function even after the outer function has returned.
 ```
 
-### 21. Real use cases of closure?
+### 34. Real use cases of closure?
 
 Use cases:
 
@@ -1454,13 +1454,13 @@ function createUser() {
 }
 ```
 
-### 22. What are the disadvantage of closures?
+### 35. What are the disadvantage of closures?
   - High Memory Usage and leaks -A memory leak occurs when a closure retains references to outer variables, preventing the garbage collector from freeing up that memory, even after the outer function has finished executing. Because the inner function needs to "remember" its lexical scope, the referenced variables remain alive in memory.
   - Garbage Collection Complications
   - Debugging Complexity
   - Overuse can Hurt Performance
 
-### 23. What are the advantages of closures?
+### 36. What are the advantages of closures?
 
 Closures are useful because they allow a function to remember variables from its outer scope.
 
@@ -1600,7 +1600,7 @@ Interview answer:
 The main advantage of closures is that a function can remember variables from its outer scope even after the outer function has completed. This helps with data privacy, function factories, callbacks, currying, memoization, debounce, and throttle.
 ```
 
-### 24. What are the potential pitfalls of using closures?
+### 37. What are the potential pitfalls of using closures?
 - Closures can lead to memory leaks if not managed properly, especially when they capture variables that are no longer needed. 
 - They can also make debugging more difficult due to the complexity of the scope chain. 
 - Additionally, closures can cause performance issues if they are overused or used inappropriately, as they keep references to variables in their scope, which can prevent garbage collection.
@@ -1703,7 +1703,7 @@ funcs[1](); // 1
 funcs[2](); // 2
 ```
 
-### 25. What is a closure and pros and cons?
+### 38. What is a closure and pros and cons?
 A closure is a function that remembers and accesses variables from its outer (enclosing) scope even after the outer function has returned.
 
 Pros of Using Closures
@@ -1716,7 +1716,7 @@ Cons of Using Closures
 - Complexity: They can make code harder to understand and debug, especially for less experienced developers.
 - Potential for Memory Leaks: Improper use of closures can cause unintended retention of large data structures.
 
-### 19. What is lexical scope?
+### 39. What is lexical scope?
 
 "Lexical Scope means variable access is defined by the physical location of the code structure. Inner functions have permanent access to the variables declared in their outer parent scopes, but parent scopes cannot access the inner contents of their children."
 
@@ -1740,7 +1740,7 @@ function outer() {
 outer(); // Paras
 ```
 
-### 25. Garbage collection in Javascript?
+### 40. Garbage collection in Javascript?
 JavaScript automatically allocates memory when objects are created and frees it when they are not used anymore (garbage collection). This automaticity is a potential source of confusion: it can give developers the false impression that they don't need to worry about memory management.
 
 Memory Life Cycle - <br/>
@@ -1779,10 +1779,10 @@ someElement.addEventListener("click", () => {
 
 ```
 
-### 26. What is Memory Leaks in Javascript?
+### 41. What is Memory Leaks in Javascript?
 A memory leak happens when a computer program keeps holding onto pieces of data it no longer needs, forgetting to release them back to the computer's memory pool. Think of it like renting a hotel room, checking out, but forgetting to return the keys—the hotel cannot rent that room to anyone else, so space is wasted. Over time, your application slows down or crashes.
 
-### 27. What caused memory leaks?
+### 42. What caused memory leaks?
 JavaScript automatically manages memory using a system called Garbage Collection. This system looks for data that cannot be reached anymore and deletes it. However, if your code accidentally keeps a reference (a link) to that data, the garbage collector will not delete it.
 
 The most common causes include:
@@ -1791,13 +1791,13 @@ The most common causes include:
 - Detached DOM Nodes: Removing an element from the visual web page but still keeping it stored inside a JavaScript variable.
 - Closures: Inner functions that hold onto large variables from their parent functions long after they are needed.
 
-### 28. How to identify memory leaks?
+### 43. How to identify memory leaks?
 You can spot memory leaks using the built-in Developer Tools in Google Chrome, Firefox, or Edge.
 - Task Manager: Press Shift + Esc in Chrome to see if your tab's memory usage keeps climbing without ever dropping
 - Performance Monitor: Open DevTools (F12), go to the Performance tab, and watch the real-time "JS Heap" graph. If it looks like a rising staircase, you have a leak.
 - Memory Snapshots: Take a "Heap Snapshot" in the Memory tab, perform actions in your app, take another snapshot, and compare them to see what objects stayed behind.
 
-### 29. How to handle/prevent memory leaks?
+### 44. How to handle/prevent memory leaks?
 Preventing memory leaks is all about cleaning up after your code finishes its job.
 - Use Strict Mode: Always write "use strict"; at the top of your files or use modern JS modules to stop accidental global variables.
 - Clear Your Timers: Always save your timers to a variable and clear them when done using clearInterval() or clearTimeout().
@@ -1806,7 +1806,7 @@ Preventing memory leaks is all about cleaning up after your code finishes its jo
 
 ## Functions
 
-### 26. Function declaration vs function expression?
+### 45. Function declaration vs function expression?
 
 Function declaration is hoisted.
 
@@ -1828,7 +1828,7 @@ const sayHi = function () {
 };
 ```
 
-### 27. What is an arrow function?
+### 46. What is an arrow function?
 
 Arrow function is a shorter syntax for writing functions, and its introduced in ES6 features. It does not create its own this context—instead, it inherits the this value from its surrounding code.
 
@@ -1848,7 +1848,7 @@ Important:
 
 Arrow functions do not have their own `this`.
 
-### 28. Difference between normal function and arrow function?
+### 47. Difference between normal function and arrow function?
 
 Normal function:
 
@@ -1879,7 +1879,7 @@ user.normal(); // Paras
 user.arrow(); // undefined
 ```
 
-### 29. What is a callback function?
+### 48. What is a callback function?
 
 A callback is a function passed as an argument to another function.
 
@@ -1900,7 +1900,7 @@ function showMsg(name, user) {
 fetchData(showMsg, "paras")
 ```
 
-### 30. What is AbortController, and how does it cancel or retry API requests?
+### 49. What is AbortController, and how does it cancel or retry API requests?
 
 The `AbortController` interface is a controller object that allows you to abort one or more Web requests as and when desired.
 
@@ -2266,7 +2266,7 @@ useEffect(() => {
 AbortController lets us cancel async work through a signal. For fetch, I pass controller.signal and call controller.abort() to cancel. For fast typing or filters, I abort the previous request before starting a new one. For retries, each attempt gets a new controller, and a parent signal can stop the whole retry loop. Besides fetch, it can cancel timeouts, event listeners, and unmount/cleanup work.
 ```
 
-### 30. What is race condition and how we can handle this?
+### 50. What is race condition and how we can handle this?
 A race condition is a software bug that happens when two or more tasks try to access or change the same data at the exact same time. Because the system can't control which task finishes first, they "race" each other, often corrupting the data or causing unexpected crashes.
 
 The Real-World Analogy
@@ -2417,7 +2417,7 @@ const safeInputHandler = debounce((event) => {
 ```
 
 
-### 31. What is the typical use case for anonymous functions?
+### 51. What is the typical use case for anonymous functions?
 
 Anonymous functions are commonly used when a function is needed only once.
 
@@ -2446,7 +2446,7 @@ button.addEventListener('click', () => {
 });
 ```
 
-### 32. What is a higher-order function?
+### 52. What is a higher-order function?
 
 A higher-order function a function that does at least one of two things: it either takes one or more functions as arguments, or it returns a new function as its output.
 
@@ -2482,7 +2482,7 @@ console.log(double(5)); // Output: 10
 console.log(triple(5)); // Output: 15
 ```
 
-### 33. Explain the concept of data binding in JavaScript?
+### 53. Explain the concept of data binding in JavaScript?
 
 Data binding means keeping data and UI in sync.
 
@@ -2509,7 +2509,7 @@ Types of binding:
 
 React mostly uses one-way data flow: state changes, then UI re-renders from that state.
 
-### 34. What are iterators and generators in JavaScript and what are they used for?
+### 54. What are iterators and generators in JavaScript and what are they used for?
 
 An iterator is an object that follows the iterator protocol and returns values using `next()`.
 
@@ -2546,7 +2546,7 @@ Use cases:
 - processing large data step by step
 - generating IDs or streams of values
 
-### 35. What are Web Workers and how can they be used to improve performance?
+### 55. What are Web Workers and how can they be used to improve performance?
 
 Web Workers are a browser API that allows you to run JavaScript code in a background thread. Because JavaScript is single-threaded by default, heavy calculations can freeze your user interface (UI). Web Workers solve this problem by offloading intensive tasks—like data processing or image manipulation—to a separate thread, keeping your web page fast and responsive.
 
@@ -2616,7 +2616,7 @@ You should evaluate offloading tasks to a background thread for:
 - Complex mathematical calculations like cryptography, canvas image filters, or pathfinding algorithms.
 - Prefetching and caching data for large dashboards.
 
-### 36. Difference between normal script, async script, and defer script?
+### 56. Difference between normal script, async script, and defer script?
 
 This is a browser JavaScript question.
 
@@ -2803,7 +2803,7 @@ Interview answer:
 A normal script blocks HTML parsing while it downloads and executes. An async script downloads in parallel and executes as soon as it is ready, so order is not guaranteed. A defer script downloads in parallel but executes only after HTML parsing is complete, and deferred scripts maintain order. For most app scripts, defer is preferred. For independent third-party scripts like analytics, async is useful.
 ```
 
-### 37. Explain the concept of memoization in JavaScript and how it can be implemented.
+### 57. Explain the concept of memoization in JavaScript and how it can be implemented.
 
 Memoization caches the result of an expensive function call so repeated calls with the same inputs can return quickly.
 
@@ -2831,7 +2831,7 @@ const slowAdd = memoize((a, b) => a + b);
 
 Use memoization for expensive pure functions. Avoid it when inputs are huge, constantly changing, or difficult to serialize safely.
 
-### 38. What is an IIFE?
+### 58. What is an IIFE?
 
 IIFE means Immediately Invoked Function Expression, and IIFE is a function that gets executes automatically as soon as it is defined. It requires no explicit call later in the script and is primarily used to create local lexical scopes. This isolation prevents variable name bleeding into the global namespace.
 
@@ -2850,7 +2850,7 @@ Use cases:
 - running setup code immediately
 - older module-like patterns before ES modules
 
-### 47. What is prototype?
+### 59. What is prototype?
 
 Every JavaScript object has an internal link to another object called prototype.
 
@@ -2863,7 +2863,7 @@ const arr = [];
 console.log(arr.__proto__ === Array.prototype); // true
 ```
 
-### 48. What is prototype chain?
+### 60. What is prototype chain?
 
 When JavaScript cannot find a property on an object, it looks up the prototype chain.
 
@@ -2877,7 +2877,7 @@ console.log(user.toString);
 
 `toString` is found through prototype chain.
 
-### 39. What is prototypal inheritance in JS?
+### 61. What is prototypal inheritance in JS?
 
 Prototypal inheritance means one object can access properties and methods from another object through the prototype chain.
 
@@ -3128,12 +3128,12 @@ console.log(Object.getPrototypeOf(user) === User.prototype); // true
 
 Prefer `Object.getPrototypeOf(obj)` instead of directly using `__proto__`.
 
-### 40. What is pure function?
+### 62. What is pure function?
 
 In JavaScript, a pure function is a function that always returns the same output given the same input arguments and produces absolutely no side effects. It is a foundational concept in functional programming.
 
 
-### 41. What is currying?
+### 63. What is currying?
 
 Currying is a technique to transforms/converts a function with multiple arguments into a sequence of functions. 
 
@@ -3167,7 +3167,7 @@ const add = (a) => (b) => a + b;
 
 ## this Keyword
 
-### 42. What is this in JavaScript?
+### 64. What is this in JavaScript?
 
 `this` refers to the object that is calling the function.
 
@@ -3188,7 +3188,7 @@ const user = {
 user.greet(); // Paras
 ```
 
-### 43. How is this decided?
+### 65. How is this decided?
 
 `this` depends on how a function is called.
 
@@ -3200,7 +3200,7 @@ Rules:
 - call/apply/bind -> explicitly set
 - arrow function -> lexical this
 
-### 44. What are call, apply, and bind?
+### 66. What are call, apply, and bind?
 
 In JavaScript, call, apply, and bind are built-in methods used to explicitly set the this context (the execution context) inside a function. 
 
@@ -3241,7 +3241,7 @@ greet.call(user, 'Hi'); // Hi, Paras
 
 ## Objects and Prototypes
 
-### 45. What is an object?
+### 67. What is an object?
 
 An object is a collection of key-value pairs.
 
@@ -3254,7 +3254,7 @@ const user = {
 };
 ```
 
-### 46. How to access object properties?
+### 68. How to access object properties?
 
 Dot notation:
 
@@ -3275,7 +3275,7 @@ const key = 'name';
 console.log(user[key]);
 ```
 
-### 49. What is class in JavaScript?
+### 69. What is class in JavaScript?
 
 Class - A class is a blueprint for creating objects.
 Class is syntactic sugar over prototype-based inheritance.
@@ -3297,7 +3297,7 @@ const user = new User('Paras');
 user.greet();
 ```
 
-### 50. What is inheritance?
+### 70. What is inheritance?
 
 Inheritance allows one class/object to reuse properties and methods from another.
 
@@ -3311,7 +3311,7 @@ class Admin extends User {
 }
 ```
 
-### 51. What is composition in JavaScript?
+### 71. What is composition in JavaScript?
 
 In JavaScript, composition is the practice of combining smaller, simple pieces of code (functions or objects) to build larger, and more complex systems. Instead of relying on rigid structural hierarchies, it focuses on assembling independent units.
 
@@ -3452,7 +3452,7 @@ Composition means building features by combining smaller objects or functions, i
 
 ## Arrays
 
-### 52. Difference between map, filter, and reduce?
+### 72. Difference between map, filter, and reduce?
 
 `map` transforms each item.
 
@@ -3472,7 +3472,7 @@ Composition means building features by combining smaller objects or functions, i
 [1, 2, 3].reduce((sum, n) => sum + n, 0); // 6
 ```
 
-### 53. Difference between forEach and map?
+### 73. Difference between forEach and map?
 
 `forEach` runs a function for each item and returns `undefined`.
 
@@ -3490,7 +3490,7 @@ console.log(a); // undefined
 console.log(b); // [2, 4, 6]
 ```
 
-### 54. How to remove duplicates from an array?
+### 74. How to remove duplicates from an array?
 
 ```js
 const unique = [...new Set([1, 2, 2, 3])];
@@ -3498,7 +3498,7 @@ const unique = [...new Set([1, 2, 2, 3])];
 console.log(unique); // [1, 2, 3]
 ```
 
-### 55. How to flatten an array?
+### 75. How to flatten an array?
 
 ```js
 const arr = [1, [2, [3]]];
@@ -3517,13 +3517,13 @@ const flatten = (arr) =>
   );
 ```
 
-### 56. Difference between Stateful and Stateless.
+### 76. Difference between Stateful and Stateless.
 
 Stateful means an application or system remembers previous interactions (its context or "state").
 
 Stateless means each request is treated as brand new, with no memory of past events.
 
-### 57. Difference between slice and splice?
+### 77. Difference between slice and splice?
 
 `slice` returns a copy and does not mutate original array.
 
@@ -3548,7 +3548,7 @@ The splice(start, deleteCount) method takes two primary numbers here:
 
 ## ES6+ Features
 
-### 58. What are template literals?
+### 78. What are template literals?
 
 Template literals allow string interpolation.
 
@@ -3557,7 +3557,7 @@ const name = 'Paras';
 console.log(`Hello ${name}`);
 ```
 
-### 59. What is destructuring?
+### 79. What is destructuring?
 
 Destructuring extracts values from arrays or objects.
 
@@ -3573,7 +3573,7 @@ Object:
 const { name, email } = user;
 ```
 
-### 60. What is spread operator?
+### 80. What is spread operator?
 
 Spread expands values.
 
@@ -3591,7 +3591,7 @@ const user = { name: 'Paras' };
 const updated = { ...user, age: 25 };
 ```
 
-### 61. What is rest operator?
+### 81. What is rest operator?
 
 Rest collects remaining values.
 
@@ -3609,7 +3609,7 @@ Object:
 const { name, ...rest } = user;
 ```
 
-### 62. What are default parameters?
+### 82. What are default parameters?
 
 ```js
 function greet(name = 'Guest') {
@@ -3617,7 +3617,7 @@ function greet(name = 'Guest') {
 }
 ```
 
-### 63. What are modules?
+### 83. What are modules?
 
 Modules allow code to be split and reused.
 
@@ -3701,7 +3701,7 @@ async function loadAnalytics() {
 
 In JavaScript, the main difference between a shallow copy and a deep copy is how they handle nested objects or arrays. A shallow copy only duplicates the top-level properties and shares references to nested objects, whereas a deep copy recursively duplicates every level, creating a completely independent clone.
 
-### 64. Shallow copy vs deep copy?
+### 84. Shallow copy vs deep copy?
 
 ## Shallow copy
 A shallow copy creates a new object, but if any property value is a reference type (like an array or object), it only copies the memory pointer. Modifying a nested property in the copy will mutate the original object.
@@ -3763,7 +3763,7 @@ import _ from 'lodash';
 const deepCopy = _.cloneDeep(original);
 ```
 
-### 65. How to deep clone an object?
+### 85. How to deep clone an object?
 
 Modern way:
 
@@ -3800,7 +3800,7 @@ Definition:
 
 ## Asynchronous JavaScript
 
-### 66. What is asynchronous JavaScript?
+### 86. What is asynchronous JavaScript?
 
 Asynchronous JavaScript allows long-running work without blocking the main thread.
 
@@ -3823,7 +3823,7 @@ Examples:
 - Web APIs: Heavy tasks (like fetching data) are handed over to the browser environment.
 - Event Loop: This mechanism monitors and pushes completed asynchronous tasks back into the JavaScript execution thread when it becomes empty.
 
-### 69. What is a Promise?
+### 87. What is a Promise?
 
 A Promise is an object that represents the eventual completion (or failure) of an asynchronous operation and its resulting value, and promise represents a future value.
 
@@ -3844,7 +3844,7 @@ const promise = new Promise((resolve, reject) => {
 });
 ```
 
-### 70. What is async/await?
+### 88. What is async/await?
 
 `async/await` is syntax built on promises.
 
@@ -3861,7 +3861,7 @@ async function fetchUser() {
 }
 ```
 
-### 71. Promise methods: all, allSettled, race, and any
+### 89. Promise methods: all, allSettled, race, and any
 
 Assume we have three async tasks:
 
@@ -4511,7 +4511,7 @@ Promise.race       -> first finished wins, success or failure
 Promise.any        -> first success wins
 ```
 
-### 72. What is parallel and sequential asynchoronus execution in js?
+### 90. What is parallel and sequential asynchoronus execution in js?
 In JavaScript, sequential asynchronous execution means tasks are performed one after another, waiting for each to finish before starting the next. Parallel asynchronous execution means multiple tasks are initiated simultaneously, running concurrently without waiting for each other.
 
 Sequential Asynchronous Execution<br/>
@@ -4566,7 +4566,7 @@ While we call this "parallel," JavaScript runs on a single main thread. True CPU
 - Resource Risk (Sequential): Low strain on systems and APIs.
 - Resource Risk (Parallel): High risk of overloading external network servers.
 
-### 72. What is anonymous function with an example?
+### 91. What is anonymous function with an example?
 
 An anonymous function is a function without a name.
 
@@ -4673,7 +4673,7 @@ Named function has a function name.
 Anonymous function does not have a function name.
 ```
 
-### 73. What is callback with an example?
+### 92. What is callback with an example?
 
 A callback is a function that is passed as an argument to another function and is executed later.
 
@@ -4783,7 +4783,7 @@ Important interview point:
 Callbacks are useful, but too many nested callbacks can make code hard to read. This problem is called callback hell.
 ```
 
-### 74. What is callback hell?
+### 93. What is callback hell?
 
 Callback hell is nested callbacks that make code hard to read.
 
@@ -4807,7 +4807,7 @@ Solution:
 
 ## Error Handling
 
-### 75. How to handle errors in JavaScript?
+### 94. How to handle errors in JavaScript?
 
 Synchronous:
 
@@ -4829,7 +4829,7 @@ try {
 }
 ```
 
-### 76. What is finally?
+### 95. What is finally?
 
 `finally` runs whether error happens or not.
 
@@ -4845,13 +4845,13 @@ try {
 
 ## DOM and Browser
 
-### 77. What is DOM?
+### 96. What is DOM?
 
 DOM means Document Object Model.
 
 It is a tree representation of HTML that JavaScript can read and modify.
 
-### 78. What is Event bubbling vs Event capturing?
+### 97. What is Event bubbling vs Event capturing?
 
 Event bubbling and event capturing are the two ways events travel through your HTML elements when an action (like a click) occurs. If you have a button inside a box, and you click the button, you are technically clicking both the button and the box. The order in which those elements find out about the click depends on whether the browser is using bubbling or capturing.
 
@@ -4963,7 +4963,7 @@ child -> parent -> document
 
 By default, events bubble.
 
-### 79. What is event delegation?
+### 98. What is event delegation?
 
 Event delegation means adding one event listener to a parent instead of many children.
 
@@ -5031,7 +5031,7 @@ Limitations to Keep in Mind
 - Not All Events Bubble: Certain native events do not bubble up the DOM tree. Common exceptions include focus, blur, scroll, mouseenter, and mouseleave. For these events, delegation will fail unless you use capturing alternatives like focusin or focusout.
 - CPU Overhead: If the handler executes on a top-level element (like document) for a highly frequent event (like mousemove), checking event.target on every movement can occasionally cause a performance bottleneck.
 
-### 80. localStorage vs sessionStorage vs cookies?
+### 99. localStorage vs sessionStorage vs cookies?
 
 `localStorage`:
 
@@ -5050,7 +5050,7 @@ Cookies:
 - can be HTTP-only
 - useful for auth
 
-### 81. What is CORS?
+### 100. What is CORS?
 
 CORS means Cross-Origin Resource Sharing.
 
@@ -5066,7 +5066,7 @@ Backend: http://localhost:5001
 These are different origins.
 
 
-### 88. What is debounce?
+### 101. What is debounce?
 
 Debounce delays function execution until user stops triggering it.
 
@@ -5091,7 +5091,7 @@ function debounce(fn, delay) {
 }
 ```
 
-### 89. What is throttle?
+### 102. What is throttle?
 
 Throttle ensures function runs at most once in a given time.
 
@@ -5117,7 +5117,7 @@ function throttle(fn, delay) {
 }
 ```
 
-### 90. What is memoization?
+### 103. What is memoization?
 
 Memoization caches expensive function results.
 
@@ -5143,7 +5143,7 @@ function memoize(fn) {
 
 ## Tricky Output Questions
 
-### 91. Output question: var loop
+### 104. Output question: var loop
 
 ```js
 for (var i = 0; i < 3; i += 1) {
@@ -5163,7 +5163,7 @@ Reason:
 
 `var` is function scoped. All callbacks share same `i`.
 
-### 92. Output question: let loop
+### 105. Output question: let loop
 
 ```js
 for (let i = 0; i < 3; i += 1) {
@@ -5183,7 +5183,7 @@ Reason:
 
 `let` creates a new binding for each loop iteration.
 
-### 93. Output question: object reference
+### 106. Output question: object reference
 
 ```js
 const a = { value: 1 };
@@ -5204,7 +5204,7 @@ Reason:
 
 `a` and `b` point to same object.
 
-### 94. Output question: typeof null
+### 107. Output question: typeof null
 
 ```js
 console.log(typeof null);
@@ -5220,7 +5220,7 @@ Reason:
 
 Historical JavaScript behavior.
 
-### 95. Output question: equality
+### 108. Output question: equality
 
 ```js
 console.log([] == false);
@@ -5238,7 +5238,7 @@ Reason:
 
 `==` does coercion, `===` does not.
 
-### 96. Output question: closure
+### 109. Output question: closure
 
 ```js
 function outer() {
@@ -5269,7 +5269,7 @@ Inner function remembers outer `count`.
 
 ## Coding Questions
 
-### 97. Reverse a string
+### 110. Reverse a string
 
 ```js
 function reverseString(str) {
@@ -5279,7 +5279,7 @@ function reverseString(str) {
 console.log(reverseString('hello')); // 'olleh'
 ```
 
-### 98. Check palindrome
+### 111. Check palindrome
 
 ```js
 function isPalindrome(str) {
@@ -5288,7 +5288,7 @@ function isPalindrome(str) {
 }
 ```
 
-### 99. Find max number
+### 112. Find max number
 
 ```js
 function findMax(numbers) {
@@ -5307,7 +5307,7 @@ function findMax(numbers) {
 }
 ```
 
-### 100. Count character frequency
+### 113. Count character frequency
 
 ```js
 function countChars(str) {
@@ -5318,7 +5318,7 @@ function countChars(str) {
 }
 ```
 
-### 101. Group array by property
+### 114. Group array by property
 
 ```js
 function groupBy(items, key) {
@@ -5339,7 +5339,7 @@ const users = [
 console.log(groupBy(users, 'role'));
 ```
 
-### 102. Check anagram
+### 115. Check anagram
 
 ```js
 function sortText(text) {
@@ -5351,7 +5351,7 @@ function isAnagram(a, b) {
 }
 ```
 
-### 103. Implement once function
+### 116. Implement once function
 
 ```js
 function once(fn) {
@@ -5369,7 +5369,7 @@ function once(fn) {
 }
 ```
 
-### 104. Implement sleep
+### 117. Implement sleep
 
 ```js
 function sleep(ms) {
@@ -5379,7 +5379,7 @@ function sleep(ms) {
 await sleep(1000);
 ```
 
-### 105. Retry async function
+### 118. Retry async function
 
 ```js
 async function retry(fn, attempts = 3) {
@@ -5399,7 +5399,7 @@ async function retry(fn, attempts = 3) {
 
 ## React/Frontend JavaScript Questions
 
-### 106. What is immutability and why is it important?
+### 119. What is immutability and why is it important?
 
 Immutability means not changing existing data directly.
 
@@ -5420,7 +5420,7 @@ Why important:
 - React change detection
 - Redux best practice
 
-### 107. Why should keys be stable in React lists?
+### 120. Why should keys be stable in React lists?
 
 Stable keys help React identify which items changed.
 
@@ -5436,7 +5436,7 @@ Good:
 users.map((user) => <User key={user.id} user={user} />);
 ```
 
-### 108. What is optional chaining?
+### 121. What is optional chaining?
 
 Optional chaining safely accesses nested values.
 
@@ -5450,7 +5450,7 @@ Without optional chaining:
 const city = user && user.address && user.address.city;
 ```
 
-### 109. What is nullish coalescing?
+### 122. What is nullish coalescing?
 
 Nullish coalescing is a JavaScript logical operator (??) that returns its right-hand side operand when its left-hand side operand is either null or undefined.
 
@@ -5519,7 +5519,7 @@ const value = (a || b) ?? "default";
 - Short-circuiting: Just like ||, the ?? operator only evaluates the right-hand side expression if the left-hand side is null or undefined. If the left side is valid, the right side is never run.
 
 
-### 110. What is Symbol in js?
+### 123. What is Symbol in js?
 In JavaScript, a Symbol is a primitive data type introduced in ECMAScript 6 (ES6) that is guaranteed to be completely unique and immutable. They are primarily used as unique property keys for objects to prevent name collisions, ensuring that no other property key can accidentally overwrite or conflict with them.
 
 Core Characteristics
@@ -5549,7 +5549,7 @@ console.log(user[secondId]); // undefined (keys do not match)
 console.log(Object.keys(user)); // ["name"] (firstId is hidden)
 ```
 
-### 111. What is the difference between map and set in javascript?
+### 124. What is the difference between map and set in javascript?
 The primary difference is that a Map stores data as key-value pairs, whereas a Set stores a collection of unique individual values.
 
 Here is the core comparison broken down into clear lists:
@@ -5616,7 +5616,7 @@ const cleanNumbers = [...new Set(duplicateNumbers)];
 console.log(cleanNumbers);           // Output: [1, 2, 3, 4]
 ```
 
-### 112. difference between web worker and service worker?
+### 125. difference between web worker and service worker?
 The core difference is that a Web Worker acts as a general-purpose background thread to handle heavy computations, while a Service Worker acts as a network proxy to manage caching and offline features.
 
 Both run on separate threads from the browser's main thread and lack access to the DOM, keeping your user interface fluid and responsive.

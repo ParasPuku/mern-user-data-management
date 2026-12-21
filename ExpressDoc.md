@@ -1450,7 +1450,7 @@ That's why logger.error('Something went wrong') still works and shows up — err
 
 ## Body Parsing and Static Files
 
-### 66. Why use express.json limit?
+### 67. Why use express.json limit?
 
 This app uses:
 
@@ -1464,7 +1464,7 @@ Why?
 To prevent very large JSON payloads from consuming memory.
 ```
 
-### 67. What is express.urlencoded?
+### 68. What is express.urlencoded?
 
 It parses URL-encoded form data.
 
@@ -1474,7 +1474,7 @@ Example:
 app.use(express.urlencoded({ extended: true }));
 ```
 
-### 68. What is express.static?
+### 69. What is express.static?
 
 It serves static files.
 
@@ -1488,13 +1488,13 @@ Uploaded avatar files are accessible through `/uploads`.
 
 ## File Upload With Multer
 
-### 69. What is Multer?
+### 70. What is Multer?
 
 Multer is Express middleware for handling `multipart/form-data`.
 
 Used for file uploads.
 
-### 70. How upload route works in this app?
+### 71. How upload route works in this app?
 
 ```js
 authRoutes.post(
@@ -1513,7 +1513,7 @@ multer parses/stores avatar file
 controller saves avatarUrl
 ```
 
-### 71. Why validate uploads?
+### 72. Why validate uploads?
 
 Risks without validation:
 
@@ -1531,7 +1531,7 @@ Validate:
 
 ## CORS and Frontend Integration
 
-### 72. Why frontend needs credentials include?
+### 73. Why frontend needs credentials include?
 
 Because auth JWT is stored in HTTP-only cookie.
 
@@ -1543,7 +1543,7 @@ So browser must send it automatically:
 credentials: 'include'
 ```
 
-### 73. What happens if CORS credentials are missing?
+### 74. What happens if CORS credentials are missing?
 
 Cookie may not be sent or accepted.
 
@@ -1553,7 +1553,7 @@ Result:
 User appears unauthenticated even after login.
 ```
 
-### 74. What is preflight request?
+### 75. What is preflight request?
 
 Browser sends OPTIONS request before some cross-origin requests.
 
@@ -1566,7 +1566,7 @@ Preflight checks:
 
 ## Express With MongoDB
 
-### 75. How Express connects to MongoDB?
+### 76. How Express connects to MongoDB?
 
 In this app, MongoDB connection happens in `server.js`, before listening:
 
@@ -1577,13 +1577,13 @@ await connectDB(env.mongoUri, {
 });
 ```
 
-### 76. Why connect DB before app.listen?
+### 77. Why connect DB before app.listen?
 
 If DB is required, server should not accept requests before DB is ready.
 
 Otherwise, requests may fail unexpectedly.
 
-### 77. How controllers use Mongoose?
+### 78. How controllers use Mongoose?
 
 Example:
 
@@ -1595,7 +1595,7 @@ Controllers and middleware use Mongoose models to read/write MongoDB.
 
 ## Express With Redis
 
-### 78. How Express uses Redis in this app?
+### 79. How Express uses Redis in this app?
 
 Express controllers call OTP service.
 
@@ -1607,7 +1607,7 @@ Flow:
 auth route -> authController -> otpService -> Redis
 ```
 
-### 79. Should Redis logic be in route file?
+### 80. Should Redis logic be in route file?
 
 Usually no.
 
@@ -1625,7 +1625,7 @@ otpService.js handles Redis OTP logic
 
 ## Environment Variables
 
-### 80. Why use env variables in Express app?
+### 81. Why use env variables in Express app?
 
 Use env variables for config:
 
@@ -1642,7 +1642,7 @@ In this app:
 backend/src/config/env.js
 ```
 
-### 81. Why centralize env parsing?
+### 82. Why centralize env parsing?
 
 Benefits:
 
@@ -1659,7 +1659,7 @@ port: toNumber(process.env.PORT, 5001)
 
 ## API Versioning and Structure
 
-### 82. Why use /api prefix?
+### 83. Why use /api prefix?
 
 This app uses:
 
@@ -1676,7 +1676,7 @@ Benefits:
 - easier proxy setup
 - clearer backend contract
 
-### 83. What is API versioning?
+### 84. What is API versioning?
 
 API versioning allows changing APIs without breaking old clients.
 
@@ -1691,7 +1691,7 @@ This app does not currently version APIs, but it can be added later.
 
 ## Pagination, Filtering, Sorting
 
-### 84. How pagination works in Express API?
+### 85. How pagination works in Express API?
 
 Client sends:
 
@@ -1708,7 +1708,7 @@ req.query.limit
 
 Then applies limit/skip in database query.
 
-### 85. Why pagination is important?
+### 86. Why pagination is important?
 
 Without pagination:
 
@@ -1717,7 +1717,7 @@ Without pagination:
 - frontend table can become slow
 - server memory usage increases
 
-### 86. How filtering works?
+### 87. How filtering works?
 
 Example:
 
@@ -1729,7 +1729,7 @@ Backend builds query filter from `req.query`.
 
 ## Production Concerns
 
-### 87. What is graceful shutdown?
+### 88. What is graceful shutdown?
 
 Graceful shutdown closes server and connections before process exits.
 
@@ -1746,7 +1746,7 @@ Shutdown closes:
 - Redis
 - MongoDB
 
-### 88. Why not expose stack traces in production?
+### 89. Why not expose stack traces in production?
 
 Stack traces reveal implementation details.
 
@@ -1758,7 +1758,7 @@ if (env.nodeEnv !== 'production') {
 }
 ```
 
-### 89. What is trust proxy?
+### 90. What is trust proxy?
 
 `trust proxy` tells Express it is behind a reverse proxy.
 
@@ -1781,7 +1781,7 @@ Example:
 app.set('trust proxy', 1);
 ```
 
-### 90. What is compression?
+### 91. What is compression?
 
 Compression reduces response size using gzip/brotli.
 
@@ -1796,7 +1796,7 @@ This app does not currently use compression.
 
 ## Testing Express APIs
 
-### 91. How to test Express APIs?
+### 92. How to test Express APIs?
 
 Common tools:
 
@@ -1811,7 +1811,7 @@ Example curl:
 curl -i http://localhost:5001/api/health
 ```
 
-### 92. What should be tested?
+### 93. What should be tested?
 
 Test:
 
@@ -1827,7 +1827,7 @@ Test:
 
 ## Common Negative Interview Questions
 
-### 93. What happens if middleware does not call next?
+### 94. What happens if middleware does not call next?
 
 If middleware does not send response and does not call `next()`, request hangs.
 
@@ -1839,25 +1839,25 @@ const middleware = (req, res, next) => {
 };
 ```
 
-### 94. What happens if error handler is before routes?
+### 95. What happens if error handler is before routes?
 
 It will not catch route errors correctly because routes are registered after it.
 
 Error handler should be after routes.
 
-### 95. What happens if express.json is missing?
+### 96. What happens if express.json is missing?
 
 `req.body` will be undefined for JSON requests.
 
 Login/signup APIs may fail.
 
-### 96. What happens if CORS origin is too open?
+### 97. What happens if CORS origin is too open?
 
 Risk increases, especially with credentialed cookies.
 
 Do not allow every origin with credentials in production.
 
-### 97. What happens if rate limiting is missing?
+### 98. What happens if rate limiting is missing?
 
 API is more vulnerable to:
 
@@ -1866,7 +1866,7 @@ API is more vulnerable to:
 - scraping
 - accidental overload
 
-### 98. What happens if async errors are not handled?
+### 99. What happens if async errors are not handled?
 
 Potential issues:
 
@@ -1875,7 +1875,7 @@ Potential issues:
 - request hangs
 - server crash in some cases
 
-### 99. What happens if large body limit is allowed?
+### 100. What happens if large body limit is allowed?
 
 Attackers can send huge payloads and consume memory.
 
@@ -1885,7 +1885,7 @@ Use reasonable limits:
 express.json({ limit: '1mb' })
 ```
 
-### 100. What happens if uploaded files are served blindly?
+### 101. What happens if uploaded files are served blindly?
 
 Risks:
 
@@ -1896,7 +1896,7 @@ Risks:
 
 Validate uploads and restrict file types.
 
-### 101. What happens if auth middleware trusts only frontend role?
+### 102. What happens if auth middleware trusts only frontend role?
 
 Security issue.
 
@@ -1910,7 +1910,7 @@ In this app:
 .delete(requireRole('admin'), deleteUser)
 ```
 
-### 100. How do you implement multer in mongodb?
+### 103. How do you implement multer in mongodb?
 Multer does not save files directly inside MongoDB. Instead, you use Multer to receive the file on your server, upload it to cloud storage (or your server disk), and then save the file's access URL as a text string inside MongoDB.
 
 Here is the complete, industry-standard implementation using Node.js, Express, Multer, and Mongoose (MongoDB).
@@ -2042,7 +2042,7 @@ If you are building a small project and strictly want the physical file inside t
 - Buffer Storage (Under 16MB): Change your Mongoose schema type to Buffer. Configure Multer to use multer.memoryStorage(). You can then save req.file.buffer directly to the document. Warning: This will slow down your database queries drastically.
 - GridFS (Over 16MB): MongoDB has a built-in specification called GridFS for storing large files by splitting them into small chunks. To implement this with Multer, developers use a plugin called multer-gridfs-storage.
 
-### 101. How do we implement helmet in express?
+### 104. How do we implement helmet in express?
 Helmet is a security middleware for Express that helps protect your app from common web vulnerabilities by automatically setting various HTTP response headers.
 
 1. Install Helmet<br/>
@@ -2112,7 +2112,7 @@ app.use(
 );
 ```
 
-### 102. What are the best strategy to implement the cors in express?
+### 105. What are the best strategy to implement the cors in express?
 To implement CORS (Cross-Origin Resource Sharing) securely and effectively in Express, your best strategy is to avoid the wildcard (*) configuration in production and instead use the official cors middleware with dynamic origin validation, credential handling, and preflight caching.
 
 1. Install the Middleware<br/>
@@ -2192,7 +2192,7 @@ app.use(cors(corsOptions)); // Place CORS right after Helmet
 
 ## App-Specific Express Interview Questions
 
-### 102. Explain Express architecture of this app.
+### 106. Explain Express architecture of this app.
 
 Answer:
 
@@ -2200,7 +2200,7 @@ Answer:
 The app uses app.js to configure middleware and route modules. Each feature has its own route file and controller. Routes define URLs and middleware, controllers handle request logic, services handle reusable business logic like OTP, models handle MongoDB data, and errorHandler centralizes error responses.
 ```
 
-### 103. Which global middleware does this app use?
+### 107. Which global middleware does this app use?
 
 This app uses:
 
@@ -2213,7 +2213,7 @@ This app uses:
 - `express.static`
 - `morgan`
 
-### 104. How is authentication applied to user routes?
+### 108. How is authentication applied to user routes?
 
 ```js
 userRoutes.use(requireAuth);
@@ -2221,7 +2221,7 @@ userRoutes.use(requireAuth);
 
 This protects every route registered after that line.
 
-### 105. How is admin authorization applied?
+### 109. How is admin authorization applied?
 
 ```js
 .delete(requireRole('admin'), deleteUser)
@@ -2229,7 +2229,7 @@ This protects every route registered after that line.
 
 Only admin can delete users.
 
-### 106. How is avatar upload handled?
+### 110. How is avatar upload handled?
 
 ```js
 authRoutes.post(
@@ -2247,7 +2247,7 @@ This route:
 3. stores avatar
 4. updates profile avatar URL
 
-### 107. How does Express handle 404 in this app?
+### 111. How does Express handle 404 in this app?
 
 Unknown route reaches:
 
@@ -2257,7 +2257,7 @@ app.use(notFound);
 
 Then `notFound` forwards a 404 error to `errorHandler`.
 
-### 108. How does Express serve uploaded avatar?
+### 112. How does Express serve uploaded avatar?
 
 ```js
 app.use('/uploads', express.static(uploadsDir));
@@ -2269,7 +2269,7 @@ Browser can access:
 /uploads/avatars/filename.jpeg
 ```
 
-### 109. Why does this app use cookieParser?
+### 113. Why does this app use cookieParser?
 
 Because auth JWT is stored in HTTP-only cookie.
 
@@ -2279,7 +2279,7 @@ Because auth JWT is stored in HTTP-only cookie.
 req.cookies?.[env.authCookieName]
 ```
 
-### 110. Why does this app use cors credentials true?
+### 114. Why does this app use cors credentials true?
 
 Because frontend sends cookie-based auth requests.
 
@@ -2299,61 +2299,61 @@ Both are needed for cookie auth across origins.
 
 ## Most Important Short Answers
 
-### 111. Express in one line
+### 115. Express in one line
 
 ```text
 Express is a Node.js framework for building APIs using routes, middleware, and request/response helpers.
 ```
 
-### 112. Middleware in one line
+### 116. Middleware in one line
 
 ```text
 Middleware is a function that runs in the request-response cycle and can modify req/res, end the response, or call next().
 ```
 
-### 113. Router in one line
+### 117. Router in one line
 
 ```text
 Router lets us group related routes into modular route files.
 ```
 
-### 114. Controller in one line
+### 118. Controller in one line
 
 ```text
 Controller contains request handling logic for a route.
 ```
 
-### 115. Error middleware in one line
+### 119. Error middleware in one line
 
 ```text
 Error middleware has four parameters and centralizes error responses.
 ```
 
-### 116. CORS in one line
+### 120. CORS in one line
 
 ```text
 CORS controls which browser origins can access backend resources.
 ```
 
-### 117. Helmet in one line
+### 121. Helmet in one line
 
 ```text
 Helmet sets security-related HTTP headers for Express apps.
 ```
 
-### 118. Rate limiting in one line
+### 122. Rate limiting in one line
 
 ```text
 Rate limiting restricts request count in a time window to reduce abuse.
 ```
 
-### 119. cookie-parser in one line
+### 123. cookie-parser in one line
 
 ```text
 cookie-parser reads Cookie headers and makes cookies available as req.cookies.
 ```
 
-### 120. Multer in one line
+### 124. Multer in one line
 
 ```text
 Multer is Express middleware for handling multipart/form-data file uploads.
@@ -2408,7 +2408,7 @@ Middleware is a function that runs during the request-response cycle. For exampl
 *********************** Deep Drive *****************************
 ================================================================
 
-### 1. What is rate limiting in api express js?
+### 125. What is rate limiting in api express js?
 Rate limiting in a Node.js API protects your server from performance degradation, DDoS attacks, brute-force security threats, and high cloud resource bills. It restricts how many requests a user, IP address, or token can make to your backend within a given time frame.
 
 Standard Implementation (Express)
