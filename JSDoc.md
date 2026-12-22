@@ -2618,7 +2618,13 @@ You should evaluate offloading tasks to a background thread for:
 
 ### 56. Difference between normal script, async script, and defer script?
 
-This is a browser JavaScript question.
+Both async and defer let the browser download a JavaScript file in the background while it reads the HTML, but they differ in when the script runs and whether order matters.
+
+How They Work
+
+• Normal <script> (No attribute): The browser stops reading HTML, downloads the script, runs it immediately, and then finishes reading the HTML. This slows down page loading.
+• <script async> (Asynchronous): The browser downloads the script in the background while reading HTML. As soon as the download finishes, it pauses HTML parsing and runs the script immediately.
+• <script defer> (Deferred): The browser downloads the script in the background while reading HTML, then waits until the entire HTML document is parsed before running the script.
 
 It explains how the browser loads and executes JavaScript files while parsing HTML.
 
