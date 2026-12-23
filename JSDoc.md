@@ -3711,8 +3711,13 @@ In JavaScript, the main difference between a shallow copy and a deep copy is how
 
 ### 84. Shallow copy vs deep copy?
 
+A shallow copy duplicates only the first (top) level of an object or array, while a deep copy duplicates every level, creating a completely independent clone
+
 ## Shallow copy
 A shallow copy creates a new object, but if any property value is a reference type (like an array or object), it only copies the memory pointer. Modifying a nested property in the copy will mutate the original object.
+
+In a shallow copy, top-level primitive values (strings, numbers, booleans) are copied by value. However, nested objects or arrays are still linked by reference (memory address).
+
 
 ## How to create a shallow copy
 - Spread Operator (...): { ...original } or [ ...originalArray ]
@@ -3739,6 +3744,8 @@ console.log(original.skills); // ["JavaScript", "React", "Node.js"] (Mutated!)
 ```
 
 ## Deep Copy
+A deep copy recursively duplicates every nested object and array into new memory locations. Nothing is shared between the original and the clone.
+
 A deep copy creates an entirely new structure in memory. It recursively clones all properties, ensuring no nested references are shared between the original and the duplicate.
 
 How to create a deep copy
@@ -3749,6 +3756,23 @@ This is the native, built-in global function available in modern JS environments
 ```js
 const deepCopy = structuredClone(original);
 ```
+
+```js
+const user = {
+  name: "Aarav",
+  address: { city: "Bengaluru" }
+};
+
+// Create a deep copy
+const deepCopy = structuredClone(user);
+
+// Changing nested property (Completely safe)
+deepCopy.address.city = "Mumbai";
+
+console.log(user.address.city);     // "Bengaluru" (Original is untouched)
+console.log(deepCopy.address.city); // "Mumbai"
+```
+
 
 2. The Legacy Way: JSON.parse(JSON.stringify())
 An older trick that serializes the object to a string and parses it back into a new object.
