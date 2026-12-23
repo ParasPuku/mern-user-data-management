@@ -5102,6 +5102,8 @@ These are different origins.
 
 ### 101. What is debounce("Wait until I'm done")?
 
+Debouncing and throttling are two techniques used to control how often a function executes when an event fires rapidly (like typing, scrolling, or resizing a window). Both prevent your app from slowing down or spamming a server with too many requests.
+
 Debounce delays function execution until user stops triggering it.
 
 Debouncing groups a burst of rapid events into one single execution that happens only after the activity stops for a set amount of time. Every time the event triggers again, the timer resets.
