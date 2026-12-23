@@ -5104,9 +5104,13 @@ Backend: http://localhost:5001
 These are different origins.
 
 
-### 101. What is debounce?
+### 101. What is debounce("Wait until I'm done")?
 
 Debounce delays function execution until user stops triggering it.
+
+Debouncing groups a burst of rapid events into one single execution that happens only after the activity stops for a set amount of time. Every time the event triggers again, the timer resets.
+
+Best use case. Search bars (autocomplete). Instead of making an API call for every single letter typed (j, ja, jav, java), you wait until the user pauses typing for 300ms, then send one request for "java".
 
 Use case:
 
@@ -5129,9 +5133,14 @@ function debounce(fn, delay) {
 }
 ```
 
-### 102. What is throttle?
+### 102. What is throttle("Run at a steady pace")?
 
 Throttle ensures function runs at most once in a given time.
+
+Throttling guarantees that a function executes at most once every X milliseconds, no matter how many times the event keeps firing. It ignores extra calls until the cooldown period finishes.
+
+• Best use case. Scrolling or window resizing. If you want to update a reading progress bar as the user scrolls down a page, throttling ensures the math runs smoothly once every 100ms instead of hundreds of times per second.
+
 
 Use case:
 
@@ -5141,18 +5150,19 @@ Use case:
 Implementation:
 
 ```js
-function throttle(fn, delay) {
-  let lastRun = 0;
-
+function throttle(func, limit) {
+  let inThrottle = false;
   return function (...args) {
-    const now = Date.now();
-
-    if (now - lastRun >= delay) {
-      lastRun = now;
-      fn.apply(this, args);
+    if (!inThrottle) {
+      func.apply(this, args);
+      inThrottle = true;
+      setTimeout(() => {
+        inThrottle = false; // Allow execution again after the limit
+      }, limit);
     }
   };
 }
+
 ```
 
 ### 103. What is memoization?
