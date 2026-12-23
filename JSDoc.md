@@ -5045,9 +5045,6 @@ Benefits:
 - better performance
 - works for dynamic elements
 
-The Efficient Way (With Event Delegation)
-You attach exactly one listener to the <ul> and use event.target.matches() to target specific children.
-
 ```js
 const list = document.querySelector('ul');
 
