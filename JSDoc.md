@@ -3989,6 +3989,12 @@ Pending does not mean failed. It only means the async task has not finished yet.
 - If all promises are fulfilled, Promise.all() returns an array of resolved values in the same order as the promises passed.
 - If any one the promise gets rejects, Promise.all() immediately rejects with that rejected reason/value.
 
+Note - 
+
+Promise.all() immediately rejects with only the error/reason from the first rejected promise—it does not return the results or statuses of the other two promises.
+
+If you need all three promises to finish and return an array showing each promise's individual fulfilled or rejected status, use Promise.allSettled() instead.
+
 Example:
 
 ```js
