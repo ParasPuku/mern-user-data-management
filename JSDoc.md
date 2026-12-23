@@ -5017,7 +5017,6 @@ How It Works (Step-by-Step)
 - Inside the handler, event.target is checked to ensure the event originated from an element you care about.
 
 Code Example
-Imagine an unordered list (<ul>) containing multiple list items (<li>).
 
 ```js
 ❌ The Inefficient Way (Without Delegation)
