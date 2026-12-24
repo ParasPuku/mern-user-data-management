@@ -221,8 +221,8 @@ New Hooks
 
 API & Tooling Updates
 
-• New Root API (createRoot). Replaces the old ReactDOM.render method in your entry file (index.js). Switching to createRoot is what unlocks all the new concurrent features.
-• Stricter Strict Mode. In development mode, React 18 intentionally mounts, unmounts, and remounts components once. This helps you catch bugs early—such as forgotten cleanup functions inside useEffect.
+- New Root API (createRoot). Replaces the old ReactDOM.render method in your entry file (index.js). Switching to createRoot is what unlocks all the new concurrent features.
+- Stricter Strict Mode. In development mode, React 18 intentionally mounts, unmounts, and remounts components once. This helps you catch bugs early—such as forgotten cleanup functions inside useEffect.
 
 Example: automatic batching
 
