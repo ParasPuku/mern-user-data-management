@@ -635,7 +635,7 @@ Here is a breakdown of how they execute chronologically during a component's lif
 
 🎬 Mounting Phase (First Render)
 During the very first render, React executes code in this exact order:
-- useCallback: Memoizes the function definition immediately during the evaluation of the component body.
+- useCallback/useMemo: Memoizes the function definition immediately during the evaluation of the component body.
 - render: Evaluates the JSX and builds the virtual DOM.
 - useLayoutEffect: Fires synchronously before the browser paints the pixels to the screen.
 - useEffect: Fires asynchronously after the browser paints the pixels to the screen.
@@ -644,7 +644,7 @@ During the very first render, React executes code in this exact order:
 
 🔄 Updating Phase (Subsequent Renders)
 When a state change triggers a re-render, the sequence changes to handle cleanups:
-- useCallback: Re-evaluates its dependencies to see if it should return a new function reference.
+- useCallback/useMemo: Re-evaluates its dependencies to see if it should return a new function reference.
 - render: Re-evaluates the JSX to find changes.
 - useLayoutEffect Cleanup (return): Cleans up the previous render's layout effect before the new layout effect runs.
 - useLayoutEffect: Fires the new layout effect before the browser paints.
